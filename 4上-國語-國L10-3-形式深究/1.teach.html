@@ -2241,12 +2241,31 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 
     <section class="slide" data-phase="learn" data-slide-id="causal" aria-labelledby="causal-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 說明方法 2</span><h2 id="causal-t" class="title">因果說明：把原因和結果講清楚</h2></div>
-      <div class="action-list">
-        <div class="item" data-reveal><b>例一</b>　<u>珊瑚礁面積不大卻和百萬種動植物息息相關</u>（原因），<b>因此</b>有「海洋熱帶雨林」之稱（結果）</div>
-        <div class="item" data-reveal><b>例二</b>　<u>珊瑚礁有許多縫隙，不但能藏身還有足夠食物</u>（原因），<b>所以</b>是養育下一代的好地方（結果）</div>
-        <div class="item" data-reveal><b>例三</b>　<u>人類的海洋活動、過度捕撈及汙染</u>（原因），對全球珊瑚礁已經造成傷害（結果）</div>
-        <div class="item" data-reveal>找因果的方法：先找連接詞（因此、所以、使），連接詞<b>前面是原因、後面是結果</b></div>
+      <style>
+        .cz { display: grid; grid-template-columns: 1fr 190px 1fr; gap: 10px 12px; align-items: stretch; }
+        .cz-head { text-align: center; font-size: var(--t4); font-weight: var(--fw-bold); padding: 6px; border-radius: var(--r-md); }
+        .cz-head.c { background: var(--warn-soft); color: var(--warn); }
+        .cz-head.k { color: var(--accent); }
+        .cz-head.r { background: var(--correct-soft); color: var(--correct); }
+        .cz-cell { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 94px; padding: 5px 20px; font-size: 32px; line-height: 1.25; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--warn); border-radius: var(--r-md); }
+        .cz-cell.cz-r { border-left-color: var(--correct); }
+        .cz-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
+        .cz-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+        .cz-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
+      </style>
+      <div class="cz">
+        <div class="cz-head c">原因（為什麼？）</div><div class="cz-head k">連接詞</div><div class="cz-head r">結果（變怎樣？）</div>
+        <div class="cz-cell" data-reveal>珊瑚礁面積不大，<br>卻和百萬種動植物息息相關</div>
+        <div class="cz-link" data-reveal><b>因此</b><span aria-hidden="true">→</span></div>
+        <div class="cz-cell cz-r" data-reveal>有「海洋熱帶雨林」之稱</div>
+        <div class="cz-cell" data-reveal>珊瑚礁有許多縫隙能藏身，<br>還有足夠的食物</div>
+        <div class="cz-link" data-reveal><b>所以</b><span aria-hidden="true">→</span></div>
+        <div class="cz-cell cz-r" data-reveal>是養育下一代的好地方</div>
+        <div class="cz-cell" data-reveal>人類的海洋活動、<br>過度捕撈及汙染</div>
+        <div class="cz-link hid" data-reveal><b>（所以）</b><span aria-hidden="true">→</span></div>
+        <div class="cz-cell cz-r" data-reveal>對全球珊瑚礁已經造成傷害</div>
       </div>
+      <div class="cz-tip" data-reveal>找因果：先找連接詞，<b>前面是原因、後面是結果</b><br>沒有連接詞，就加上「<b>所以</b>」唸唸看，通順就對了！</div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
         <span class="text">說明文最常用的兩把工具就是<b>條列</b>和<b>因果</b>——第四節寫作時你也要用上</span>
@@ -2290,9 +2309,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="simile" aria-labelledby="simile-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 修辭 3</span><h2 id="simile-t" class="title">譬喻：有些珊瑚「像」樹枝</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal>課文原句：「有些珊瑚<b>像</b>樹枝，許多人會以為珊瑚是植物……」</div>
-        <div class="item" data-reveal><b>喻體</b>（要說的東西）：珊瑚　｜　<b>喻依</b>（拿來比的東西）：樹枝</div>
-        <div class="item" data-reveal><b>喻詞</b>：「像」——喻體、喻詞、喻依都在，這叫<b>明喻</b></div>
+        <div class="item" data-reveal><span>課文原句：「有些珊瑚<b>像</b>樹枝，許多人會以為珊瑚是植物……」</span></div>
+        <div class="item" data-reveal><span><b>喻體</b>（要說的東西）：珊瑚　｜　<b>喻依</b>（拿來比的東西）：樹枝</span></div>
+        <div class="item" data-reveal><span><b>喻詞</b>：「像」——喻體、喻詞、喻依都在，這叫<b>明喻</b></span></div>
         <div class="item" data-reveal>常見喻詞還有：好像、彷彿、如同、似的；換成「是」就變成隱喻</div>
       </div>
       <div class="takeaway-band" data-reveal>
@@ -2317,10 +2336,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="sent-1" aria-labelledby="sent-1-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 句型一</span><h2 id="sent-1-t" class="title">轉折複句：（什麼情況），卻（相反的情況）</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：（什麼情況），<b>卻</b>（相反或相對的情況）</div>
-        <div class="item" data-reveal><b>重點</b>：「卻」的後面才是要表達的<u>真正意思</u></div>
-        <div class="item" data-reveal><b>課文例</b>：珊瑚礁在海中的面積並不大，<b>卻</b>和一百萬種以上的動植物生存息息相關</div>
-        <div class="item" data-reveal><b>課本例</b>：一顆螺絲釘看似渺小，<b>卻</b>非常重要，少了它會影響整臺機器的運作</div>
+        <div class="item" data-reveal><span><b>結構</b>：（什麼情況），<b>卻</b>（相反或相對的情況）</span></div>
+        <div class="item" data-reveal><span><b>重點</b>：「卻」的後面才是要表達的<u>真正意思</u></span></div>
+        <div class="item" data-reveal><span><b>課文例</b>：珊瑚礁在海中的面積並不大，<b>卻</b>和一百萬種以上的動植物生存息息相關</span></div>
+        <div class="item" data-reveal><span><b>課本例</b>：一顆螺絲釘看似渺小，<b>卻</b>非常重要，少了它會影響整臺機器的運作</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-pencil"></use></svg></span>
@@ -2331,10 +2350,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="sent-2" aria-labelledby="sent-2-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 句型二</span><h2 id="sent-2-t" class="title">轉折複句：（什麼情形），但其實（怎麼樣）</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：（什麼情形），<b>但其實</b>（怎麼樣）</div>
-        <div class="item" data-reveal><b>重點</b>：「但其實」後面才是要表達的真正意思，常用來<u>破解錯誤的印象</u></div>
-        <div class="item" data-reveal><b>課文例</b>：許多人會以為珊瑚是植物，<b>但其實</b>牠們是動物</div>
-        <div class="item" data-reveal><b>課本例</b>：這部電影的場景看起來簡單，<b>但其實</b>隱藏了很多小細節</div>
+        <div class="item" data-reveal><span><b>結構</b>：（什麼情形），<b>但其實</b>（怎麼樣）</span></div>
+        <div class="item" data-reveal><span><b>重點</b>：「但其實」後面才是要表達的真正意思，常用來<u>破解錯誤的印象</u></span></div>
+        <div class="item" data-reveal><span><b>課文例</b>：許多人會以為珊瑚是植物，<b>但其實</b>牠們是動物</span></div>
+        <div class="item" data-reveal><span><b>課本例</b>：這部電影的場景看起來簡單，<b>但其實</b>隱藏了很多小細節</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-pencil"></use></svg></span>
@@ -2391,9 +2410,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="sent-3" aria-labelledby="sent-3-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 句型三</span><h2 id="sent-3-t" class="title">因果複句：（原因），所以（結果）</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：（原因），<b>所以</b>（結果）——用「所以」連接前因後果</div>
-        <div class="item" data-reveal><b>課文例</b>：珊瑚礁有許多縫隙，不但能讓海洋生物藏身，還有足夠的食物，<b>所以</b>是許多魚類及海星、海龜等海洋生物養育下一代的好地方</div>
-        <div class="item" data-reveal><b>課本例</b>：我上課時專心聽講，<b>所以</b>考試考得不錯</div>
+        <div class="item" data-reveal><span><b>結構</b>：（原因），<b>所以</b>（結果）——用「所以」連接前因後果</span></div>
+        <div class="item" data-reveal><span><b>課文例</b>：珊瑚礁有許多縫隙，不但能讓海洋生物藏身，還有足夠的食物，<b>所以</b>是許多魚類及海星、海龜等海洋生物養育下一代的好地方</span></div>
+        <div class="item" data-reveal><span><b>課本例</b>：我上課時專心聽講，<b>所以</b>考試考得不錯</span></div>
         <div class="item" data-reveal>同類的連接詞還有：因此、於是、因而——課文第 1 段用的就是「因此」</div>
       </div>
       <div class="takeaway-band" data-reveal>
@@ -2405,10 +2424,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="sent-4" aria-labelledby="sent-4-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 句型四</span><h2 id="sent-4-t" class="title">遞進複句：不但（什麼情形），更（怎麼樣）</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：<b>不但</b>（什麼情形），<b>更</b>（怎麼樣）——「更」後面表示情況再進一步</div>
-        <div class="item" data-reveal><b>課文例</b>：珊瑚白化<b>不但</b>使珊瑚失去色彩，<b>更</b>讓珊瑚漸漸死去</div>
-        <div class="item" data-reveal><b>課本例</b>：她<b>不但</b>不聽勸，反而<b>更</b>變本加厲</div>
-        <div class="item" data-reveal>注意方向：後半句一定要<b>比前半句更嚴重、更進一步</b>，不能寫成「不但變白，更變得比較淡」</div>
+        <div class="item" data-reveal><span><b>結構</b>：<b>不但</b>（什麼情形），<b>更</b>（怎麼樣）——「更」後面表示情況再進一步</span></div>
+        <div class="item" data-reveal><span><b>課文例</b>：珊瑚白化<b>不但</b>使珊瑚失去色彩，<b>更</b>讓珊瑚漸漸死去</span></div>
+        <div class="item" data-reveal><span><b>課本例</b>：她<b>不但</b>不聽勸，反而<b>更</b>變本加厲</span></div>
+        <div class="item" data-reveal><span>注意方向：後半句一定要<b>比前半句更嚴重、更進一步</b>，不能寫成「不但變白，更變得比較淡」</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-pencil"></use></svg></span>
@@ -2442,10 +2461,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="phrase-1" aria-labelledby="phrase-1-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 短語結構 1</span><h2 id="phrase-1-t" class="title">愛好海洋活動的人最喜歡的景觀</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：動詞（感覺）＋名詞（事物）＋的＋名詞（誰）＋最＋動詞（感覺）＋的＋名詞（事物）</div>
-        <div class="item" data-reveal><b>拆開看</b>：<u>愛好</u>／<u>海洋活動</u>／的／<u>人</u>／最／<u>喜歡</u>／的／<u>景觀</u></div>
-        <div class="item" data-reveal><b>課本例一</b>：熱愛戶外教育的哥哥最擔心的狀況</div>
-        <div class="item" data-reveal><b>課本例二</b>：喜歡球類運動的學生最關注的比賽</div>
+        <div class="item" data-reveal><span><b>結構</b>：動詞（感覺）＋名詞（事物）＋的＋名詞（誰）＋最＋動詞（感覺）＋的＋名詞（事物）</span></div>
+        <div class="item" data-reveal><span><b>拆開看</b>：<u>愛好</u>／<u>海洋活動</u>／的／<u>人</u>／最／<u>喜歡</u>／的／<u>景觀</u></span></div>
+        <div class="item" data-reveal><span><b>課本例一</b>：熱愛戶外教育的哥哥最擔心的狀況</span></div>
+        <div class="item" data-reveal><span><b>課本例二</b>：喜歡球類運動的學生最關注的比賽</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-pencil"></use></svg></span>
@@ -2456,10 +2475,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="phrase-2" aria-labelledby="phrase-2-t" hidden>
       <div class="page-head"><span class="label">國L10-3 · 短語結構 2</span><h2 id="phrase-2-t" class="title">讓海洋資源能生生不息</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><b>結構</b>：讓＋名詞（什麼）＋能＋四字語詞</div>
-        <div class="item" data-reveal><b>拆開看</b>：讓／<u>海洋資源</u>／能／<u>生生不息</u></div>
-        <div class="item" data-reveal><b>課本例一</b>：讓媽媽能念念不忘</div>
-        <div class="item" data-reveal><b>課本例二</b>：讓解說能面面俱到</div>
+        <div class="item" data-reveal><span><b>結構</b>：讓＋名詞（什麼）＋能＋四字語詞</span></div>
+        <div class="item" data-reveal><span><b>拆開看</b>：讓／<u>海洋資源</u>／能／<u>生生不息</u></span></div>
+        <div class="item" data-reveal><span><b>課本例一</b>：讓媽媽能念念不忘</span></div>
+        <div class="item" data-reveal><span><b>課本例二</b>：讓解說能面面俱到</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
