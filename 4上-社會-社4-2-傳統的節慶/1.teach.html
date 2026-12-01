@@ -2063,6 +2063,39 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .motion-offline li { break-inside: avoid; margin-bottom: var(--s2); }
 /* 展開旁白稿＝離線模式：收起播放器，整頁給旁白稿 */
 .motion-wrap:has(.motion-offline[open]) .motion-frame { display: none; }
+
+/* 節慶卡牌（2026-12-01）：翻牌牆＋組一句話 */
+.fest-wall { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: var(--s2); }
+.flip-card.fest, .flip-card.fest > .inner { min-height: 0; height: 100%; }
+.fest .face { padding: var(--s1) var(--s2); align-content: center; gap: 4px; }
+.fest .face.back > * { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.fest .face.back b { color: var(--accent); }
+.fest-ico { font-size: 48px; line-height: 1.2; }
+.fest small, .fest-name small { font-size: var(--t5); font-weight: var(--fw-regular); color: var(--muted); }
+.fest-tip { display: grid; place-items: center; text-align: center; font-size: var(--t4); line-height: var(--lh-normal); color: var(--muted); border: 2px dashed var(--line); border-radius: var(--r-md); }
+.page-head .ds-btn.step { color: var(--ink); }
+.fest-game { flex: 1; min-height: 0; display: grid; grid-template-columns: 330px 1fr; grid-template-rows: 1fr 112px auto; gap: var(--s2) var(--s4); }
+.fest-name { border: 4px solid var(--accent); border-radius: var(--r-lg); background: var(--accent-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); }
+.fest-name .fest-ico { font-size: 120px; }
+.fest-name b { font-size: var(--t2); }
+.fest-name small { font-size: var(--t4); }
+.fest-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.fest-cols > div { display: flex; flex-direction: column; gap: var(--s1); }
+.fest-h { font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); }
+.fest-opts { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); gap: 12px; }
+.fest-opt { font: inherit; font-size: var(--t4); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s2); text-align: left; cursor: pointer; }
+.fest-opt::before { content: ""; display: inline-block; width: 1.3em; font-weight: var(--fw-bold); }
+.fest-opt.ok { background: var(--correct-soft); border-color: var(--correct); color: var(--correct); font-weight: var(--fw-bold); }
+.fest-opt.ok::before { content: "✓"; }
+.fest-opt.no { background: var(--wrong-soft); border-color: var(--wrong); color: var(--wrong); }
+.fest-opt.no::before { content: "✗"; }
+.fest-opt:disabled { cursor: default; }
+.fest-say { grid-column: 1 / -1; display: flex; align-items: center; border: 2px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 0 var(--s4); font-size: var(--t4); line-height: 1.35; color: var(--muted); }
+.fest-say.done { border-color: var(--correct); background: var(--correct-soft); color: var(--ink); font-weight: var(--fw-bold); }
+.slide:has(.wrap-fit) { gap: 20px; }
+.wrap-fit { gap: 12px; }
+.fest-row { grid-column: 1 / -1; display: flex; gap: var(--s3); }
+.fest-row .ds-btn:disabled { opacity: .4; cursor: default; }
 </style>
 </head>
 <body data-lesson="社4-2">
@@ -2465,7 +2498,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 
     <section class="slide" data-phase="learn" data-slide-id="wrap" aria-labelledby="wrap-t" hidden>
       <div class="page-head"><span class="label">今天學了什麼</span><h2 id="wrap-t" class="title">傳統的節慶 · 重點回顧</h2></div>
-      <div class="action-list">
+      <div class="action-list wrap-fit">
         <div class="item is-done" data-reveal>原住民族祭典三種目的：祈求順利、慶祝豐收、傳承狩獵</div>
         <div class="item is-done" data-reveal>四個例子：邵族播種祭、阿美族豐年祭、太魯閣族感恩祭、卑南族大獵祭</div>
         <div class="item is-done" data-reveal>漢人七個節慶：除夕、春節、元宵、清明、端午、中元、中秋</div>
@@ -2474,7 +2507,38 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-pencil"></use></svg></span>
-        <span class="text">接下來分組練習：挑戰題要玩<strong>節慶卡牌</strong>，把名稱、日期、活動組成一句完整的說明。</span>
+        <span class="text">接下來玩<strong>節慶卡牌</strong>：名稱＋日期＋活動，組成一句話。</span>
+      </div>
+    </section>
+
+    <section class="slide" data-phase="learn" data-slide-id="fest-wall" aria-labelledby="fest-wall-t" hidden>
+      <div class="page-head"><span class="label">節慶卡牌 ① 翻牌複習</span><h2 id="fest-wall-t" class="title">先說日期和活動，再翻牌</h2><button class="ds-btn step" id="festBack">全部蓋回</button></div>
+      <div class="fest-wall">
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🌱</span><span>播種祭</span><small>邵族</small></span><span class="face back"><b>國曆 4 月（春季）</b><span>祈求作物順利成長、豐收</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🎶</span><span>豐年祭</span><small>阿美族</small></span><span class="face back"><b>國曆 7～9 月</b><span>以歌舞感謝上天的恩賜</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🌾</span><span>感恩祭</span><small>太魯閣族</small></span><span class="face back"><b>國曆 10 月</b><span>感謝祖先庇佑五穀豐收</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🏹</span><span>大獵祭</span><small>卑南族</small></span><span class="face back"><b>國曆 12 月</b><span>長老帶領男子進行狩獵考驗</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🍲</span><span>除夕</span><small>漢人</small></span><span class="face back"><b>農曆 12 月 30 日（或 29 日）</b><span>圍爐團圓、發壓歲錢</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🧧</span><span>春節</span><small>漢人</small></span><span class="face back"><b>農曆 1 月 1 日</b><span>到親友家拜年、到寺廟祈求平安</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🏮</span><span>元宵節</span><small>漢人</small></span><span class="face back"><b>農曆 1 月 15 日</b><span>看燈會、猜燈謎、吃元宵</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🌿</span><span>清明節</span><small>漢人</small></span><span class="face back"><b>國曆 4 月 5 日（或 4、6 日）</b><span>掃墓祭祖、追思親人</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🐉</span><span>端午節</span><small>漢人</small></span><span class="face back"><b>農曆 5 月 5 日</b><span>吃粽子、划龍舟、插艾草</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🕯️</span><span>中元節</span><small>漢人</small></span><span class="face back"><b>農曆 7 月 15 日</b><span>普渡亡靈、放水燈</span></span></span></button>
+        <button class="flip-card fest" data-flip><span class="inner"><span class="face front"><span class="fest-ico" aria-hidden="true">🌕</span><span>中秋節</span><small>漢人</small></span><span class="face back"><b>農曆 8 月 15 日</b><span>賞月、吃月餅與柚子</span></span></span></button>
+        <div class="fest-tip">看名稱<br>說出日期＋活動<br>再點卡片</div>
+      </div>
+    </section>
+
+    <section class="slide" data-phase="learn" data-slide-id="fest-game" aria-labelledby="fest-game-t" hidden>
+      <div class="page-head"><span class="label">節慶卡牌 ② 組一句話</span><h2 id="fest-game-t" class="title">名稱＋日期＋活動</h2><span class="step" id="festProg" aria-live="polite"></span></div>
+      <div class="fest-game" id="festGame">
+        <div class="fest-name"><span class="fest-ico" aria-hidden="true"></span><b></b><small></small></div>
+        <div class="fest-cols">
+          <div><div class="fest-h">選日期卡</div><div class="fest-opts" data-kind="3"></div></div>
+          <div><div class="fest-h">選活動卡</div><div class="fest-opts" data-kind="4"></div></div>
+        </div>
+        <div class="fest-say" aria-live="polite"></div>
+        <div class="fest-row"><button class="ds-btn primary" id="festNext">下一張節慶卡</button><button class="ds-btn" id="festReset">重新洗牌</button></div>
       </div>
     </section>
 
@@ -2720,6 +2784,72 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
   addEventListener('resize', resize);
   resize();
   render(slideFromHash(), false);
+})();
+</script>
+
+<script>
+/* 節慶卡牌：內容只用本節教過的 11 個節慶；干擾卡也取自同一份資料 */
+(() => {
+  const F = [
+    ["🌱", "播種祭", "邵族", "國曆 4 月（春季）", "祈求作物順利成長、豐收"],
+    ["🎶", "豐年祭", "阿美族", "國曆 7～9 月", "以歌舞感謝上天的恩賜"],
+    ["🌾", "感恩祭", "太魯閣族", "國曆 10 月", "感謝祖先庇佑五穀豐收"],
+    ["🏹", "大獵祭", "卑南族", "國曆 12 月", "長老帶領男子進行狩獵考驗"],
+    ["🍲", "除夕", "漢人", "農曆 12 月 30 日（或 29 日）", "圍爐團圓、發壓歲錢"],
+    ["🧧", "春節", "漢人", "農曆 1 月 1 日", "到親友家拜年、到寺廟祈求平安"],
+    ["🏮", "元宵節", "漢人", "農曆 1 月 15 日", "看燈會、猜燈謎、吃元宵"],
+    ["🌿", "清明節", "漢人", "國曆 4 月 5 日（或 4、6 日）", "掃墓祭祖、追思親人"],
+    ["🐉", "端午節", "漢人", "農曆 5 月 5 日", "吃粽子、划龍舟、插艾草"],
+    ["🕯️", "中元節", "漢人", "農曆 7 月 15 日", "普渡亡靈、放水燈"],
+    ["🌕", "中秋節", "漢人", "農曆 8 月 15 日", "賞月、吃月餅與柚子"]
+  ];
+  const $ = (q) => document.querySelector(q);
+  const game = $('#festGame'), next = $('#festNext'), say = game.querySelector('.fest-say');
+  const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  let deck = [], at = 0, got = {};
+  // 干擾卡：漢人節慶配 2 張漢人＋1 張祭典；原住民族祭典配另外 3 張祭典
+  const pool = (c) => {
+    const same = shuffle(F.filter((x) => x !== c && (x[2] === '漢人') === (c[2] === '漢人')));
+    const other = shuffle(F.filter((x) => (x[2] === '漢人') !== (c[2] === '漢人')));
+    return shuffle([c].concat(c[2] === '漢人' ? same.slice(0, 2).concat(other.slice(0, 1)) : same.slice(0, 3)));
+  };
+  const line = (c) => `${c[2]}的${c[1]}，在${c[3].replace(/ /g, '')}，${c[4].startsWith('長老') ? '' : c[2] === '漢人' ? '人們會' : '族人會'}${c[4]}。`;
+  const draw = () => {
+    const c = deck[at]; got = {};
+    game.querySelector('.fest-name .fest-ico').textContent = c[0];
+    game.querySelector('.fest-name b').textContent = c[1];
+    game.querySelector('.fest-name small').textContent = c[2];
+    $('#festProg').textContent = `第 ${at + 1} / ${deck.length} 張`;
+    say.className = 'fest-say'; say.textContent = '兩張卡都選對，完整的一句話就會出現。';
+    next.disabled = true; next.textContent = at === deck.length - 1 ? '完成' : '下一張節慶卡';
+    game.querySelectorAll('.fest-opts').forEach((box) => {
+      const k = Number(box.dataset.kind); box.innerHTML = '';
+      pool(c).forEach((x) => {
+        const b = document.createElement('button');
+        b.className = 'fest-opt'; b.textContent = x[k];
+        b.addEventListener('click', () => {
+          if (got[k]) return;
+          if (x !== c) { b.classList.add('no'); b.disabled = true; say.textContent = '再想一想，換一張卡試試。'; return; }
+          b.classList.add('ok'); got[k] = true;
+          box.querySelectorAll('button').forEach((o) => { o.disabled = true; });
+          if (got[3] && got[4]) { say.classList.add('done'); say.textContent = '全班唸一遍：' + line(c); next.disabled = false; }
+          else say.textContent = '答對了！再選另一張卡。';
+        });
+        box.appendChild(b);
+      });
+    });
+  };
+  const reset = () => { deck = shuffle(F); at = 0; draw(); };
+  next.addEventListener('click', () => {
+    if (at < deck.length - 1) { at++; draw(); return; }
+    say.textContent = `🎉 ${deck.length} 張節慶卡全部完成！想再玩一次，按「重新洗牌」。`;
+    next.disabled = true;
+  });
+  $('#festReset').addEventListener('click', reset);
+  $('#festBack').addEventListener('click', () => document.querySelectorAll('.fest.is-flipped').forEach((el) => { el.classList.remove('is-flipped'); el.setAttribute('aria-pressed', 'false'); }));
+  // 點完移開焦點，翻頁鍵才不會被按鈕吃掉
+  document.addEventListener('click', (e) => { const b = e.target.closest('.fest, .fest-opt, .fest-row .ds-btn, #festBack'); if (b && e.detail) b.blur(); });
+  reset();
 })();
 </script>
 
