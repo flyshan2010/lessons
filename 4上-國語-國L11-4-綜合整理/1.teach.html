@@ -2091,6 +2091,102 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH deck-pattern-table（2026-12-06，國L10-3「因果說明」頁定版）=====
+   語文「句型／短語拆解」頁：把一行一行念的條列，改成一眼看得出結構的對齊表。
+   ① .pt 句型拆解表：前半｜連接詞｜後半 三欄對齊（加 .has-tag 左側多一欄列標：課文／課本／換你）。
+      揭露單位＝每一格（先出前半，問學生後半）；想整列一次出就把三格包進 .pt-row（subgrid）。表頭不揭露。.pt-src 放課文原句、.pt-tip 放判斷口訣。
+   ② .chunk 積木拆解：短語逐塊對齊，表頭標詞性，每個例子一列（.chunk-row 用 subgrid，整列一次揭露）。
+      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。 */
+.pt { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 10px 12px; align-items: stretch; }
+.pt.has-tag { grid-template-columns: auto minmax(0, 1fr) 190px minmax(0, 1fr); }
+.pt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
+.pt-head { text-align: center; font-size: var(--t4); font-weight: var(--fw-bold); padding: 6px; border-radius: var(--r-md); }
+.pt-head.a { background: var(--warn-soft); color: var(--warn); }
+.pt-head.k { color: var(--accent); }
+.pt-head.b { background: var(--correct-soft); color: var(--correct); }
+.pt-tag, .chunk-tag { align-self: center; justify-self: center; padding: 4px 14px; font-size: var(--t5); font-weight: var(--fw-bold); color: var(--ink); background: var(--neutral-soft); border-radius: 999px; white-space: nowrap; }
+.pt-cell { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 94px; padding: 5px 20px; font-size: 32px; line-height: 1.25; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--warn); border-radius: var(--r-md); }
+.pt-cell.b { border-left-color: var(--correct); }
+.pt-cell.k { border-left-color: var(--accent); }  /* 中欄也是文字時（段落｜寫法｜效果）用 */
+.pt-cell.blank, .chunk .blank { border-style: dashed; color: var(--muted); }
+.pt-cell.b.blank { border-left: 8px solid var(--correct); }
+.pt .kw, .chunk .kw, .pt-src .kw { color: var(--accent); font-weight: var(--fw-bold); }
+.pt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
+.pt-link.sm b { font-size: var(--t4); }
+.pt-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+.pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
+.pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
+.chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }
+.chunk-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
+.chunk-lab { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 10px; font-size: var(--t5); font-weight: var(--fw-bold); line-height: 1.2; border-radius: var(--r-md); }
+.chunk-row > .ck { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 80px; padding: 4px 16px; font-size: 32px; line-height: 1.2; white-space: nowrap; background: var(--surface); border: 2px solid var(--line); border-top: 8px solid var(--line-mid); border-radius: var(--r-md); }
+.chunk-row > .ck.f { background: none; border: 0; padding: 4px 2px; color: var(--accent); font-weight: var(--fw-bold); }
+.chunk-lab.r1 { background: var(--warn-soft); color: var(--warn); }    .chunk-row > .ck.r1 { border-top-color: var(--warn); }
+.chunk-lab.r2 { background: var(--correct-soft); color: var(--correct); } .chunk-row > .ck.r2 { border-top-color: var(--correct); }
+.chunk-lab.r3 { background: var(--accent-soft); color: var(--accent); }   .chunk-row > .ck.r3 { border-top-color: var(--accent); }
+.chunk-lab.r4 { background: var(--neutral-soft); color: var(--accent-2); } .chunk-row > .ck.r4 { border-top-color: var(--accent-2); }
+.chunk-lab.f { color: var(--muted); }
+@media (max-width: 768px) {
+  .pt, .pt.has-tag { gap: 6px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .pt.has-tag > .pt-tag, .pt.has-tag > .pt-corner { grid-column: 1 / -1; justify-self: start; }
+  .pt-cell { min-height: 0; padding: 6px 10px; font-size: var(--t4); border-left-width: 5px; }
+  .pt-link { font-size: var(--t4); }
+  .chunk { overflow-x: auto; justify-content: start; }
+  .chunk-row > .ck { min-height: 0; padding: 4px 8px; font-size: var(--t4); }
+  .pt-tip { margin: 0; }
+}
+/* ===== /DS-PATCH deck-pattern-table ===== */
+/* ===== DS-PATCH deck-pattern-visual（2026-12-06，國語其他節次「一眼看懂」六種版型，老師確認範本後定版）=====
+   搭配 deck-pattern-table（.pt）一起用。範本：教學簡報/_工具/範本/國語_結構對照版型範本.html
+   A .glyph-row/.glyph 字形卡：一字一卡，大字＋注音＋易錯點（.hint）＋語詞（.wd）；欄數 style="--n:字數"（4～6）。
+   B .pt.char 形音義表：字（形）｜注音（音）｜意思（義）｜語詞（用）四欄分開，整列 .pt-row 一次揭露；五列以上加 .dense。
+     .pt.grp 同部件複習：左欄 .pt-tag 放共同部件，右三欄 .pt-cell.gc 各放一字（.g 大字、.m 注音／部首・語詞）。
+   C／E 對照表、骨架表：直接用 .pt（三欄都文字時中欄 .pt-cell.k）。
+   D .mood 心情曲線：SVG，每個點一個 <g data-reveal>（只淡入不位移）。
+   F 近義詞：.pt.has-tag＋中欄 .pt-link.eq（≈）。 */
+.pt.dense .pt-cell { min-height: 72px; }
+.pt-head.n { background: var(--neutral-soft); color: var(--accent-2); }
+.pt-head small { display: block; font-size: var(--t5); font-weight: 400; opacity: .8; }
+.pt-cell.n { border-left-color: var(--accent-2); }
+.pt-link.eq { font-size: 56px; font-weight: var(--fw-bold); }
+.glyph-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s4); }
+.glyph { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--s3) var(--s3) var(--s4);
+  background: var(--surface); border: 2px solid var(--line); border-top: 8px solid var(--accent); border-radius: var(--r-lg); }
+.glyph .ch { font-size: 128px; line-height: 1.05; font-weight: var(--fw-bold); }
+.glyph .zy { font-size: var(--t5); color: var(--muted); margin-bottom: 6px; }
+.glyph .hint { width: 100%; text-align: center; font-size: var(--t4); line-height: 1.3; padding: 6px 0; border-top: 2px dashed var(--line); }
+.glyph .hint b { color: var(--accent); }
+.glyph .wd { width: 100%; text-align: center; font-size: var(--t5); color: var(--muted); padding-top: 6px; border-top: 2px dashed var(--line); }
+.pt.char { grid-template-columns: 200px 220px minmax(0, 1fr) minmax(0, 1.1fr); }
+.pt.char .pt-cell.ch { font-size: 80px; line-height: 1; font-weight: var(--fw-bold); padding: 4px 8px; }
+.pt.char .pt-cell.zy { font-size: 44px; letter-spacing: .06em; }
+.pt.char.dense .pt-cell.ch { font-size: 64px; }
+.pt.char.dense .pt-cell.zy { font-size: 38px; }
+.pt.grp { grid-template-columns: 150px repeat(3, minmax(0, 1fr)); }
+.pt.grp .pt-tag { font-size: 40px; padding: 6px 18px; }
+.pt-cell.gc { justify-content: flex-start; gap: 18px; text-align: left; }
+.pt-cell.gc .g { font-size: 64px; line-height: 1; font-weight: var(--fw-bold); }
+.pt-cell.gc .m { display: flex; flex-direction: column; font-size: var(--t5); line-height: 1.3; color: var(--muted); }
+.pt-cell.gc .m b { color: var(--ink); font-size: var(--t4); }
+.pt-cell.none { visibility: hidden; }
+.mood svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mood g[data-reveal] { transform: none; }
+.mood .axis { stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 8; }
+.mood .seg { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+.mood .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 5; }
+.mood .dot.up { fill: var(--correct); } .mood .dot.down { fill: var(--warn); }
+.mood .nm, .mood .bd { paint-order: stroke; stroke: var(--bg); stroke-width: 12px; stroke-linejoin: round; }
+.mood .nm { font-size: 36px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.mood .bd { font-size: 26px; fill: var(--ink); text-anchor: middle; }
+.mood .ax { font-size: 24px; fill: var(--muted); }
+@media (max-width: 768px) {
+  .glyph-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glyph .ch { font-size: 88px; }
+  .pt.char, .pt.grp { grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr); }
+  .pt.char .pt-cell.ch, .pt-cell.gc .g { font-size: 48px; }
+  .pt.char .pt-cell.zy { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-pattern-visual ===== */
 </style>
 </head>
 <body data-lesson="國L11-4">
@@ -2436,12 +2532,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
         <div class="head">範文（謎底：教室的電風扇）</div>
         <div class="body">天花板上住著一隻<b>大蜻蜓</b>。牠有三片薄薄的翅膀，卻從來不飛走，只在原地轉圈圈。天氣一熱，牠就轉得特別賣力，把涼風分給每一個同學；天氣冷了，牠又安安靜靜的睡著。下課鐘響，最後一個離開教室的人，總會伸手把牠關上——牠才肯休息。</div>
       </div>
-      <div class="action-list">
-        <div class="item" data-reveal>借的名字：<b>大蜻蜓</b>（翅膀、會轉、待在上方，三個特徵都像）</div>
-        <div class="item" data-reveal>用了<b>轉化</b>：住著、賣力、睡著、肯休息——順便把第三節學的手法用上</div>
-        <div class="item" data-reveal>最後一句留提示：「伸手把牠關上」——讀者就猜出來了</div>
+      <div class="pt dense" style="grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr)">
+        <div class="pt-head a">寫法</div><div class="pt-head k">範文裡</div><div class="pt-head b">為什麼有效</div>
+        <div class="pt-row" data-reveal><div class="pt-cell"><b>借的名字</b></div><div class="pt-cell k"><span>大蜻蜓</span></div><div class="pt-cell b"><span>翅膀、會轉、待在上方，三個特徵都像</span></div></div>
+        <div class="pt-row" data-reveal><div class="pt-cell"><b>用了轉化</b></div><div class="pt-cell k"><span>住著、賣力、睡著、肯休息</span></div><div class="pt-cell b"><span>把第三節學的手法用上</span></div></div>
+        <div class="pt-row" data-reveal><div class="pt-cell"><b>留提示</b></div><div class="pt-cell k"><span>「伸手把牠關上」</span></div><div class="pt-cell b"><span>讀者就猜出來了</span></div></div>
       </div>
-
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="check" aria-labelledby="check-t" hidden>
