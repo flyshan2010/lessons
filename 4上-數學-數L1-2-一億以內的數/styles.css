@@ -99,7 +99,7 @@ button { font: inherit; }
   border-radius: 999px;
   background: var(--sect);
   color: #fff;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: .06em;
 }
@@ -146,7 +146,7 @@ p, li { font-size: 27px; line-height: 1.55; }
   bottom: 14px;
   margin: 0;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 24px;
   letter-spacing: .04em;
 }
 
@@ -192,12 +192,12 @@ p, li { font-size: 27px; line-height: 1.55; }
   border-radius: 999px;
   background: var(--mc);
   color: #fff;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
 }
 
 .menu-card h3 { font-size: 34px; margin-bottom: 6px; }
-.menu-card p { font-size: 22px; color: var(--muted); margin: 0; }
+.menu-card p { font-size: 24px; color: var(--muted); margin: 0; }
 
 /* ── 位值表（數學核心元件） ── */
 .pv-wrap { display: flex; justify-content: center; margin: 10px 0 18px; }
@@ -244,7 +244,7 @@ p, li { font-size: 27px; line-height: 1.55; }
 .pv-table td.hi { color: var(--accent); background: #DCE9FF; }
 .pv-table td.zero { color: var(--muted); }
 
-.pv-legend { display: flex; justify-content: center; gap: 26px; margin-top: 6px; font-size: 22px; color: var(--muted); }
+.pv-legend { display: flex; justify-content: center; gap: 26px; margin-top: 6px; font-size: 24px; color: var(--muted); }
 .pv-legend span::before { content: "■ "; }
 .pv-legend .lg-wan::before { color: #1B57C9; }
 .pv-legend .lg-one::before { color: var(--muted); }
@@ -323,7 +323,7 @@ p, li { font-size: 27px; line-height: 1.55; }
 
 .num-big { font-family: var(--font-num); font-size: 60px; line-height: 1.05; font-weight: 700; }
 .num-read { font-size: 25px; color: var(--sect); font-weight: 700; }
-.num-meta { font-size: 21px; color: var(--muted); }
+.num-meta { font-size: 24px; color: var(--muted); }
 
 /* ── 版面：兩欄比較 ── */
 .comparison-grid {
@@ -380,7 +380,7 @@ p, li { font-size: 27px; line-height: 1.55; }
 
 .step-body { flex: 1; }
 .step-body strong { font-size: 29px; }
-.step-body p { margin: 3px 0 0; font-size: 23px; color: var(--muted); }
+.step-body p { margin: 3px 0 0; font-size: 24px; color: var(--muted); }
 
 /* ── 版面：一般表格 ── */
 table.grid { width: 100%; border-collapse: separate; border-spacing: 0 9px; }
@@ -407,7 +407,7 @@ table.grid tbody td {
 
 table.grid tbody td:first-child { border-left: 3px solid var(--line); border-radius: 14px 0 0 14px; }
 table.grid tbody td:last-child { border-right: 3px solid var(--line); border-radius: 0 14px 14px 0; }
-table.grid tbody .cue { display: block; font-size: 20px; color: var(--muted); }
+table.grid tbody .cue { display: block; font-size: 24px; color: var(--muted); }
 table.grid tbody tr.is-focus td { border-color: var(--sect); background: #EEF4FE; }
 
 /* ── 引用／提示泡泡 ── */
@@ -433,14 +433,14 @@ table.grid tbody tr.is-focus td { border-color: var(--sect); background: #EEF4FE
   font-size: 24px;
 }
 
-.note { font-size: 23px; color: var(--muted); }
+.note { font-size: 24px; color: var(--muted); }
 
 /* ── 漸進揭示 ── */
 .js .fragment { transition: opacity 190ms ease, transform 190ms ease, visibility 190ms linear; }
 
 .js .fragment:not(.is-revealed) {
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
   transform: translateY(8px);
 }
 
@@ -474,8 +474,8 @@ table.grid tbody tr.is-focus td { border-color: var(--sect); background: #EEF4FE
 .controls button:hover,
 .controls button:focus-visible { background: rgb(255 255 255 / 20%); }
 
-.status { min-width: 118px; margin: 0; text-align: center; font-size: 16px; }
-.step-status { margin-left: 8px; color: #BBD3FF; font-size: 13px; font-weight: 700; }
+.status { min-width: 118px; margin: 0; text-align: center; font-size: 24px; }
+.step-status { margin-left: 8px; color: #BBD3FF; font-size: 24px; font-weight: 700; }
 
 .progress {
   position: fixed;

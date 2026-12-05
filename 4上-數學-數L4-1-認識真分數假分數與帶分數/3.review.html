@@ -2036,6 +2036,46 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .deck .q-options { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); }
 .deck .quiz .fig-row { margin-bottom:0; }
 
+/* ===== DS-PATCH deck-quiz-compact（DT 線 2026-12-05，v4）=====
+   投影頁（.slide 內）的選擇題／排序題／拖曳題，作答後回饋＋答案帶常把整頁推過 HUD（全庫 check_deck 實測 419 頁溢出中約 360 頁屬此型）。
+   ①作答回饋與「對答案／重做」按鈕列同一列（只認裝著按鈕的 .row；放圖的 .row、按鈕直接放題組裡的舊寫法都不動）
+   ②選擇題恰好四個選項排 2×2（圖左題右 .qsplit 內維持單欄、是非題不動）；選項很短時頁面自選 .q-options.cols-4 排一列
+   ③有題組的頁：題組內距與間距、答案帶上下內距、排序題項目上下內距與間距各收一級（低權重，頁內設定優先）
+   ④拖曳題卡片池排在上方、區塊橫排：頁面自選 .drag-match.pool-top。字級一律不動。 */
+@media (min-width: 769px) {
+  .slide :is(.quiz, .order-q):has(> .row > :is(button, .ds-btn)) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-flow: row dense; column-gap: var(--s3); }
+  :where(.slide) :is(.quiz, .order-q) { row-gap: var(--s2); padding: var(--s3) var(--s4); }
+  .slide :is(.quiz, .order-q):has(> .row > :is(button, .ds-btn)) > * { grid-column: 1 / -1; }
+  .slide :is(.quiz, .order-q) > .row:has(> :is(button, .ds-btn)) { grid-column: 1; align-self: center; }
+  .slide :is(.quiz, .order-q):has(> .row > :is(button, .ds-btn)) > .ans-feedback { grid-column: 2; margin-top: 0; align-self: center; }
+  .slide .quiz:not(.qsplit .quiz):not([data-mode="tf"]) > .q-options:not(.cols-4):has(> .q-opt:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide .quiz > .q-options.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :where(.slide .order-q) .order-list { gap: var(--s1); }
+  :where(.slide .order-q) .order-item { padding-top: var(--s1); padding-bottom: var(--s1); }
+  .slide .drag-match.pool-top { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .slide .drag-match.pool-top .zones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .slide:has(.quiz, .order-q, .drag-match) { gap: var(--s3); }
+  .slide:has(.quiz, .order-q, .drag-match) .takeaway-band { padding-top: var(--s2); padding-bottom: var(--s2); }
+}
+/* ===== /DS-PATCH deck-quiz-compact ===== */
+/* ===== DS-PATCH legacy-fallback（DT 線 2026-12-05）=====
+   舊檔內嵌的是舊版 DS，或 HTML class 與選擇器對不上 → 文字掉回瀏覽器預設 16px（U32）。
+   全用 :where() 零權重：只在「沒有任何規則管到」時接手，不會蓋掉頁內既有樣式。 */
+:where(.misconception > .wrong-side > .head, .misconception > .right-side > .head, .misconception > .head) { font-size: var(--t3); font-weight: var(--fw-bold); }
+:where(.misconception > .wrong-side > .body, .misconception > .right-side > .body, .misconception > .body) { font-size: var(--t4); }
+:where(.figure-block > .caption) { font-size: var(--t4); }
+:where(.slide .q-stem) { font-size: var(--t3); font-weight: var(--fw-bold); line-height: var(--lh-normal); }
+:where(.takeaway-band > span:not(.icon)) { font-size: var(--t3); font-weight: var(--fw-bold); }
+/* .paper-note（紙本提示條）DS core 原本沒有，頁面漏帶 CSS 就變無樣式小字（U27 G）；與各頁常用寫法一致 */
+:where(.paper-note) { display: flex; align-items: flex-start; gap: var(--s3); background: var(--accent-soft);
+  border: var(--line-mid) dashed var(--accent); border-radius: var(--r-md); padding: var(--s4); font-size: var(--t4); line-height: var(--lh-normal); }
+:where(.paper-note .ico) { width: 1.4em; height: 1.4em; flex: none; color: var(--accent); }
+/* 舊寫法：.move 裡包兩顆按鈕（數L3 排序題）——DS 的 .move 是 44px 單鈕框，兩顆擠在一起被切掉；改左右並排 */
+.order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
+.order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
+/* ===== /DS-PATCH legacy-fallback ===== */
 </style>
 </head>
 <body>
@@ -2079,9 +2119,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     </section>
 
     <section class="slide" data-slide-id="s3" aria-labelledby="s3-t" hidden>
-      <div class="page-head"><span class="label">複習 3</span><h2 id="s3-t" class="title">在數線上看得最清楚25在 1 的左邊（真分數）；55剛好落在 1；75在 1 的右邊（假分數），也可以寫成125。</h2></div>
+      <div class="page-head"><span class="label">複習 3</span><h2 id="s3-t" class="title">在數線上看得最清楚</h2></div>
       <div class="figure-block" data-reveal="">
-<div class="figure"><svg aria-label="0到2的數線，每1平分成5格" role="img" style="width:100%;max-width:900px;height:auto" viewbox="0 0 900 170"><line stroke="var(--ink)" stroke-width="3" x1="60" x2="868" y1="115" y2="115"></line><polygon fill="var(--ink)" points="868,115 854,108 854,122"></polygon><line stroke="var(--ink)" stroke-width="3" x1="60.0" x2="60.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="60.0" y="161">0</text><line stroke="var(--ink)" stroke-width="2" x1="138.0" x2="138.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="216.0" x2="216.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="294.0" x2="294.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="372.0" x2="372.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="3" x1="450.0" x2="450.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="450.0" y="161">1</text><line stroke="var(--ink)" stroke-width="2" x1="528.0" x2="528.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="606.0" x2="606.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="684.0" x2="684.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="762.0" x2="762.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="3" x1="840.0" x2="840.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="840.0" y="161">2</text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="216.0" y="85"><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">5</span></span></text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="450.0" y="85"><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">5</span></span></text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="606.0" y="85"><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span></text><circle cx="216.0" cy="115" fill="var(--accent-2)" r="8"></circle><circle cx="450.0" cy="115" fill="var(--accent-2)" r="8"></circle><circle cx="606.0" cy="115" fill="var(--accent-2)" r="8"></circle></svg></div>
+<div class="figure"><svg aria-label="0到2的數線，每1平分成5格" role="img" style="width:100%;max-width:900px;height:auto" viewbox="0 0 900 170"><line stroke="var(--ink)" stroke-width="3" x1="60" x2="868" y1="115" y2="115"></line><polygon fill="var(--ink)" points="868,115 854,108 854,122"></polygon><line stroke="var(--ink)" stroke-width="3" x1="60.0" x2="60.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="60.0" y="161">0</text><line stroke="var(--ink)" stroke-width="2" x1="138.0" x2="138.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="216.0" x2="216.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="294.0" x2="294.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="372.0" x2="372.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="3" x1="450.0" x2="450.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="450.0" y="161">1</text><line stroke="var(--ink)" stroke-width="2" x1="528.0" x2="528.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="606.0" x2="606.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="684.0" x2="684.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="2" x1="762.0" x2="762.0" y1="106" y2="124"></line><line stroke="var(--ink)" stroke-width="3" x1="840.0" x2="840.0" y1="99" y2="131"></line><text fill="var(--ink)" font-size="26" text-anchor="middle" x="840.0" y="161">2</text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="216.0" y="62">2</text><line x1="200.0" x2="232.0" y1="70" y2="70" stroke="var(--accent)" stroke-width="3"></line><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="216.0" y="96">5</text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="450.0" y="62">5</text><line x1="434.0" x2="466.0" y1="70" y2="70" stroke="var(--accent)" stroke-width="3"></line><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="450.0" y="96">5</text><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="606.0" y="62">7</text><line x1="590.0" x2="622.0" y1="70" y2="70" stroke="var(--accent)" stroke-width="3"></line><text fill="var(--accent)" font-size="26" font-weight="700" text-anchor="middle" x="606.0" y="96">5</text><circle cx="216.0" cy="115" fill="var(--accent-2)" r="8"></circle><circle cx="450.0" cy="115" fill="var(--accent-2)" r="8"></circle><circle cx="606.0" cy="115" fill="var(--accent-2)" r="8"></circle></svg></div>
 <div class="caption">
 <div class="head">在數線上看得最清楚</div>
 <div class="body"><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">5</span></span> 在 1 的左邊（真分數）；<span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">5</span></span> 剛好落在 1；<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span> 在 1 的右邊（假分數），也可以寫成 <span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">5</span></span></span>。</div>
