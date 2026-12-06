@@ -2082,6 +2082,31 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body>
@@ -2200,9 +2225,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="misc1" aria-labelledby="misc1-t" hidden>
 <div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="misc1-t" class="title">換算易錯（一）：餘數當成分母</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="text"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">4</span></span>＝9÷4＝2…1，寫成 <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">4</span><span class="den">1</span></span></span>（把餘數當分母）。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="text"><b>分母永遠不變</b>，還是 4；餘數 1 才是分子 → <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span>。</div></div>
+        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="key">把餘數當分母</div><div class="text"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">4</span></span>＝9÷4＝2…1，寫成 <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">4</span><span class="den">1</span></span></span>（把餘數當分母）。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key"><b>分母不變</b>，餘數是分子</div><div class="text"><b>分母永遠不變</b>，還是 4；餘數 1 才是分子 → <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span>。</div></div>
       </div>
 
     </section>
@@ -2210,9 +2235,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="misc1b" aria-labelledby="misc1b-t" hidden>
 <div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="misc1b-t" class="title">換算易錯（二）：商和餘寫顛倒</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="text">商和餘數寫顛倒，變成 <span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">4</span></span></span>。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="text">商＝合成了幾個 1（整數部分），餘＝剩下幾個單位（分子）。先問「合成幾個」再問「剩幾個」。</div></div>
+        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="key">商和餘數寫顛倒</div><div class="text">商和餘數寫顛倒，變成 <span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">4</span></span></span>。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key"><b>商是整數</b>，餘數是分子</div><div class="text">商＝合成了幾個 1（整數部分），餘＝剩下幾個單位（分子）。先問「合成幾個」再問「剩幾個」。</div></div>
       </div>
     </section>
 
@@ -2273,9 +2298,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="misc2" aria-labelledby="misc2-t" hidden>
 <div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="misc2-t" class="title">反向換算易錯（一）：乘完忘了加</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="text"><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span></span> → 只算 3×4＝12，忘了加分子，答成 <span class="frac" style="font-size:1.0em"><span class="num">12</span><span class="den">3</span></span>。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="text">分數部分的 2 個也要算進來：12＋2＝14 → <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">3</span></span>。<b>乘完一定要加</b>。</div></div>
+        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="key">乘完忘了加分子</div><div class="text"><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span></span> → 只算 3×4＝12，忘了加分子，答成 <span class="frac" style="font-size:1.0em"><span class="num">12</span><span class="den">3</span></span>。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key">乘完一定要<b>加分子</b></div><div class="text">分數部分的 2 個也要算進來：12＋2＝14 → <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">3</span></span>。<b>乘完一定要加</b>。</div></div>
       </div>
 
     </section>
@@ -2283,9 +2308,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="misc2b" aria-labelledby="misc2b-t" hidden>
 <div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="misc2b-t" class="title">反向換算易錯（二）：分母也乘進去</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="text">把分母也乘進去，答成 <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">12</span></span>。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="text">單位沒有變，還是三分之一，所以分母永遠是 3。</div></div>
+        <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="key">分母也乘進去</div><div class="text">把分母也乘進去，答成 <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">12</span></span>。</div></div>
+        <div class="becomes">其實</div>
+        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key"><b>分母不變</b>，還是 3</div><div class="text">單位沒有變，還是三分之一，所以分母永遠是 3。</div></div>
       </div>
     </section>
 

@@ -2086,6 +2086,31 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body>
@@ -2104,12 +2129,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="page-head"><span class="label">錯題訂正 · 大數</span><h2 id="e1-t" class="title">空位沒有補 0</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 這一輪常錯</div>
+          <div class="mark">✗ 這一輪常錯</div><div class="key">空位沒補 0</div>
           <div class="text">8 個一百萬和 5 個一萬，寫成 85000000。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 訂正後</div>
+          <div class="mark">✓ 訂正後</div><div class="key">各自對到<b>自己的位數</b></div>
           <div class="text">兩份各自對到自己的位數：8000000 ＋ 50000 ＝ <strong>8050000</strong>。</div>
         </div>
       </div>
@@ -2119,12 +2144,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="page-head"><span class="label">錯題訂正 · 乘法</span><h2 id="e2-t" class="title">乘以整十，少補了一個 0</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 這一輪常錯</div>
+          <div class="mark">✗ 這一輪常錯</div><div class="key">47×20 只算 47×2</div>
           <div class="text">47 × 20：算出 47 × 2 ＝ 94 就收工。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 訂正後</div>
+          <div class="mark">✓ 訂正後</div><div class="key">乘整十，<b>後面補 0</b></div>
           <div class="text">乘以 20 ＝ 乘 2 再乘 10，<strong>後面要補一個 0</strong> → 940。</div>
         </div>
       </div>
@@ -2147,12 +2172,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="page-head"><span class="label">錯題訂正 · 角度</span><h2 id="e3-t" class="title">量角器讀錯圈</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 這一輪常錯</div>
+          <div class="mark">✗ 這一輪常錯</div><div class="key">小角讀成 120°</div>
           <div class="text">一個明顯比直角小的角，讀成外圈的 120°。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 訂正後</div>
+          <div class="mark">✓ 訂正後</div><div class="key">比直角小，<b>一定小於 90°</b></div>
           <div class="text">先判斷銳角還是鈍角：比直角小就<strong>一定小於 90°</strong>，讀 60°。</div>
         </div>
       </div>
@@ -2162,12 +2187,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="page-head"><span class="label">錯題訂正 · 分數</span><h2 id="e4-t" class="title">以為分數都比 1 小</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 這一輪常錯</div>
+          <div class="mark">✗ 這一輪常錯</div><div class="key">分數一定比 1 小</div>
           <div class="text">7 分之 9 比 1 小，因為它是分數。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>其實</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 訂正後</div>
+          <div class="mark">✓ 訂正後</div><div class="key">分子比分母大，<b>大於 1</b></div>
           <div class="text">分界線在分子與分母：分子比分母大就是<strong>假分數，大於 1</strong>。</div>
         </div>
       </div>
@@ -2190,12 +2215,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="page-head"><span class="label">錯題訂正 · 公里</span><h2 id="e5-t" class="title">沒換單位就比大小</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 這一輪常錯</div>
+          <div class="mark">✗ 這一輪常錯</div><div class="key">有 3 公里就比較長</div>
           <div class="text">3 公里 50 公尺 比 3500 公尺 長，因為有 3 公里。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 訂正後</div>
+          <div class="mark">✓ 訂正後</div><div class="key"><b>換成同單位</b>再比</div>
           <div class="text">換成同單位再比：3 公里 50 公尺 ＝ <strong>3050 公尺</strong>，比較短。</div>
         </div>
       </div>

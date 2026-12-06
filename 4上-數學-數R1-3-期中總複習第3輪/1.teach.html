@@ -2140,6 +2140,31 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body data-lesson="數R1-3">
@@ -2330,12 +2355,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">錯在哪一步 · 第一單元</span><h2 id="m1-t" class="title">他卡在第 2 步</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 他這樣寫</div>
+          <div class="mark">✗ 他這樣寫</div><div class="key">「萬」後面只接三位</div>
           <div class="text">一千零二萬零五百 → 1002500</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 錯在第 2 步</div>
+          <div class="mark">✓ 錯在第 2 步</div><div class="key">「萬」後面<b>接四位</b></div>
           <div class="text">「幾個萬」後面一定要接<strong>四位</strong>。1002 後面只接了三位，整個數少了一位 → 正確是 <strong>10020500</strong>。</div>
         </div>
       </div>
@@ -2385,12 +2410,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">錯在哪一步 · 第二單元</span><h2 id="m2-t" class="title">他卡在第 2 步</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 他這樣算</div>
+          <div class="mark">✗ 他這樣算</div><div class="key">中間的 0 跳過不算</div>
           <div class="text">406 × 5：把中間的 0 跳過，當成 46 × 5 ＝ 230</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 錯在第 2 步</div>
+          <div class="mark">✓ 錯在第 2 步</div><div class="key">0 要乘，也要<b>佔位</b></div>
           <div class="text">十位的 0 <strong>要乘、也要佔位</strong>：6×5＝30 寫 0 進 3；0×5＝0 加進位 3 → 3；4×5＝20 → <strong>2030</strong>。</div>
         </div>
       </div>
@@ -2439,12 +2464,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">錯在哪一步 · 第三單元</span><h2 id="m3-t" class="title">他卡在第 2 步</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 他這樣算</div>
+          <div class="mark">✗ 他這樣算</div><div class="key">只減掉一個角</div>
           <div class="text">360° － 115° ＝ 245°，就把 245° 當答案。</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 錯在第 2 步</div>
+          <div class="mark">✓ 錯在第 2 步</div><div class="key">已知的角<b>先加起來</b>再減</div>
           <div class="text">只減掉一個角，<strong>另一個 140° 忘了減</strong>。要把已知的兩個角先加起來再一起減 → <strong>105°</strong>。</div>
         </div>
       </div>
@@ -2497,12 +2522,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">錯在哪一步 · 第四單元</span><h2 id="m4-t" class="title">他卡在第 3 步</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 他這樣寫</div>
+          <div class="mark">✗ 他這樣寫</div><div class="key">餘數寫到分母</div>
           <div class="text">23 ÷ 6 ＝ 3 餘 5 → 寫成 3 又 5 分之 6</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 錯在第 3 步</div>
+          <div class="mark">✓ 錯在第 3 步</div><div class="key"><b>餘數是分子</b>，分母不變</div>
           <div class="text">餘數是<strong>分子</strong>，不是分母。分母跟原來的假分數一樣是 6 → <strong>3 又 6 分之 5</strong>。</div>
         </div>
       </div>
@@ -2551,12 +2576,12 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">錯在哪一步 · 第五單元</span><h2 id="m5-t" class="title">他卡在第 2 步</h2></div>
       <div class="misconception">
         <div class="wrong-side" data-reveal>
-          <div class="mark">✗ 他這樣寫</div>
+          <div class="mark">✗ 他這樣寫</div><div class="key">公尺超過 1000 沒進位</div>
           <div class="text">1 公里 400 公尺 ＋ 900 公尺 ＝ 1 公里 1300 公尺</div>
         </div>
-        <div class="becomes" data-reveal>→</div>
+        <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
-          <div class="mark">✓ 錯在第 2 步</div>
+          <div class="mark">✓ 錯在第 2 步</div><div class="key">滿 1000 公尺<b>進 1 公里</b></div>
           <div class="text">公尺的部分<strong>不可以超過 1000</strong>。滿 1000 要換成 1 公里進上去 → <strong>2 公里 300 公尺</strong>。</div>
         </div>
       </div>

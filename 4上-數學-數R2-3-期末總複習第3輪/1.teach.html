@@ -2164,6 +2164,31 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body data-lesson="數R2-3">
@@ -2329,9 +2354,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m6a" aria-labelledby="m6a-t" hidden>
       <div class="page-head"><span class="label">第六單元 · 訂正 ①</span><h2 id="m6a-t" class="title">估商估太大，怎麼辦</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="body">算 175 ÷ 25，把 25 看成 20，估商 8。<br>8 × 25 ＝ <b>200</b>，比 175 還大，就直接寫商是 8。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="body">乘起來比被除數大＝<b>商估太大</b>，要往下調：試 7 → 7 × 25 ＝ 175，剛好，商是 <b>7</b>，餘 0。</div></div>
+        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="key">估商太大照樣寫</div><div class="body">算 175 ÷ 25，把 25 看成 20，估商 8。<br>8 × 25 ＝ <b>200</b>，比 175 還大，就直接寫商是 8。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="key">乘完比較大，<b>商往下調</b></div><div class="body">乘起來比被除數大＝<b>商估太大</b>，要往下調：試 7 → 7 × 25 ＝ 175，剛好，商是 <b>7</b>，餘 0。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-target"></use></svg></span>
@@ -2365,9 +2390,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m6b" aria-labelledby="m6b-t" hidden>
       <div class="page-head"><span class="label">第六單元 · 訂正 ②</span><h2 id="m6b-t" class="title">末尾的 0，能刪幾個</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="body">算 7000 ÷ 250，把 7000 的三個 0 和 250 的一個 0 <b>全部劃掉</b>，寫成 7 ÷ 25。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="body">只能<b>兩邊各刪掉一樣多</b>：7000 ÷ 250 → 700 ÷ 25 ＝ <b>28</b>。</div></div>
+        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="key">兩邊的 0 全部劃掉</div><div class="body">算 7000 ÷ 250，把 7000 的三個 0 和 250 的一個 0 <b>全部劃掉</b>，寫成 7 ÷ 25。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="key">兩邊<b>刪一樣多</b>個 0</div><div class="body">只能<b>兩邊各刪掉一樣多</b>：7000 ÷ 250 → 700 ÷ 25 ＝ <b>28</b>。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-target"></use></svg></span>
@@ -2472,9 +2497,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m8" aria-labelledby="m8-t" hidden>
       <div class="page-head"><span class="label">第八單元 · 訂正 ③</span><h2 id="m8-t" class="title">順序做反了</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="body">算 120 − 15 × 6，先做 120 − 15 ＝ 105，再 105 × 6 ＝ <b>630</b>。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="body">先乘除後加減：15 × 6 ＝ 90，再 120 − 90 ＝ <b>30</b>。要先減就得加括號。</div></div>
+        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="key">由左往右先減</div><div class="body">算 120 − 15 × 6，先做 120 − 15 ＝ 105，再 105 × 6 ＝ <b>630</b>。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="key"><b>先乘除</b>，後加減</div><div class="body">先乘除後加減：15 × 6 ＝ 90，再 120 − 90 ＝ <b>30</b>。要先減就得加括號。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-target"></use></svg></span>
@@ -2535,9 +2560,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m9" aria-labelledby="m9-t" hidden>
       <div class="page-head"><span class="label">第九單元 · 訂正 ④</span><h2 id="m9-t" class="title">比大小看位數</h2></div>
       <div class="misconception">
-        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="body">比較 0.4 和 0.38，因為 0.38 有<b>兩位</b>、看起來比較長，就說 0.38 比較大。</div></div>
-        <div class="becomes">→</div>
-        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="body">從<b>最高位</b>比起：十分位 4 ＞ 3，所以 <b>0.4 比較大</b>。也可以把 0.4 想成 0.40。</div></div>
+        <div class="wrong-side"><div class="head"><span class="mark">✗</span> 常見錯法</div><div class="key">位數多的比較大</div><div class="body">比較 0.4 和 0.38，因為 0.38 有<b>兩位</b>、看起來比較長，就說 0.38 比較大。</div></div>
+        <div class="becomes">要改成</div>
+        <div class="right-side"><div class="head"><span class="mark">✓</span> 正確作法</div><div class="key">從<b>最高位</b>一位一位比</div><div class="body">從<b>最高位</b>比起：十分位 4 ＞ 3，所以 <b>0.4 比較大</b>。也可以把 0.4 想成 0.40。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-target"></use></svg></span>
