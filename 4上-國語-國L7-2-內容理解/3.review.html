@@ -2043,7 +2043,8 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
    ① .pt 句型拆解表：前半｜連接詞｜後半 三欄對齊（加 .has-tag 左側多一欄列標：課文／課本／換你）。
       揭露單位＝每一格（先出前半，問學生後半）；想整列一次出就把三格包進 .pt-row（subgrid）。表頭不揭露。.pt-src 放課文原句、.pt-tip 放判斷口訣。
    ② .chunk 積木拆解：短語逐塊對齊，表頭標詞性，每個例子一列（.chunk-row 用 subgrid，整列一次揭露）。
-      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。 */
+      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。
+   ③ 中欄 .pt-link 只放連接詞或線索，不加箭頭（學生會把「→」當成標點照抄，2026-12-06 老師裁定）；標點本身當中欄用 .pt-link.punct＋每格一個 <i>。 */
 .pt { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 10px 12px; align-items: stretch; }
 .pt.has-tag { grid-template-columns: auto minmax(0, 1fr) 190px minmax(0, 1fr); }
 .pt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
@@ -2061,6 +2062,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .pt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
 .pt-link.sm b { font-size: var(--t4); }
 .pt-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+/* 標點本身當中欄（破折號等）：畫成稿紙方格，一格一個符號，學生看得出「占幾格」、不會當成線或箭頭 */
+.pt-link.punct b { display: inline-flex; font-weight: var(--fw-bold); }
+.pt-link.punct i { display: grid; place-items: center; width: 64px; height: 64px; font-style: normal; font-size: 44px; line-height: 1; color: var(--ink); background: var(--surface); border: 2px solid var(--muted); }
+.pt-link.punct i + i { border-left: 1px dashed var(--muted); }
+.pt-link.punct.sm i { width: 48px; height: 48px; font-size: 32px; }
 .pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
 .pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
 .chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }

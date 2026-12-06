@@ -2083,7 +2083,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
    ① .pt 句型拆解表：前半｜連接詞｜後半 三欄對齊（加 .has-tag 左側多一欄列標：課文／課本／換你）。
       揭露單位＝每一格（先出前半，問學生後半）；想整列一次出就把三格包進 .pt-row（subgrid）。表頭不揭露。.pt-src 放課文原句、.pt-tip 放判斷口訣。
    ② .chunk 積木拆解：短語逐塊對齊，表頭標詞性，每個例子一列（.chunk-row 用 subgrid，整列一次揭露）。
-      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。 */
+      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。
+   ③ 中欄 .pt-link 只放連接詞或線索，不加箭頭（學生會把「→」當成標點照抄，2026-12-06 老師裁定）；標點本身當中欄用 .pt-link.punct＋每格一個 <i>。 */
 .pt { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 10px 12px; align-items: stretch; }
 .pt.has-tag { grid-template-columns: auto minmax(0, 1fr) 190px minmax(0, 1fr); }
 .pt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
@@ -2101,6 +2102,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .pt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
 .pt-link.sm b { font-size: var(--t4); }
 .pt-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+/* 標點本身當中欄（破折號等）：畫成稿紙方格，一格一個符號，學生看得出「占幾格」、不會當成線或箭頭 */
+.pt-link.punct b { display: inline-flex; font-weight: var(--fw-bold); }
+.pt-link.punct i { display: grid; place-items: center; width: 64px; height: 64px; font-style: normal; font-size: 44px; line-height: 1; color: var(--ink); background: var(--surface); border: 2px solid var(--muted); }
+.pt-link.punct i + i { border-left: 1px dashed var(--muted); }
+.pt-link.punct.sm i { width: 48px; height: 48px; font-size: 32px; }
 .pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
 .pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
 .chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }
@@ -2337,8 +2343,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L8-3 · 首尾呼應</span><h2 id="echo-t" class="title">同一句話，出現兩次</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">誰</div><div class="pt-head k">怎麼出現</div><div class="pt-head b">同一句話</div>
-        <div class="pt-tag" data-reveal>第 1 段</div><div class="pt-cell" data-reveal>我腦中頓時</div><div class="pt-link sm" data-reveal><b>想起</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>「江湖救急，義所當為」</div>
-        <div class="pt-tag" data-reveal>第 6 段</div><div class="pt-cell" data-reveal>大姐姐</div><div class="pt-link sm" data-reveal><b>脫口而出</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>「江湖救急，義所當為呀！」</div>
+        <div class="pt-tag" data-reveal>第 1 段</div><div class="pt-cell" data-reveal>我腦中頓時</div><div class="pt-link sm" data-reveal><b>想起</b></div><div class="pt-cell b" data-reveal>「江湖救急，義所當為」</div>
+        <div class="pt-tag" data-reveal>第 6 段</div><div class="pt-cell" data-reveal>大姐姐</div><div class="pt-link sm" data-reveal><b>脫口而出</b></div><div class="pt-cell b" data-reveal>「江湖救急，義所當為呀！」</div>
       </div>
       <div class="pt-tip" data-reveal>寫在故事結束前，回應了第一段，整件事就被<b>收攏</b>起來</div>
       <div class="takeaway-band" data-reveal>
@@ -2423,8 +2429,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L8-3 · 句型一</span><h2 id="sent1-t" class="title">並列複句：不是……而是……</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">不是（先否定的）</div><div class="pt-head k">連接詞</div><div class="pt-head b">而是（真正的答案）</div>
-        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>說這句話的人，<span class="kw">不是</span>電影裡的大俠</div><div class="pt-link" data-reveal><b>而是</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>位大姐姐</div>
-        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>我的考卷沒寫完，<span class="kw">不是</span>看不懂題目</div><div class="pt-link" data-reveal><b>而是</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>沒有控制好考試時間</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>說這句話的人，<span class="kw">不是</span>電影裡的大俠</div><div class="pt-link" data-reveal><b>而是</b></div><div class="pt-cell b" data-reveal>位大姐姐</div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>我的考卷沒寫完，<span class="kw">不是</span>看不懂題目</div><div class="pt-link" data-reveal><b>而是</b></div><div class="pt-cell b" data-reveal>沒有控制好考試時間</div>
       </div>
       <div class="pt-tip" data-reveal>前面<b>否定</b>，後面才是<b>真的</b></div>
       <div class="takeaway-band" data-reveal>
@@ -2437,8 +2443,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L8-3 · 句型二</span><h2 id="sent2-t" class="title">承接複句：一……就……</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">一（先發生的事）</div><div class="pt-head k">順序</div><div class="pt-head b">就（緊接著發生的事）</div>
-        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>我<span class="kw">一</span>接過折疊傘</div><div class="pt-link sm" data-reveal><b>緊接著</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>她<span class="kw">就</span>踩著水花走了</div>
-        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>爸爸<span class="kw">一</span>下班回到家</div><div class="pt-link sm" data-reveal><b>緊接著</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>我們<span class="kw">就</span>衝上去擁抱他</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>我<span class="kw">一</span>接過折疊傘</div><div class="pt-link sm" data-reveal><b>緊接著</b></div><div class="pt-cell b" data-reveal>她<span class="kw">就</span>踩著水花走了</div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>爸爸<span class="kw">一</span>下班回到家</div><div class="pt-link sm" data-reveal><b>緊接著</b></div><div class="pt-cell b" data-reveal>我們<span class="kw">就</span>衝上去擁抱他</div>
       </div>
       <div class="pt-tip" data-reveal>依<b>先後順序</b>連接兩件事</div>
       <div class="takeaway-band" data-reveal>

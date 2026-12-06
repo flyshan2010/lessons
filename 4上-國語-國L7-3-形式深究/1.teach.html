@@ -2086,7 +2086,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
    ① .pt 句型拆解表：前半｜連接詞｜後半 三欄對齊（加 .has-tag 左側多一欄列標：課文／課本／換你）。
       揭露單位＝每一格（先出前半，問學生後半）；想整列一次出就把三格包進 .pt-row（subgrid）。表頭不揭露。.pt-src 放課文原句、.pt-tip 放判斷口訣。
    ② .chunk 積木拆解：短語逐塊對齊，表頭標詞性，每個例子一列（.chunk-row 用 subgrid，整列一次揭露）。
-      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。 */
+      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。
+   ③ 中欄 .pt-link 只放連接詞或線索，不加箭頭（學生會把「→」當成標點照抄，2026-12-06 老師裁定）；標點本身當中欄用 .pt-link.punct＋每格一個 <i>。 */
 .pt { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 10px 12px; align-items: stretch; }
 .pt.has-tag { grid-template-columns: auto minmax(0, 1fr) 190px minmax(0, 1fr); }
 .pt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
@@ -2104,6 +2105,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .pt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
 .pt-link.sm b { font-size: var(--t4); }
 .pt-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+/* 標點本身當中欄（破折號等）：畫成稿紙方格，一格一個符號，學生看得出「占幾格」、不會當成線或箭頭 */
+.pt-link.punct b { display: inline-flex; font-weight: var(--fw-bold); }
+.pt-link.punct i { display: grid; place-items: center; width: 64px; height: 64px; font-style: normal; font-size: 44px; line-height: 1; color: var(--ink); background: var(--surface); border: 2px solid var(--muted); }
+.pt-link.punct i + i { border-left: 1px dashed var(--muted); }
+.pt-link.punct.sm i { width: 48px; height: 48px; font-size: 32px; }
 .pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
 .pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
 .chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }
@@ -2284,7 +2290,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L7-3 · 修辭 1</span><h2 id="metaphor-t" class="title">譬喻：用大家熟悉的東西來說明</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">喻體（要說的東西）</div><div class="pt-head k">喻詞</div><div class="pt-head b">喻依（拿來比的東西）</div>
-        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>淚</div><div class="pt-link" data-reveal><b>如</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>雨下</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>淚</div><div class="pt-link" data-reveal><b>如</b></div><div class="pt-cell b" data-reveal>雨下</div>
       </div>
       <div class="pt-tip" data-reveal>怎麼判斷：兩樣東西<b>本來不同</b>，卻有<b>共同的特點</b><br>喻詞：像、如、好像、彷彿——有喻詞的叫「<b>明喻</b>」</div>
       <div class="takeaway-band" data-reveal>
@@ -2404,7 +2410,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L7-3 · 修辭 3</span><h2 id="hyperbole-t" class="title">誇張：故意說得比實際更大</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">實際上</div><div class="pt-head k">寫法</div><div class="pt-head b">課文寫成</div>
-        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>心裡很高興，但真的不會爬整棵樹</div><div class="pt-link" data-reveal><b>放大</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>高興得<span class="kw">滿樹爬上爬下</span></div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>心裡很高興，但真的不會爬整棵樹</div><div class="pt-link" data-reveal><b>放大</b></div><div class="pt-cell b" data-reveal>高興得<span class="kw">滿樹爬上爬下</span></div>
       </div>
       <div class="pt-tip" data-reveal>把程度<b>故意放大</b>給你看＝誇張<br>和譬喻的差別：誇張<b>沒有</b>拿另一樣東西來比，也<b>沒有</b>喻詞</div>
       <div class="takeaway-band" data-reveal>
@@ -2465,8 +2471,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L7-3 · 句型</span><h2 id="clause-t" class="title">轉折複句：「……，其實……」</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">什麼情況</div><div class="pt-head k">連接詞</div><div class="pt-head b">另一種情況（轉個彎）</div>
-        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>松鼠先生第一口吃到的</div><div class="pt-link" data-reveal><b>其實</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>是沾了眼淚的麵包</div>
-        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>別看她一副不在意的樣子</div><div class="pt-link" data-reveal><b>其實</b><span aria-hidden="true">→</span></div><div class="pt-cell b" data-reveal>心裡很難過</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-cell" data-reveal>松鼠先生第一口吃到的</div><div class="pt-link" data-reveal><b>其實</b></div><div class="pt-cell b" data-reveal>是沾了眼淚的麵包</div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal>別看她一副不在意的樣子</div><div class="pt-link" data-reveal><b>其實</b></div><div class="pt-cell b" data-reveal>心裡很難過</div>
       </div>
       <div class="pt-tip" data-reveal>前後意思<b>相對</b>，語氣<b>轉個彎</b>——「其實」後面才是真正的情形</div>
     </section>
