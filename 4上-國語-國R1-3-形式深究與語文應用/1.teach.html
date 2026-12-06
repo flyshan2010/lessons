@@ -2116,6 +2116,30 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: flex; align-items: center; justify-content: center; text-align: center; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body data-lesson="國R1-3">
@@ -2274,11 +2298,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="r2" aria-labelledby="r2-t" hidden>
-      <div class="page-head"><span class="label">修辭 · 最易混的三個</span><h2 id="r2-t" class="title">譬喻、轉化、映襯怎麼分</h2></div><div class="flow-steps vertical"><div class="step" data-reveal><div class="badge">1</div><div class="head">先找喻詞</div><div class="body">有「像、好像、如同、彷彿」→ 多半是譬喻</div></div><div class="step" data-reveal><div class="badge">2</div><div class="head">沒有喻詞，看有沒有把物當人</div><div class="body">會笑、會生氣、會招手 → 轉化</div></div><div class="step" data-reveal><div class="badge">3</div><div class="head">看有沒有把相反的並排</div><div class="body">黑與白、冷與熱同時出現 → 映襯</div></div></div><div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">判準只有三句話：<b>找喻詞 → 看擬人 → 看相反</b></span></div>
+      <div class="page-head"><span class="label">修辭 · 最易混的三個</span><h2 id="r2-t" class="title">譬喻、轉化、映襯怎麼分</h2></div><div class="flow-steps vertical"><div class="step" data-reveal><div class="badge">1</div><div class="head">先找喻詞</div><div class="body">有「像、好像、如同、彷彿」，多半是譬喻</div></div><div class="step" data-reveal><div class="badge">2</div><div class="head">沒有喻詞，看有沒有把物當人</div><div class="body">會笑、會生氣、會招手，就是轉化</div></div><div class="step" data-reveal><div class="badge">3</div><div class="head">看有沒有把相反的並排</div><div class="body">黑與白、冷與熱同時出現，就是映襯</div></div></div><div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">判準只有三句話：<b>找喻詞 → 看擬人 → 看相反</b></span></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m1" aria-labelledby="m1-t" hidden>
-      <div class="page-head"><span class="label">錯在哪裡 · 修辭</span><h2 id="m1-t" class="title">「小河唱著歌」是譬喻嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="text">句子很生動，所以是譬喻。</div></div><div class="becomes" data-reveal>→</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="text">句中<strong>沒有喻詞</strong>，而是把小河當人寫（會唱歌）→ 這是<strong>轉化</strong>。生動與否不是判準，喻詞和擬人才是。</div></div></div>
+      <div class="page-head"><span class="label">錯在哪裡 · 修辭</span><h2 id="m1-t" class="title">「小河唱著歌」是譬喻嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="key">生動就是譬喻</div><div class="text">句子很生動，所以是譬喻。</div></div><div class="becomes" data-reveal>其實</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="key">小河唱歌是<b>轉化</b></div><div class="text">句中<strong>沒有喻詞</strong>，而是把小河當人寫（會唱歌），這是<strong>轉化</strong>。生動與否不是判準，喻詞和擬人才是。</div></div></div>
     </section>
 
     <section class="slide" data-slide-id="cp1" data-phase="learn" data-cp="C1" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="國R1-3" data-cp-kp="修辭" data-cp-hash="529c62" aria-labelledby="cp1-t" hidden>
@@ -2340,7 +2364,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m2" aria-labelledby="m2-t" hidden>
-      <div class="page-head"><span class="label">錯在哪裡 · 書信</span><h2 id="m2-t" class="title">祝候語可以直接接在正文後面嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="text">「……我下次再去看您敬祝身體健康」</div></div><div class="becomes" data-reveal>→</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="text">祝候語不能黏在正文後面。<strong>「敬祝」另起一行、祝福的話再抬高一行</strong>，位置錯了就算格式不對，這是最常被扣分的地方。</div></div></div>
+      <div class="page-head"><span class="label">錯在哪裡 · 書信</span><h2 id="m2-t" class="title">祝候語可以直接接在正文後面嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="key">祝候語接在正文後面</div><div class="text">「……我下次再去看您敬祝身體健康」</div></div><div class="becomes" data-reveal>要改成</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="key">「敬祝」<b>另起一行</b></div><div class="text">祝候語不能黏在正文後面。<strong>「敬祝」另起一行、祝福的話再抬高一行</strong>，位置錯了就算格式不對，這是最常被扣分的地方。</div></div></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="q3p" aria-labelledby="q3p-t" hidden>
@@ -2391,7 +2415,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m3" aria-labelledby="m3-t" hidden>
-      <div class="page-head"><span class="label">錯在哪裡 · 選材</span><h2 id="m3-t" class="title">材料愈多愈好嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="text">題目「一次難忘的合作」，把整個學期的活動全寫進去。</div></div><div class="becomes" data-reveal>→</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="text">材料要能<strong>證明你的立意</strong>。與「合作」無關的活動要捨棄；三則精準的材料，勝過十則湊數的。</div></div></div>
+      <div class="page-head"><span class="label">錯在哪裡 · 選材</span><h2 id="m3-t" class="title">材料愈多愈好嗎？</h2></div><div class="misconception" style="flex:none;"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="key">材料愈多愈好</div><div class="text">題目「一次難忘的合作」，把整個學期的活動全寫進去。</div></div><div class="becomes" data-reveal>其實</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="key">材料要<b>扣住題目</b></div><div class="text">材料要能<strong>證明你的立意</strong>。與「合作」無關的活動要捨棄；三則精準的材料，勝過十則湊數的。</div></div></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="q6" aria-labelledby="q6-t" hidden>
