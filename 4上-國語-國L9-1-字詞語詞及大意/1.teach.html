@@ -2215,10 +2215,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .zc-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr) repeat(5,auto);column-gap:var(--gap,32px);row-gap:0;flex:1;min-height:0}
 .zc-grid.n2{--n:2;max-width:1100px;width:100%;margin:0 auto}
 .zc-grid.n4{--n:4;--gap:24px}
-.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0}
-.zc-grid.n4 .zc{--gz:240px;padding:16px 16px 14px}
-.zc .gz{height:100%;width:auto;aspect-ratio:1;max-height:var(--gz);max-width:calc(100% - 64px)}
-.zc-top{min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
+.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);--zyw:72px}
+.zc-grid.n4 .zc{--gz:240px;--zyw:62px;padding:16px 16px 14px}
+/* 字格邊長＝min(列高, --gz, 欄寬−注音欄)；欄寬用容器單位，免得字格把卡片欄撐寬、注音與例句出格（12-06 老師回報） */
+.zc .gz{height:100%;width:auto;aspect-ratio:1;max-width:none;max-height:min(var(--gz),100cqw - var(--zyw))}
+.zc-top{container-type:inline-size;min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
 .zc-zy{display:flex;flex-direction:column;align-items:center;font:400 48px/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;color:var(--ink);min-width:1.3em}
 .zc-zy span{position:relative;display:block}
 .zc-zy .tone{position:absolute;left:90%;top:-.28em;font-size:.8em}
@@ -2253,6 +2254,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .dy-grid.n3 .dy{grid-template-columns:1fr;justify-items:center;padding:18px 18px}
 .dy-grid.n3 .gz{--gz:170px}
 .dy-rows{display:flex;flex-direction:column;gap:20px;width:100%}
+.dy-grid.n1{max-width:1440px;align-content:center}
+.dy-grid.n1 .dy{--gz:300px;align-items:center;padding:28px 30px}
+.dy-grid.n1 .dy .gz{--gz:300px}
+.dy-grid.n1 .dy-row .ws{font-size:38px}
+.dy-grid.n1 .dy-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:stretch}
 .dy-grid.n3 .dy-rows{gap:14px}
 .dy-row{border:2px solid var(--line);border-radius:var(--r-md);padding:16px 20px;background:#fff;display:flex;flex-direction:column;gap:6px}
 .dy-grid.n3 .dy-row{padding:10px 16px}
@@ -2281,6 +2287,14 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .xj-row.main .gz{border-width:4px}
 .xj-band{font-size:var(--t4);font-weight:700;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:12px}
 .xj-band .r{color:var(--accent)}
+.xj-row .t .z{margin-left:10px;color:var(--muted);font-weight:700;font-family:"BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;font-size:1.1em}
+.xj-band b{font-weight:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--warn) 30%,#fff) 55%)}
+/* 只有一組（同部件一家）：一字一欄，字在上、說明在下 */
+.xj-grid.solo{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));max-width:calc(var(--n,3) * 380px);width:100%;margin:0 auto}
+.xj-grid.solo .xj{--gz:min(220px,100%);justify-content:center}
+.xj-grid.solo .xj-row{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+.xj-grid.solo .xj-row .gz{width:220px;height:220px;max-width:100%}
+.xj-grid.solo .xj-row .t .w{font-size:var(--t4)}
 /* ===== /DS-PATCH deck-zc ===== */
 </style>
 </head>
