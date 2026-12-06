@@ -2079,10 +2079,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .zc-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr) repeat(5,auto);column-gap:var(--gap,32px);row-gap:0;flex:1;min-height:0}
 .zc-grid.n2{--n:2;max-width:1100px;width:100%;margin:0 auto}
 .zc-grid.n4{--n:4;--gap:24px}
-.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0}
-.zc-grid.n4 .zc{--gz:240px;padding:16px 16px 14px}
-.zc .gz{height:100%;width:auto;aspect-ratio:1;max-height:var(--gz);max-width:calc(100% - 64px)}
-.zc-top{min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
+.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);--zyw:72px}
+.zc-grid.n4 .zc{--gz:240px;--zyw:62px;padding:16px 16px 14px}
+/* 字格邊長＝min(列高, --gz, 欄寬−注音欄)；欄寬用容器單位，免得字格把卡片欄撐寬、注音與例句出格（12-06 老師回報） */
+.zc .gz{height:100%;width:auto;aspect-ratio:1;max-width:none;max-height:min(var(--gz),100cqw - var(--zyw))}
+.zc-top{container-type:inline-size;min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
 .zc-zy{display:flex;flex-direction:column;align-items:center;font:400 48px/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;color:var(--ink);min-width:1.3em}
 .zc-zy span{position:relative;display:block}
 .zc-zy .tone{position:absolute;left:90%;top:-.28em;font-size:.8em}
@@ -2117,6 +2118,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .dy-grid.n3 .dy{grid-template-columns:1fr;justify-items:center;padding:18px 18px}
 .dy-grid.n3 .gz{--gz:170px}
 .dy-rows{display:flex;flex-direction:column;gap:20px;width:100%}
+.dy-grid.n1{max-width:1440px;align-content:center}
+.dy-grid.n1 .dy{--gz:300px;align-items:center;padding:28px 30px}
+.dy-grid.n1 .dy .gz{--gz:300px}
+.dy-grid.n1 .dy-row .ws{font-size:38px}
+.dy-grid.n1 .dy-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:stretch}
 .dy-grid.n3 .dy-rows{gap:14px}
 .dy-row{border:2px solid var(--line);border-radius:var(--r-md);padding:16px 20px;background:#fff;display:flex;flex-direction:column;gap:6px}
 .dy-grid.n3 .dy-row{padding:10px 16px}
@@ -2145,6 +2151,14 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .xj-row.main .gz{border-width:4px}
 .xj-band{font-size:var(--t4);font-weight:700;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:12px}
 .xj-band .r{color:var(--accent)}
+.xj-row .t .z{white-space:nowrap;margin-left:10px;color:var(--muted);font-weight:700;font-family:"BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;font-size:1.1em}
+.xj-band b{font-weight:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--warn) 30%,#fff) 55%)}
+/* 只有一組（同部件一家）：一字一欄，字在上、說明在下 */
+.xj-grid.solo{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));max-width:calc(var(--n,3) * 380px);width:100%;margin:0 auto}
+.xj-grid.solo .xj{--gz:min(220px,100%);justify-content:center}
+.xj-grid.solo .xj-row{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+.xj-grid.solo .xj-row .gz{width:220px;height:220px;max-width:100%}
+.xj-grid.solo .xj-row .t .w{font-size:var(--t4)}
 /* ===== /DS-PATCH deck-zc ===== */
 </style>
 </head>
@@ -2392,19 +2406,14 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <!-- 10 多音字：曾 -->
     <section class="slide" data-slide-id="polyphone-ceng" aria-labelledby="polyphone-ceng-t" hidden>
       <div class="page-head"><span class="label">國L5-1 · 讀起來不一樣</span><h2 id="polyphone-ceng-t" class="title">「曾」有兩種讀法</h2></div>
-      <div class="compare-pair">
-        <div class="side is-focus" data-reveal>
-          <div class="head">曾 ㄘㄥˊ</div>
-          <div class="item">表示過去發生或經歷過的事</div>
-          <div class="item">曾經、不曾、似曾相識</div>
-          <div class="item">這輪明月曾經照過古人。</div>
-        </div>
-        <div class="vs">vs</div>
-        <div class="side" data-reveal>
-          <div class="head">曾 ㄗㄥ</div>
-          <div class="item">用在姓氏、親屬稱謂或地名</div>
-          <div class="item">曾祖父、曾孫、曾先生</div>
-          <div class="item">曾先生小時候背過唐詩三百首。</div>
+      <div class="dy-rule" data-reveal><span>先看意思</span><span class="q">經歷過？還是姓氏、稱謂？</span><span>→ 再決定讀音</span></div>
+      <div class="dy-grid n1">
+        <div class="dy" data-reveal>
+          <div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="曾"><g transform="scale(1,-1)"><clipPath id="zc5c66fe"><rect x="130" y="-195" width="765" height="395"/></clipPath><path class="k" d="M314 446Q313 448 313 449Q313 452 315 454Q316 456 320 456Q324 456 331 454L363 446Q371 444 384 438Q397 431 402 423Q407 414 407 401Q407 381 398 373Q389 365 381 365H380Q370 365 359 380Q351 388 341 404Q329 420 322 432Q315 444 314 446Z M551 397 564 415Q573 426 580 438L597 466Q607 482 610 493Q613 504 616 506Q617 507 619 507Q622 507 629 504Q641 500 655 490Q669 479 675 469Q681 462 681 457V454Q679 450 670 446L638 431L600 410Q579 398 578 397L559 386Q553 382 549 382Q548 382 547 383Q544 385 544 387Q544 389 545 390Z M293 280 287 268Q283 260 275 259Q266 259 257 276Q249 294 247 308L227 425Q223 450 218 465Q213 480 206 489Q199 497 190 505Q181 514 180 520V523Q180 528 183 530Q186 532 191 532H195Q223 528 226 528L255 521Q282 523 314 525Q347 528 365 529Q383 530 408 534Q433 537 480 544Q527 551 538 553Q549 555 595 564Q641 574 656 577Q671 580 691 587Q713 594 721 595H726Q737 595 751 592Q769 587 794 576Q818 565 832 551Q845 540 845 531V529Q844 526 835 516Q826 508 816 490Q806 474 802 462L751 326Q745 314 739 304Q733 294 724 287Q716 281 707 281H705Q696 282 691 296L684 310Q649 310 627 309Q605 308 547 302L412 288Q336 282 323 282Z M459 507Q427 503 397 500Q367 496 347 495L295 493L268 492Q283 404 286 380L295 312L369 319L455 328Z M509 334 589 347Q642 355 655 356Q669 356 679 353L696 347L727 452L735 496Q737 508 737 516Q737 526 734 530Q729 537 711 538H707Q697 538 679 535L615 528L515 516Q511 442 511 428Z M291 685 282 696Q277 702 277 705Q277 709 280 711Q281 712 283 712Q286 712 291 710L309 704L335 694Q345 690 361 682Q378 674 387 665Q397 656 402 646Q406 639 406 629Q406 625 405 620Q404 602 396 593Q388 585 378 585H377Q368 585 357 598Q348 606 335 625Q323 644 313 658Q303 671 291 685Z M559 592 540 581Q531 576 528 576Q525 577 524 580V581Q524 585 528 589L549 612Q553 618 573 646L593 674Q603 688 613 710Q624 732 625 746Q626 760 629 763Q632 764 636 764H641Q649 764 661 760Q673 756 689 747Q704 738 714 728Q723 719 723 714V713Q721 709 715 704L696 694Q687 690 671 676L630 642L591 612Z M364 -80 357 -107Q352 -122 344 -122H343Q336 -122 328 -108Q324 -102 318 -87Q311 -72 309 -64Q308 -60 308 -56Q308 -52 309 -48Q309 -42 314 -24Q319 -7 321 7Q323 20 325 45L326 83V116Q325 138 324 152Q323 166 317 182Q310 197 310 204Q311 210 316 214Q319 217 324 217Q331 217 341 212L367 201L447 213Q477 218 506 224Q534 230 553 235Q572 239 583 242Q596 246 601 246H606Q614 246 621 244Q633 241 647 232Q661 223 670 213Q680 204 681 199Q681 194 675 180Q669 168 667 146Q665 128 665 115V38Q665 26 669 -3Q673 -32 673 -48Q671 -62 667 -79Q662 -95 654 -109Q646 -124 635 -134Q623 -145 615 -145H613Q605 -145 600 -139Q595 -132 583 -110L560 -64L490 -70L409 -78Z M365 -44 464 -32Q472 -32 501 -26Q531 -21 545 -21Q565 -22 573 -25L599 -37Q603 -18 607 -1Q609 16 610 36L611 78Q599 76 592 74Q584 72 551 68L507 60L439 50Q416 46 407 46Q403 46 401 47L369 55Z M371 77Q390 78 399 80Q409 81 451 88Q494 96 517 101Q540 106 551 107H557Q575 107 585 102L611 92L610 154Q609 182 603 188Q595 196 573 196Q551 195 516 190Q481 185 453 182Q425 179 421 178L373 170Z"/><path class="r" clip-path="url(#zc5c66fe)" d="M314 446Q313 448 313 449Q313 452 315 454Q316 456 320 456Q324 456 331 454L363 446Q371 444 384 438Q397 431 402 423Q407 414 407 401Q407 381 398 373Q389 365 381 365H380Q370 365 359 380Q351 388 341 404Q329 420 322 432Q315 444 314 446Z M551 397 564 415Q573 426 580 438L597 466Q607 482 610 493Q613 504 616 506Q617 507 619 507Q622 507 629 504Q641 500 655 490Q669 479 675 469Q681 462 681 457V454Q679 450 670 446L638 431L600 410Q579 398 578 397L559 386Q553 382 549 382Q548 382 547 383Q544 385 544 387Q544 389 545 390Z M293 280 287 268Q283 260 275 259Q266 259 257 276Q249 294 247 308L227 425Q223 450 218 465Q213 480 206 489Q199 497 190 505Q181 514 180 520V523Q180 528 183 530Q186 532 191 532H195Q223 528 226 528L255 521Q282 523 314 525Q347 528 365 529Q383 530 408 534Q433 537 480 544Q527 551 538 553Q549 555 595 564Q641 574 656 577Q671 580 691 587Q713 594 721 595H726Q737 595 751 592Q769 587 794 576Q818 565 832 551Q845 540 845 531V529Q844 526 835 516Q826 508 816 490Q806 474 802 462L751 326Q745 314 739 304Q733 294 724 287Q716 281 707 281H705Q696 282 691 296L684 310Q649 310 627 309Q605 308 547 302L412 288Q336 282 323 282Z M459 507Q427 503 397 500Q367 496 347 495L295 493L268 492Q283 404 286 380L295 312L369 319L455 328Z M509 334 589 347Q642 355 655 356Q669 356 679 353L696 347L727 452L735 496Q737 508 737 516Q737 526 734 530Q729 537 711 538H707Q697 538 679 535L615 528L515 516Q511 442 511 428Z M291 685 282 696Q277 702 277 705Q277 709 280 711Q281 712 283 712Q286 712 291 710L309 704L335 694Q345 690 361 682Q378 674 387 665Q397 656 402 646Q406 639 406 629Q406 625 405 620Q404 602 396 593Q388 585 378 585H377Q368 585 357 598Q348 606 335 625Q323 644 313 658Q303 671 291 685Z M559 592 540 581Q531 576 528 576Q525 577 524 580V581Q524 585 528 589L549 612Q553 618 573 646L593 674Q603 688 613 710Q624 732 625 746Q626 760 629 763Q632 764 636 764H641Q649 764 661 760Q673 756 689 747Q704 738 714 728Q723 719 723 714V713Q721 709 715 704L696 694Q687 690 671 676L630 642L591 612Z M364 -80 357 -107Q352 -122 344 -122H343Q336 -122 328 -108Q324 -102 318 -87Q311 -72 309 -64Q308 -60 308 -56Q308 -52 309 -48Q309 -42 314 -24Q319 -7 321 7Q323 20 325 45L326 83V116Q325 138 324 152Q323 166 317 182Q310 197 310 204Q311 210 316 214Q319 217 324 217Q331 217 341 212L367 201L447 213Q477 218 506 224Q534 230 553 235Q572 239 583 242Q596 246 601 246H606Q614 246 621 244Q633 241 647 232Q661 223 670 213Q680 204 681 199Q681 194 675 180Q669 168 667 146Q665 128 665 115V38Q665 26 669 -3Q673 -32 673 -48Q671 -62 667 -79Q662 -95 654 -109Q646 -124 635 -134Q623 -145 615 -145H613Q605 -145 600 -139Q595 -132 583 -110L560 -64L490 -70L409 -78Z M365 -44 464 -32Q472 -32 501 -26Q531 -21 545 -21Q565 -22 573 -25L599 -37Q603 -18 607 -1Q609 16 610 36L611 78Q599 76 592 74Q584 72 551 68L507 60L439 50Q416 46 407 46Q403 46 401 47L369 55Z M371 77Q390 78 399 80Q409 81 451 88Q494 96 517 101Q540 106 551 107H557Q575 107 585 102L611 92L610 154Q609 182 603 188Q595 196 573 196Q551 195 516 190Q481 185 453 182Q425 179 421 178L373 170Z"/></g></svg></div>
+          <div class="dy-rows">
+            <div class="dy-row in-text"><div class="hd"><span class="py">ㄘㄥˊ</span><span class="kind">過去經歷過</span></div><div class="ws"><b>曾</b>經、不<b>曾</b>、似<b>曾</b>相識</div><div class="src">例：這輪明月<b>曾</b>經照過古人。</div><div class="src">課文：這輪明月，不只<b>曾</b>經照亮古人的窗前</div></div>
+            <div class="dy-row"><div class="hd"><span class="py">ㄗㄥ</span><span class="kind">姓氏、稱謂、地名</span></div><div class="ws"><b>曾</b>祖父、<b>曾</b>孫、<b>曾</b>先生</div><div class="src">例：<b>曾</b>先生小時候背過唐詩三百首。</div></div>
+          </div>
         </div>
       </div>
     </section>

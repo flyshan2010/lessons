@@ -2079,10 +2079,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .zc-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr) repeat(5,auto);column-gap:var(--gap,32px);row-gap:0;flex:1;min-height:0}
 .zc-grid.n2{--n:2;max-width:1100px;width:100%;margin:0 auto}
 .zc-grid.n4{--n:4;--gap:24px}
-.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0}
-.zc-grid.n4 .zc{--gz:240px;padding:16px 16px 14px}
-.zc .gz{height:100%;width:auto;aspect-ratio:1;max-height:var(--gz);max-width:calc(100% - 64px)}
-.zc-top{min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
+.zc{--gz:300px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:18px 22px 16px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:10px;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);--zyw:72px}
+.zc-grid.n4 .zc{--gz:240px;--zyw:62px;padding:16px 16px 14px}
+/* 字格邊長＝min(列高, --gz, 欄寬−注音欄)；欄寬用容器單位，免得字格把卡片欄撐寬、注音與例句出格（12-06 老師回報） */
+.zc .gz{height:100%;width:auto;aspect-ratio:1;max-width:none;max-height:min(var(--gz),100cqw - var(--zyw))}
+.zc-top{container-type:inline-size;min-height:0;display:flex;justify-content:center;align-items:center;gap:10px}
 .zc-zy{display:flex;flex-direction:column;align-items:center;font:400 48px/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;color:var(--ink);min-width:1.3em}
 .zc-zy span{position:relative;display:block}
 .zc-zy .tone{position:absolute;left:90%;top:-.28em;font-size:.8em}
@@ -2117,6 +2118,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .dy-grid.n3 .dy{grid-template-columns:1fr;justify-items:center;padding:18px 18px}
 .dy-grid.n3 .gz{--gz:170px}
 .dy-rows{display:flex;flex-direction:column;gap:20px;width:100%}
+.dy-grid.n1{max-width:1440px;align-content:center}
+.dy-grid.n1 .dy{--gz:300px;align-items:center;padding:28px 30px}
+.dy-grid.n1 .dy .gz{--gz:300px}
+.dy-grid.n1 .dy-row .ws{font-size:38px}
+.dy-grid.n1 .dy-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:stretch}
 .dy-grid.n3 .dy-rows{gap:14px}
 .dy-row{border:2px solid var(--line);border-radius:var(--r-md);padding:16px 20px;background:#fff;display:flex;flex-direction:column;gap:6px}
 .dy-grid.n3 .dy-row{padding:10px 16px}
@@ -2145,6 +2151,14 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .xj-row.main .gz{border-width:4px}
 .xj-band{font-size:var(--t4);font-weight:700;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:12px}
 .xj-band .r{color:var(--accent)}
+.xj-row .t .z{white-space:nowrap;margin-left:10px;color:var(--muted);font-weight:700;font-family:"BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti",serif;font-size:1.1em}
+.xj-band b{font-weight:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--warn) 30%,#fff) 55%)}
+/* 只有一組（同部件一家）：一字一欄，字在上、說明在下 */
+.xj-grid.solo{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));max-width:calc(var(--n,3) * 380px);width:100%;margin:0 auto}
+.xj-grid.solo .xj{--gz:min(220px,100%);justify-content:center}
+.xj-grid.solo .xj-row{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+.xj-grid.solo .xj-row .gz{width:220px;height:220px;max-width:100%}
+.xj-grid.solo .xj-row .t .w{font-size:var(--t4)}
 /* ===== /DS-PATCH deck-zc ===== */
 </style>
 </head>
@@ -2392,23 +2406,15 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <!-- 10 音同義不同：拒／距 -->
     <section class="slide" data-slide-id="ju" aria-labelledby="ju-t" hidden>
       <div class="page-head"><span class="label">國L6-1 · 音同義不同</span><h2 id="ju-t" class="title">同樣念ㄐㄩˋ，部首不同意思就不同</h2></div>
-      <div class="compare-pair">
-        <div class="side" data-reveal>
-          <div class="head">拒 ㄐㄩˋ（手部）</div>
-          <div class="item">巨 ＋ 手：用手推開、不接受</div>
-          <div class="item">拒絕、拒收</div>
+      <div class="xj-grid solo" style="--n:2">
+        <div class="xj" data-reveal>
+          <div class="xj-row"><div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="拒"><g transform="scale(1,-1)"><path class="k" d="M564 512Q579 506 586 498Q593 491 593 482V480Q593 476 587 464Q581 452 579 436Q575 420 574 409Q573 398 572 376L569 336Q607 340 631 342Q655 346 695 352Q735 359 753 364Q769 368 781 372Q791 376 797 376Q803 376 815 372Q827 368 844 355Q861 342 869 332Q877 323 877 318Q875 314 873 311L864 304Q859 300 853 292Q847 283 842 271Q837 260 830 238L814 187L831 172Q837 166 837 161Q837 160 836 158Q833 152 822 152L781 153Q771 153 731 150L696 148Q683 146 656 143Q628 140 608 137Q593 135 587 135H584L560 136L553 -28L716 -14L787 -8Q821 -6 834 -4Q847 -3 869 0Q889 3 900 3Q915 2 928 -2Q942 -6 957 -15Q971 -24 979 -33Q985 -40 985 -46Q985 -48 984 -50Q982 -58 976 -58H929L805 -54Q767 -54 745 -55Q722 -56 641 -63Q559 -69 542 -72Q525 -76 505 -80Q485 -84 473 -88Q462 -91 456 -91H453Q446 -91 439 -88Q429 -86 417 -79Q405 -72 394 -62Q384 -53 384 -48V-47Q385 -42 394 -42L499 -33L509 366Q510 383 510 394Q510 404 509 408Q509 418 506 444Q503 470 499 476L491 494Q475 494 463 496Q452 497 441 501Q429 504 421 514Q415 522 415 526V528Q417 533 427 534L451 538Q453 538 476 541Q499 544 571 556L666 569Q677 570 717 578Q756 584 766 586Q776 588 790 592Q805 596 813 597H817Q826 597 835 594Q845 590 864 581Q883 572 887 563Q889 558 889 554Q889 551 888 549Q885 544 869 544L828 542Q810 540 751 535Q693 529 668 526Q643 524 610 519Z M563 172Q607 175 649 179Q691 183 715 187L759 194L778 279Q782 297 782 307V310Q781 318 778 322Q774 326 765 328Q759 329 753 329Q746 329 739 328Q723 326 715 324L569 305Z"/><path class="r" d="M331 446Q348 450 357 453L373 458Q382 462 389 462Q392 463 395 463Q404 463 417 459Q433 455 442 448Q450 442 450 436Q449 432 442 427Q435 422 419 418L385 410Q379 409 356 406L330 402L325 264L413 314Q419 317 423 317Q427 317 429 314Q430 312 430 310Q430 305 422 299L325 224V68Q325 58 327 26Q328 -8 328 -24Q329 -32 329 -39Q329 -45 328 -49Q327 -64 322 -76Q318 -88 309 -108Q299 -128 288 -131Q281 -134 276 -134Q274 -134 272 -133Q268 -132 264 -127Q259 -122 252 -111L234 -87Q224 -74 215 -65L175 -29Q168 -23 168 -20Q168 -18 170 -17Q175 -14 180 -14L224 -27Q239 -32 248 -33Q252 -34 255 -34Q259 -34 262 -32Q267 -28 267 -18Q269 -8 271 23L280 192L191 130Q189 129 171 113L149 96Q147 94 137 85Q128 76 121 73H118Q112 73 100 79Q88 85 74 97Q61 109 57 112L48 121Q46 124 46 128Q46 131 47 134Q47 137 51 139Q55 141 63 142Q71 143 77 144Q81 146 101 154Q120 162 123 163L281 242L286 396L243 388Q223 384 208 383Q193 381 183 381H175Q167 381 159 382Q146 384 138 387Q129 390 123 396Q118 401 118 406V407Q120 411 128 412L156 416Q166 416 195 422L241 429L285 437V548Q284 582 281 607Q277 632 274 646Q270 660 266 669Q262 679 261 688Q261 696 266 700Q271 703 278 704Q287 704 301 699Q314 695 333 686Q351 677 358 666Q364 656 364 649V648Q364 641 357 626Q351 615 347 597L339 558Q337 538 335 509L333 468Z"/></g></svg></div><div class="t"><span class="p">手部</span><span class="z">ㄐㄩˋ</span>：巨＋手：用手推開、不接受<br><span class="w">拒絕、拒收</span></div></div>
         </div>
-        <div class="vs">同音</div>
-        <div class="side is-focus" data-reveal>
-          <div class="head">距 ㄐㄩˋ（足部）</div>
-          <div class="item">巨 ＋ 足：跟腳走的長度有關</div>
-          <div class="item">距離、相距、等距</div>
+        <div class="xj" data-reveal>
+          <div class="xj-row main"><div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="距"><g transform="scale(1,-1)"><path class="k" d="M587 530Q598 525 604 520Q610 516 612 510V507Q612 499 605 478Q602 470 599 446Q596 422 596 414L594 369L690 380Q700 380 728 386Q755 392 762 395Q770 397 788 404Q806 410 814 410H817Q828 410 841 404Q855 398 865 390Q876 384 885 374Q894 364 894 356Q893 350 886 344L876 332Q866 322 858 302Q850 281 844 257L835 227L844 216Q849 212 849 208Q849 207 848 206Q846 202 832 200L586 180V11Q600 12 613 14Q626 15 632 16L679 22L744 30L820 39Q846 42 866 45Q886 48 888 49H893Q903 49 911 46Q921 43 938 33Q956 23 966 13Q975 5 975 -2V-3Q974 -10 963 -14Q952 -18 936 -18L900 -16L848 -12H829Q799 -12 754 -14Q694 -18 658 -23L584 -36Q556 -42 541 -46Q526 -51 522 -51H519Q508 -51 496 -45Q482 -38 468 -28Q456 -18 451 -13Q447 -9 447 -6Q447 -5 448 -4Q450 -1 461 0L481 1Q498 2 509 3L534 6L536 394Q536 452 534 473Q532 493 530 505L525 526Q506 528 498 531Q489 534 480 538Q472 543 465 551Q460 557 460 561Q460 562 461 563Q464 566 474 568L496 571Q503 572 525 572Q548 574 584 577Q622 581 650 586L732 599Q774 605 788 609L814 616L839 624Q846 624 858 621Q870 617 877 614Q884 610 894 603Q904 596 904 591Q904 586 897 578Q890 570 866 566L840 562L794 555Q776 552 709 544Q642 536 630 534Z M590 216 778 239 799 328Q802 340 802 347Q802 353 800 356Q797 361 789 364Q780 366 769 366Q755 365 732 360L695 353Q666 347 645 342Q627 337 621 337H620L593 339Z"/><path class="r" d="M186 46 266 68 270 274Q270 299 268 323Q267 348 264 354L255 376L218 370L212 359Q209 352 202 349H199Q194 349 188 356Q180 366 178 381L160 488Q158 498 154 509Q152 520 148 526Q145 532 140 538L130 548Q125 552 124 556Q124 559 126 562Q129 564 134 565H139Q149 565 158 562L178 556L276 580Q282 581 297 586Q312 590 323 594Q335 598 346 603Q357 608 362 609Q368 609 382 605Q396 600 406 595Q416 590 426 580Q435 571 435 566V564Q435 561 432 556L421 542Q417 536 412 524Q406 512 405 506L382 420L390 413Q395 409 395 405V404Q394 399 388 396Q380 394 362 392L314 384Q324 378 331 372Q338 366 338 362Q338 358 336 350Q332 340 330 329Q328 318 327 302L324 266L382 284Q394 288 400 288H404Q410 288 420 286Q434 283 441 277Q447 272 447 268Q446 262 440 259Q434 255 422 252L322 230L314 82L449 120Q459 123 465 123H468Q476 122 477 118Q478 117 478 115Q478 113 476 110Q472 105 462 101L226 11L180 -8L158 -18Q149 -22 138 -29Q126 -35 122 -35H120Q115 -35 109 -32Q102 -29 86 -17Q70 -6 66 0L58 14Q48 26 48 30Q48 35 52 37Q54 39 61 39Q65 39 72 38Q90 36 101 36H125L144 38L136 198Q136 212 133 222Q131 234 127 243L123 252Q120 258 120 263Q122 268 132 270Q135 271 138 271Q145 271 155 268L177 262Q183 260 189 254Q196 249 196 244Q196 240 194 230Q192 224 190 216Q189 208 188 190V163Z M216 403 338 427 350 526Q352 546 352 550Q352 554 349 556Q346 558 337 558Q328 557 310 554L198 532Z"/></g></svg></div><div class="t"><span class="p">足部</span><span class="z">ㄐㄩˋ</span>：巨＋足：跟腳走的長度有關<br><span class="w">距離、相距、等距</span></div></div>
         </div>
       </div>
-      <div class="takeaway-band" data-reveal>
-        <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">共同部件「巨」只管讀音，部首才管意思——這叫形聲字</span>
-      </div>
+      <div class="xj-band" data-reveal>共同部件「巨」只管讀音，<span class="r">部首</span>才管意思——這叫形聲字</div>
     </section>
 
     <!-- 11 字詞猜猜看 -->
