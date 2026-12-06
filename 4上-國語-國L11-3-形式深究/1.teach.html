@@ -2113,6 +2113,11 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .pt-link.punct i { display: grid; place-items: center; width: 64px; height: 64px; font-style: normal; font-size: 44px; line-height: 1; color: var(--ink); background: var(--surface); border: 2px solid var(--muted); }
 .pt-link.punct i + i { border-left: 1px dashed var(--muted); }
 .pt-link.punct.sm i { width: 48px; height: 48px; font-size: 32px; }
+/* 破折號占兩格＝一條連續直線跨過兩格（不是兩格各畫一短線，學生會誤寫成兩條；2026-12-06 老師裁定）：<b class="dash"><i>—</i><i>—</i></b> */
+.pt-link.punct b.dash { position: relative; }
+.pt-link.punct b.dash i { color: transparent; }
+.pt-link.punct b.dash::after { content: ""; position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; margin-top: -2px; background: var(--ink); border-radius: 2px; }
+.pt-link.punct.sm b.dash::after { left: 8px; right: 8px; height: 3px; margin-top: -1.5px; }
 .pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
 .pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
 .chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }
@@ -2468,7 +2473,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">國L11-3 · 標點 1</span><h2 id="dash1-t" class="title">破折號用法（一）：補充說明</h2></div>
       <div class="pt has-tag">
         <div class="pt-corner"></div><div class="pt-head a">先說一個詞</div><div class="pt-head k">標點</div><div class="pt-head b">補充說明它是什麼</div>
-        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal><span>越過濁水溪，就來到了<span class="kw">我的家鄉</span></span></div><div class="pt-link punct" data-reveal><b><i>—</i><i>—</i></b></div><div class="pt-cell b" data-reveal>雲林。</div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-cell" data-reveal><span>越過濁水溪，就來到了<span class="kw">我的家鄉</span></span></div><div class="pt-link punct" data-reveal><b class="dash" role="img" aria-label="破折號：一條直線占兩格"><i>—</i><i>—</i></b></div><div class="pt-cell b" data-reveal>雲林。</div>
       </div>
       <div class="pt-tip" data-reveal>口訣：一條直線<b>占兩格</b>，補充說明在後面<br>破折號後面那一段，是在說明前面那個詞是什麼；寫的時候中間<b>不中斷</b></div>
     </section>
@@ -2534,7 +2539,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
         <div class="pt-row" data-reveal><div class="pt-cell"><b>轉化</b>（擬人）</div><div class="pt-link sm"><b>像人一樣</b></div><div class="pt-cell b">夕陽落進海裡／星星在問／浪潮等待答案</div></div>
         <div class="pt-row" data-reveal><div class="pt-cell"><b>類疊</b></div><div class="pt-link sm"><b>一再重複</b></div><div class="pt-cell b">「救命啊！」×2，三隻動物接連被纏住</div></div>
         <div class="pt-row" data-reveal><div class="pt-cell"><b>轉折複句</b></div><div class="pt-link sm"><b>從來</b></div><div class="pt-cell b">我見過……，<span class="kw">從來</span>沒見過這種島</div></div>
-        <div class="pt-row" data-reveal><div class="pt-cell"><b>破折號</b></div><div class="pt-link punct sm"><b><i>—</i><i>—</i></b></div><div class="pt-cell b">家鄉——雲林（補充說明）／嗚—（拉長聲音）</div></div>
+        <div class="pt-row" data-reveal><div class="pt-cell"><b>破折號</b></div><div class="pt-link punct sm"><b class="dash" role="img" aria-label="破折號：一條直線占兩格"><i>—</i><i>—</i></b></div><div class="pt-cell b">家鄉——雲林（補充說明）／嗚—（拉長聲音）</div></div>
       </div>
     </section>
 
