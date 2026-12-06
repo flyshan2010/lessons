@@ -2102,6 +2102,31 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body data-lesson="社R1-4">
@@ -2502,54 +2527,54 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m1" aria-labelledby="m1-t" hidden>
       <div class="page-head"><span class="label">對照卡 1 / 6 · 1-1</span><h2 id="m1-t" class="title">地圖的上面就是北方？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">紙的上面就是北方，所以誰畫在上面就在北邊。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">要看<strong>方向標</strong>。方向標指哪邊，哪邊才是北方；沒有方向標才習慣上北下南。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">畫在上面就在北邊</div><div class="text">紙的上面就是北方，所以誰畫在上面就在北邊。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">看<b>方向標</b>定北方</div><div class="text">要看<strong>方向標</strong>。方向標指哪邊，哪邊才是北方；沒有方向標才習慣上北下南。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m2" aria-labelledby="m2-t" hidden>
       <div class="page-head"><span class="label">對照卡 2 / 6 · 1-1</span><h2 id="m2-t" class="title">圖上一樣長，實際就一樣遠？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">兩張地圖上都量到 5 公分，代表這兩段路一樣遠。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">要先看各自的<strong>比例尺</strong>。縮得越小，同樣 5 公分代表的實際距離越遠。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">都量到 5 公分就一樣遠</div><div class="text">兩張地圖上都量到 5 公分，代表這兩段路一樣遠。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">先看各自的<b>比例尺</b></div><div class="text">要先看各自的<strong>比例尺</strong>。縮得越小，同樣 5 公分代表的實際距離越遠。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m3" aria-labelledby="m3-t" hidden>
       <div class="page-head"><span class="label">對照卡 3 / 6 · 1-2</span><h2 id="m3-t" class="title">看起來高高的就是山地？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">圖上畫得高，就是山地；畫得矮，就是丘陵。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">先讀<strong>高度數字</strong>，再看<strong>起伏大小</strong>：起伏大的是山地，起伏小而和緩的是丘陵。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">畫得高就是山地</div><div class="text">圖上畫得高，就是山地；畫得矮，就是丘陵。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">看<b>高度數字</b>和<b>起伏</b></div><div class="text">先讀<strong>高度數字</strong>，再看<strong>起伏大小</strong>：起伏大的是山地，起伏小而和緩的是丘陵。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m4" aria-labelledby="m4-t" hidden>
       <div class="page-head"><span class="label">對照卡 4 / 6 · 1-3</span><h2 id="m4-t" class="title">今天很熱，就是這裡氣候熱？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">今天特別熱、昨天下大雨，所以我們這裡氣候又熱又多雨。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">一兩天的狀況是<strong>天氣</strong>。氣候要看<strong>長期</strong>的氣溫與雨量，用氣溫雨量圖來說。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">一兩天很熱＝氣候熱</div><div class="text">今天特別熱、昨天下大雨，所以我們這裡氣候又熱又多雨。</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">氣候看<b>長期</b>的氣溫和雨量</div><div class="text">一兩天的狀況是<strong>天氣</strong>。氣候要看<strong>長期</strong>的氣溫與雨量，用氣溫雨量圖來說。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m5" aria-labelledby="m5-t" hidden>
       <div class="page-head"><span class="label">對照卡 5 / 6 · 2-1</span><h2 id="m5-t" class="title">三合院的左邊＝我的左邊？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">我站在門口往裡面看，我的左手邊就是左護龍。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">要站在<strong>正廳</strong>往外看：正廳的左手邊才是左護龍，位置也比右護龍尊。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">我的左手邊＝左護龍</div><div class="text">我站在門口往裡面看，我的左手邊就是左護龍。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">從<b>正廳往外看</b></div><div class="text">要站在<strong>正廳</strong>往外看：正廳的左手邊才是左護龍，位置也比右護龍尊。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m6" aria-labelledby="m6-t" hidden>
       <div class="page-head"><span class="label">對照卡 6 / 6 · 2-2</span><h2 id="m6-t" class="title">垃圾記得回收就好？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="text">只要有丟進回收桶，用多少塑膠都沒關係。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="text">3R 的順序是<strong>減量 → 重複使用 → 回收</strong>。回收要花能源，是最後一步，不是第一步。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見說法</div><div class="key">有回收就沒關係</div><div class="text">只要有丟進回收桶，用多少塑膠都沒關係。</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確說法</div><div class="key">先<b>減量</b>，回收是最後一步</div><div class="text">3R 的順序是<strong>減量 → 重複使用 → 回收</strong>。回收要花能源，是最後一步，不是第一步。</div></div>
       </div>
     </section>
 

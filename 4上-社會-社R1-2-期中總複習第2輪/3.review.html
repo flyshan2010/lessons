@@ -2053,6 +2053,31 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body>
@@ -2070,18 +2095,18 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="s1" aria-labelledby="s1-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 1 · 1-2</span><h2 id="s1-t" class="title">平原和台地</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">這塊地很平坦，所以是平原。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="text">還要看<strong>高度</strong>（100 公尺以上）和<strong>邊緣</strong>（有陡坡）——那是台地。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">很平坦就是平原</div><div class="text">這塊地很平坦，所以是平原。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="key">還要看<b>高度</b>和<b>陡坡</b></div><div class="text">還要看<strong>高度</strong>（100 公尺以上）和<strong>邊緣</strong>（有陡坡）——那是台地。</div></div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="s2" aria-labelledby="s2-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 2 · 1-3</span><h2 id="s2-t" class="title">天氣和氣候</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">「這裡一年四季都很溫暖」是在講天氣。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="text">「一年四季、平均、長期」講的是<strong>氣候</strong>；「今天、明天」才是天氣。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">一年四季溫暖是天氣</div><div class="text">「這裡一年四季都很溫暖」是在講天氣。</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="key">一年四季、長期＝<b>氣候</b></div><div class="text">「一年四季、平均、長期」講的是<strong>氣候</strong>；「今天、明天」才是天氣。</div></div>
       </div>
     </section>
 
@@ -2102,9 +2127,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="s4" aria-labelledby="s4-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 4 · 1-1</span><h2 id="s4-t" class="title">比例尺的乘和除</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">圖上 4 公分，比例尺 1 公分代表 200 公尺，所以 4 ÷ 200。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="text">圖上求實際<strong>用乘的</strong>：4 × 200 ＝ 800 公尺；反過來才用除的。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">圖上求實際用除的</div><div class="text">圖上 4 公分，比例尺 1 公分代表 200 公尺，所以 4 ÷ 200。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="key">要用<b>乘</b>，是 800 公尺</div><div class="text">圖上求實際<strong>用乘的</strong>：4 × 200 ＝ 800 公尺；反過來才用除的。</div></div>
       </div>
     </section>
 
@@ -2124,18 +2149,18 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="s6" aria-labelledby="s6-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 6 · 2-1</span><h2 id="s6-t" class="title">護龍的左右</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">從門口往裡面看，左手邊就是左護龍。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="text">以<strong>正廳的視角</strong>為準：站在正廳前面朝外看，左大右小。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">從門口往裡看分左右</div><div class="text">從門口往裡面看，左手邊就是左護龍。</div></div>
+        <div class="becomes" data-reveal>要改成</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="key">從<b>正廳往外看</b></div><div class="text">以<strong>正廳的視角</strong>為準：站在正廳前面朝外看，左大右小。</div></div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="s7" aria-labelledby="s7-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 7 · 2-2</span><h2 id="s7-t" class="title">回收是不是最環保</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">只要認真做回收，就是最環保的做法。</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="text">回收仍要<strong>耗能處理</strong>；順序是<strong>減量 → 重複使用 → 回收</strong>。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">認真回收就最環保</div><div class="text">只要認真做回收，就是最環保的做法。</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確理解</div><div class="key">回收是<b>最後一步</b></div><div class="text">回收仍要<strong>耗能處理</strong>；順序是<strong>減量 → 重複使用 → 回收</strong>。</div></div>
       </div>
     </section>
 

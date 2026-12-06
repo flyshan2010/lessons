@@ -2126,6 +2126,31 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .order-item > .move:has(> button) { width: auto; height: auto; display: flex; gap: var(--s1); padding: 0; border: 0; background: none; }
 .order-item > .move > button { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
 /* ===== /DS-PATCH legacy-fallback ===== */
+/* ===== DS-PATCH misconception-key（EW 線 2026-12-06，老師選定「範本 A 左右對照＋一句話重點」）=====
+   ① 每邊三層：標籤（.mark／.head）→ 一句話重點 .key（學生要記的那句）→ 說明（.text／.body，原文保留、字小一級）。
+   ② 中欄 .becomes 放連接詞（其實／要改成／其實是），不放箭頭（2026-12-06 老師裁定）。
+   ③ 左右兩邊用 subgrid 對齊三層；沒有 .key 的舊頁也能排。不撐滿整頁，內容置中。
+   ④ 只作用在有 .wrong-side 的對照框；單框警示（.misconception > .head＋.body）不受影響。
+   ⑤ .key 用 block＋align-content 置中，不可用 flex（多個 <b> 換行時會被拆成一格一格，社會 c4 實測）。 */
+@media (min-width: 769px) {
+  .misconception:has(> .wrong-side) { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; gap: 12px 18px; align-content: center; align-items: stretch; }
+  .misconception:has(> .wrong-side) > :is(.wrong-side, .right-side) { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+  .misconception:has(> .wrong-side) > .right-side { grid-column: 3; }
+  .misconception:has(> .wrong-side) > .becomes { grid-row: 2; grid-column: 2; }
+}
+.misconception > :is(.wrong-side, .right-side) { gap: 12px; padding: 0; background: none; border: 0; }
+.misconception > :is(.wrong-side, .right-side) > :is(.mark, .head) { font-size: var(--t4); font-weight: var(--fw-bold); text-align: center; padding: 6px 14px; border-radius: var(--r-md); line-height: 1.3; }
+.misconception > .wrong-side > :is(.mark, .head) { background: var(--wrong-soft); color: var(--wrong); }
+.misconception > .right-side > :is(.mark, .head) { background: var(--correct-soft); color: var(--correct); }
+.misconception .key { display: block; align-content: center; text-align: center; text-wrap: balance; font-size: calc(var(--t3) + 10px); font-weight: var(--fw-bold); line-height: 1.3; padding: 18px 22px; border-radius: var(--r-md); border: 4px solid var(--wrong); background: var(--surface); color: var(--wrong); }
+.misconception > .right-side > .key { border-color: var(--correct); color: var(--correct); }
+.misconception .key b { color: inherit; background: var(--correct-soft); padding: 0 6px; border-radius: 6px; }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) { display: block; font-size: var(--t4); line-height: 1.55; color: var(--ink); padding: 16px 26px; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--wrong); border-radius: var(--r-md); }
+.misconception > .right-side > :is(.text, .body) { border-left-color: var(--correct); }
+.misconception > :is(.wrong-side, .right-side):has(> .key) > :is(.text, .body)::before { content: "說明｜"; color: var(--muted); font-weight: var(--fw-bold); }
+.misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
+.misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+/* ===== /DS-PATCH misconception-key ===== */
 </style>
 </head>
 <body data-lesson="社R2-1">
@@ -2348,9 +2373,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m1" aria-labelledby="m1-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 ①</span><h2 id="m1-t" class="title">老街沒落，就等於失敗嗎？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">「鹽行沒落了，表示那裡的人不努力。」</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="text">水運改成陸運，人潮換到別的地方去。<b>舊的街消失，新的街同時在長出來</b>——這是同一組原因造成的兩件事。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">沒落＝那裡的人不努力</div><div class="text">「鹽行沒落了，表示那裡的人不努力。」</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="key"><b>交通改變</b>，人潮移走了</div><div class="text">水運改成陸運，人潮換到別的地方去。<b>舊的街消失，新的街同時在長出來</b>——這是同一組原因造成的兩件事。</div></div>
       </div>
     </section>
 
@@ -2407,9 +2432,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m2" aria-labelledby="m2-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 ②</span><h2 id="m2-t" class="title">農曆和農民曆，是同一個東西嗎？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">「農曆就是農民曆，兩個一樣。」</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="text"><b>農曆是一種曆法</b>（看月亮定月份）；<b>農民曆是一本書</b>，依農曆排出來，再加上二十四節氣、農事提醒與生活宜忌。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">農曆＝農民曆</div><div class="text">「農曆就是農民曆，兩個一樣。」</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="key">農曆是<b>曆法</b>，農民曆是<b>書</b></div><div class="text"><b>農曆是一種曆法</b>（看月亮定月份）；<b>農民曆是一本書</b>，依農曆排出來，再加上二十四節氣、農事提醒與生活宜忌。</div></div>
       </div>
     </section>
 
@@ -2479,9 +2504,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="m3" aria-labelledby="m3-t" hidden>
       <div class="page-head"><span class="label">觀念澄清 ③</span><h2 id="m3-t" class="title">兒童節、母親節算傳統節慶嗎？</h2></div>
       <div class="misconception">
-        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="text">「大家都過很久了，應該算傳統節慶吧。」</div></div>
-        <div class="becomes" data-reveal>→</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="text">過很久不等於傳統。它們是<b>為特定對象訂的現代節日</b>，依國曆、由人訂出來，不是從農事與信仰長出來的。</div></div>
+        <div class="wrong-side" data-reveal><div class="mark">✗ 常見迷思</div><div class="key">過很久就算傳統節慶</div><div class="text">「大家都過很久了，應該算傳統節慶吧。」</div></div>
+        <div class="becomes" data-reveal>其實</div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正確的看法</div><div class="key">兒童節、母親節是<b>現代節日</b></div><div class="text">過很久不等於傳統。它們是<b>為特定對象訂的現代節日</b>，依國曆、由人訂出來，不是從農事與信仰長出來的。</div></div>
       </div>
     </section>
 
