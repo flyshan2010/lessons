@@ -2495,7 +2495,10 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       stage.textContent = '';
       const horiz = cfg.type === 'hbar';
       const W = cfg.width || 1160, H = cfg.height || 540;
-      const mL = horiz ? 250 : 150, mR = 120, mT = 74, mB = 130;
+      const mL = horiz ? 250 : 150, mT = 74;
+      // 直式：右側軸名字多就加寬右邊界，免得貼到最後一個類別；橫式：軸名在刻度下一列，加高下邊界免得壓到標題
+      const mR = horiz ? 120 : Math.max(120, [...(cfg.xLabel || '')].length * 34 + 28);
+      const mB = horiz && cfg.xLabel ? 170 : 130;
       const pW = W - mL - mR, pH = H - mT - mB;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ck-svg', role: 'img' });
       svg.setAttribute('aria-label', cfg.title || '統計圖');
@@ -2512,14 +2515,17 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       /* ── 刻度與格線 ── */
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
+      // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
+      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH) * major / (max - base))));
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
+        const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
         if (horiz) {
           svg.appendChild(el('line', { x1: xOf(v), y1: mT, x2: xOf(v), y2: mT + pH, class: isMajor ? 'ck-grid major' : 'ck-grid' }));
-          if (isMajor) svg.appendChild(el('text', { x: xOf(v), y: mT + pH + 42, class: 'ck-tick', 'text-anchor': 'middle' }, String(v)));
+          if (showLab) svg.appendChild(el('text', { x: xOf(v), y: mT + pH + 42, class: 'ck-tick', 'text-anchor': 'middle' }, String(v)));
         } else {
           svg.appendChild(el('line', { x1: mL, y1: yOf(v), x2: mL + pW, y2: yOf(v), class: isMajor ? 'ck-grid major' : 'ck-grid' }));
-          if (isMajor) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
+          if (showLab) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
         }
       });
 
@@ -2657,8 +2663,8 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 
       /* ── 類別標籤與軸名 ── */
       cats.forEach((c, i) => {
-        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end' }, c));
-        else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle' }, c));
+        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.7 }, c));
+        else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.9 }, c));
       });
       if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: mT + pH + (horiz ? 92 : 50), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
       if (cfg.yLabel) svg.appendChild(el('text', { x: 16, y: 40, class: 'ck-axname', 'text-anchor': 'start' }, cfg.yLabel));
@@ -2684,6 +2690,14 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       if (cfg.title) svg.appendChild(el('text', { x: W / 2, y: H - 22, class: 'ck-title', 'text-anchor': 'middle' }, cfg.title));
 
       stage.appendChild(svg);
+      // 類別名比格子寬就縮字，避免相鄰標籤互疊（中文字以 1 字身估寬，英數 0.6；頁面隱藏時也量得到）
+      svg.querySelectorAll('.ck-cat[data-fit]').forEach(t => {
+        const fs = parseFloat(getComputedStyle(t).fontSize) || 34, max = +t.dataset.fit;
+        const em = [...t.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+        let f = Math.min(fs, max / em);
+        if (t.dataset.fith) f = Math.min(f, +t.dataset.fith);
+        if (f < fs) t.style.fontSize = f.toFixed(1) + 'px';
+      });
     };
 
     /* ── 教具按鈕 ── */
