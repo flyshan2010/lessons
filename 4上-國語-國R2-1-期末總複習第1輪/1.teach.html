@@ -2141,6 +2141,33 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .action-list .item>b{flex-shrink:0}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
+.zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
+  font:400 max(24px,.66em)/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti","TWKaiSub",serif;text-indent:0}
+.zyv>span{position:relative;display:block}
+.zyv .tone{position:absolute;left:92%;top:-.3em;font-style:normal;font-size:1em}
+.zyv .light{line-height:.6}
+.glyph .ch-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.glyph .ch-row .zyv{font-size:28px;color:var(--ink);margin-right:.3em}
+.xj:has(.gz-zy) .xj-row{grid-template-columns:calc(var(--gz) + 30px) 1fr}
+.gz-zy{display:flex;align-items:center;gap:2px}
+.gz-zy .zyv{font-size:24px;margin:0}
+.slide:has(.zc-grid) .takeaway-band{padding-top:6px;padding-bottom:6px}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t5)}
+/* 多音頁：直排注音放卡片左欄、跨整張卡，不另佔一行高度（12-10 L7-4、L11-1 擠出框） */
+.dy-row:has(.zyv){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.dy-row:has(.zyv)>.hd{display:contents}
+.dy-row:has(.zyv) .py{grid-column:1;grid-row:1/span 3;align-self:center}
+.dy-row:has(.zyv)>:not(.hd),.dy-row:has(.zyv) .kind{grid-column:2;justify-self:start}
+/* 兩欄多音頁：注音欄吃掉文字寬度 → 字格 250→200、例詞 38→34px，避免換行變多擠出框 */
+.dy-grid:not(.n1,.n3) .dy:has(.zyv) .gz{--gz:200px}
+.dy-grid:not(.n1,.n3) .dy-row:has(.zyv) .ws{font-size:34px}
+.dy-row:has(.zyv){padding-left:10px}
+/* 形近 solo（一字一卡、字格在上）：維持單欄，字格讓出注音的寬度（12-10 L8-1 出框） */
+.xj-grid.solo .xj:has(.gz-zy) .xj-row{grid-template-columns:minmax(0,1fr)}
+.xj-grid.solo .gz-zy{justify-content:center;width:100%}
+.xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
+</style>
 </head>
 <body data-lesson="國R2-1">
 <main class="deck" aria-label="國R2-1 課程教學｜字詞語詞與成語">
@@ -2367,7 +2394,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="p1" aria-labelledby="p1-t" hidden>
-      <div class="page-head"><span class="label">第七課</span><h2 id="p1-t" class="title">都念ㄌㄨˊ：爐 vs 廬</h2></div>
+      <div class="page-head"><span class="label">第七課</span><h2 id="p1-t" class="title">都念<span class="zyv" aria-label="ㄌㄨˊ"><span>ㄌ</span><span>ㄨ<i class="tone">ˊ</i></span></span>：爐 vs 廬</h2></div>
       <div class="compare-pair">
         <div class="side" data-reveal>
           <div class="head">爐（火部）</div>
@@ -2438,40 +2465,40 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="p3" aria-labelledby="p3-t" hidden>
-      <div class="page-head"><span class="label">第九課</span><h2 id="p3-t" class="title">惡：ㄜˋ 還是 ㄨˋ？</h2></div>
+      <div class="page-head"><span class="label">第九課</span><h2 id="p3-t" class="title">惡：<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span> 還是 <span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span>？</h2></div>
       <div class="compare-pair">
         <div class="side" data-reveal>
-          <div class="head">惡（ㄜˋ）</div>
+          <div class="head">惡（<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>）</div>
           <div class="item">指<b>不好的、壞的</b>：惡人、惡意、善惡。是在說「那件事很壞」。</div>
         </div>
         <div class="vs">vs</div>
         <div class="side" data-reveal>
-          <div class="head">惡（ㄨˋ）</div>
+          <div class="head">惡（<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span>）</div>
           <div class="item">指<b>討厭</b>：可惡、厭惡。是在說「我不喜歡」。</div>
         </div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">分辨法：句子在<b>形容壞</b>唸ㄜˋ，在<b>講心情討厭</b>唸ㄨˋ</span>
+        <span class="text">分辨法：句子在<b>形容壞</b>唸<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>，在<b>講心情討厭</b>唸<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span></span>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="p4" aria-labelledby="p4-t" hidden>
-      <div class="page-head"><span class="label">第十課</span><h2 id="p4-t" class="title">縫：ㄈㄥˊ 還是 ㄈㄥˋ？</h2></div>
+      <div class="page-head"><span class="label">第十課</span><h2 id="p4-t" class="title">縫：<span class="zyv" aria-label="ㄈㄥˊ"><span>ㄈ</span><span>ㄥ<i class="tone">ˊ</i></span></span> 還是 <span class="zyv" aria-label="ㄈㄥˋ"><span>ㄈ</span><span>ㄥ<i class="tone">ˋ</i></span></span>？</h2></div>
       <div class="compare-pair">
         <div class="side" data-reveal>
-          <div class="head">縫（ㄈㄥˊ）</div>
+          <div class="head">縫（<span class="zyv" aria-label="ㄈㄥˊ"><span>ㄈ</span><span>ㄥ<i class="tone">ˊ</i></span></span>）</div>
           <div class="item">是<b>動作</b>：縫衣服、縫補。用針線把東西接起來。</div>
         </div>
         <div class="vs">vs</div>
         <div class="side" data-reveal>
-          <div class="head">縫（ㄈㄥˋ）</div>
+          <div class="head">縫（<span class="zyv" aria-label="ㄈㄥˋ"><span>ㄈ</span><span>ㄥ<i class="tone">ˋ</i></span></span>）</div>
           <div class="item">是<b>東西</b>：門縫、裂縫、石縫。指中間的空隙。</div>
         </div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">分辨法：<b>在做事</b>唸ㄈㄥˊ，<b>是一條空隙</b>唸ㄈㄥˋ</span>
+        <span class="text">分辨法：<b>在做事</b>唸<span class="zyv" aria-label="ㄈㄥˊ"><span>ㄈ</span><span>ㄥ<i class="tone">ˊ</i></span></span>，<b>是一條空隙</b>唸<span class="zyv" aria-label="ㄈㄥˋ"><span>ㄈ</span><span>ㄥ<i class="tone">ˋ</i></span></span></span>
       </div>
     </section>
 
@@ -2480,10 +2507,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">「他做事總是拖拖拉拉，真是可惡！」句中的「惡」要唸什麼？</p>
         <div class="q-options abcd">
-          <button class="q-opt">ㄜˋ，因為在說壞人</button>
-          <button class="q-opt">ㄜˋ，因為有心部</button>
+          <button class="q-opt"><span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>，因為在說壞人</button>
+          <button class="q-opt"><span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>，因為有心部</button>
           <button class="q-opt">兩個音都可以</button>
-          <button class="q-opt" data-correct>ㄨˋ，因為在說討厭</button>
+          <button class="q-opt" data-correct><span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span>，因為在說討厭</button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2494,7 +2521,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">「可惡」是覺得討厭，唸ㄨˋ</span>
+        <span class="text">「可惡」是覺得討厭，唸<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span></span>
       </div>
     </section>
 
@@ -2571,7 +2598,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label">總整理</span><h2 id="err-t" class="title">六個最容易失分的地方</h2></div>
       <div class="action-list" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);">
         <div class="item" data-reveal><b>只看字形不看部首</b>　爐／廬、沉／沈</div>
-        <div class="item" data-reveal><b>破音字套常用音</b>　可惡唸成ㄜˋ</div>
+        <div class="item" data-reveal><b>破音字套常用音</b>　可惡唸成<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span></div>
         <div class="item" data-reveal><b>成語只背字面</b>　望梅止渴用錯情境</div>
         <div class="item" data-reveal><b>部件寫反位置</b>　第十二課已標為易錯</div>
         <div class="item" data-reveal><b>筆畫多就漏筆</b>　鮮、鯊、鯨</div>
@@ -2601,7 +2628,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="action-list">
         <div class="item" data-reveal>選字先想意思，再用部首驗證：心情找心部、動作找手部<span class="next-tag">下節考 選擇</span></div>
         <div class="item" data-reveal>形近字看部首：爐（火）／廬（广）；沉（往下沉）／況（情況）；繽濱檳、纏塵<span class="next-tag">下節考 選擇</span></div>
-        <div class="item" data-reveal>破音字：惡（ㄜˋ 壞的／ㄨˋ 討厭）、縫（ㄈㄥˊ 動作／ㄈㄥˋ 空隙）<span class="next-tag">下節考 是非・簡答</span></div>
+        <div class="item" data-reveal>破音字：惡（<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span> 壞的／<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span> 討厭）、縫（<span class="zyv" aria-label="ㄈㄥˊ"><span>ㄈ</span><span>ㄥ<i class="tone">ˊ</i></span></span> 動作／<span class="zyv" aria-label="ㄈㄥˋ"><span>ㄈ</span><span>ㄥ<i class="tone">ˋ</i></span></span> 空隙）<span class="next-tag">下節考 是非・簡答</span></div>
         <div class="item" data-reveal>四字語詞會用：茅塞頓開是自己想通，恍然大悟多半是別人一提醒才懂<span class="next-tag">下節考 是非</span></div>
       </div>
       <div class="takeaway-band" data-reveal>

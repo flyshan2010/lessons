@@ -2304,6 +2304,33 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .action-list .item>b{flex-shrink:0}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
+.zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
+  font:400 max(24px,.66em)/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti","TWKaiSub",serif;text-indent:0}
+.zyv>span{position:relative;display:block}
+.zyv .tone{position:absolute;left:92%;top:-.3em;font-style:normal;font-size:1em}
+.zyv .light{line-height:.6}
+.glyph .ch-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.glyph .ch-row .zyv{font-size:28px;color:var(--ink);margin-right:.3em}
+.xj:has(.gz-zy) .xj-row{grid-template-columns:calc(var(--gz) + 30px) 1fr}
+.gz-zy{display:flex;align-items:center;gap:2px}
+.gz-zy .zyv{font-size:24px;margin:0}
+.slide:has(.zc-grid) .takeaway-band{padding-top:6px;padding-bottom:6px}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t5)}
+/* 多音頁：直排注音放卡片左欄、跨整張卡，不另佔一行高度（12-10 L7-4、L11-1 擠出框） */
+.dy-row:has(.zyv){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.dy-row:has(.zyv)>.hd{display:contents}
+.dy-row:has(.zyv) .py{grid-column:1;grid-row:1/span 3;align-self:center}
+.dy-row:has(.zyv)>:not(.hd),.dy-row:has(.zyv) .kind{grid-column:2;justify-self:start}
+/* 兩欄多音頁：注音欄吃掉文字寬度 → 字格 250→200、例詞 38→34px，避免換行變多擠出框 */
+.dy-grid:not(.n1,.n3) .dy:has(.zyv) .gz{--gz:200px}
+.dy-grid:not(.n1,.n3) .dy-row:has(.zyv) .ws{font-size:34px}
+.dy-row:has(.zyv){padding-left:10px}
+/* 形近 solo（一字一卡、字格在上）：維持單欄，字格讓出注音的寬度（12-10 L8-1 出框） */
+.xj-grid.solo .xj:has(.gz-zy) .xj-row{grid-template-columns:minmax(0,1fr)}
+.xj-grid.solo .gz-zy{justify-content:center;width:100%}
+.xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
+</style>
 </head>
 <body data-lesson="國L9-4">
 <main class="deck" aria-label="綜合整理｜課程教學 · 四上國語 國L9-4">
@@ -2482,15 +2509,15 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
         <div class="dy" data-reveal>
           <div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="惡"><g transform="scale(1,-1)"><path class="k" d="M603 652 619 640Q627 634 627 628Q627 623 623 614Q619 605 615 592Q611 578 607 567L601 544Q600 540 600 537Q600 531 603 530Q605 529 608 529Q612 529 616 530L691 548Q699 549 713 554Q727 560 733 560Q740 560 753 555Q767 550 777 544Q787 538 798 528Q809 518 809 512Q808 508 805 503L793 489Q789 484 780 465L768 442Q767 438 763 427L753 396Q759 391 764 386Q768 381 768 378V377Q767 374 759 373Q752 372 740 371L701 368Q675 364 663 363L621 357L613 251L663 256Q672 256 703 261L731 265Q742 266 747 266Q759 266 771 260Q783 254 797 244Q811 234 816 226Q818 221 818 218Q818 216 817 214Q813 210 805 210H773Q755 210 715 211Q674 212 651 212Q614 212 572 208L495 201Q425 195 417 194Q410 193 363 184Q316 176 298 170Q279 165 273 165H269Q261 165 251 168Q241 172 228 181Q215 189 210 197Q206 202 206 206Q206 208 207 209Q209 214 221 214L248 215Q268 216 294 218Q321 220 343 224L389 230L408 233V324Q408 330 405 334Q402 337 396 337Q393 337 389 336Q377 336 357 329L329 320Q314 316 302 310Q289 304 284 304Q277 304 273 306Q269 308 261 323Q255 335 255 340V342Q255 344 260 350Q265 356 267 361Q269 367 270 380Q271 386 271 392Q271 397 270 402Q269 410 267 428Q264 446 261 457Q258 468 253 478Q247 489 247 494Q247 500 249 502Q251 504 259 504Q270 504 283 502L303 498L338 504Q355 508 365 512L389 518Q389 532 388 540Q388 548 387 565Q385 582 384 596Q383 611 380 616L373 630Q357 628 342 628H321Q312 630 303 633Q293 636 285 643Q280 648 280 652V654Q283 658 297 659L325 660L384 666Q423 670 459 675L529 685Q563 690 595 696Q625 702 645 707Q663 712 672 712Q679 712 691 708Q703 706 715 698Q727 690 727 684Q725 680 722 677Q718 674 713 674Q709 672 684 666Q659 660 639 658Z M453 239 570 249 569 293Q569 300 567 326Q565 352 563 358L557 382Q556 386 556 388Q556 392 558 394Q561 398 571 398Q579 397 591 394L603 392Q619 393 630 394Q641 396 663 401L699 408L715 476Q719 494 719 501Q719 508 715 512Q711 517 702 517Q699 517 695 516Q689 514 659 507L632 500Q617 496 608 492Q599 488 590 482Q581 477 575 476Q569 476 563 481Q561 482 555 492Q549 502 547 506Q546 508 546 511Q546 514 547 517L559 536Q561 542 562 552Q562 563 563 578V603Q561 622 557 631L551 645Q505 640 497 640L433 634Q436 628 439 624Q443 620 444 618V615Q444 611 443 604Q440 594 439 576L435 538L431 509L440 502Q447 496 448 492Q449 491 449 489Q449 488 448 485Q445 480 429 479Q413 478 395 476Q378 474 366 472L316 464L309 376L307 367Q307 358 311 356Q313 355 316 355Q319 355 323 356Q331 358 335 358L399 376L415 382Q418 383 421 383Q424 383 427 382Q435 381 451 373Q467 365 473 358Q478 352 478 347Q478 346 477 344Q477 342 471 333Q465 324 463 307Q461 290 461 284Z"/><path class="r" d="M687 58 703 41Q716 26 729 14Q742 2 759 -11L794 -36Q811 -47 817 -55Q823 -63 823 -70Q823 -75 819 -80Q817 -86 809 -92Q801 -99 775 -109Q749 -118 709 -126Q670 -132 625 -134H613Q570 -134 534 -128Q492 -120 449 -102Q406 -82 377 -51Q348 -19 338 10Q327 38 320 63Q312 88 306 98Q301 106 301 110V112Q302 116 305 117Q308 118 311 118Q318 118 328 113Q338 108 341 103Q345 98 349 81Q354 64 361 46Q369 28 385 6Q401 -14 421 -30Q443 -44 477 -57Q512 -69 547 -72Q565 -74 582 -74Q600 -74 617 -72Q631 -72 662 -66Q693 -60 699 -54Q705 -48 705 -43Q705 -38 703 -29L695 0L679 51Q678 55 678 57Q678 60 679 61Q680 62 681 62Q683 62 687 58Z M471 148 490 144Q497 143 513 138Q529 133 545 124Q560 114 565 105Q570 95 573 74Q574 68 574 63Q574 50 570 44Q565 36 556 35H554Q546 35 536 43Q523 52 514 64L496 87L475 119L463 136Q460 141 460 144Q460 145 461 146Q462 149 466 149Q468 149 471 148Z M759 152 779 147Q786 144 809 136L843 122Q854 117 871 104Q887 92 894 80Q900 68 901 53V46Q901 34 896 22Q891 12 885 8Q882 6 878 6Q874 6 869 8Q858 11 845 25Q833 39 821 55L791 96Q779 111 769 122L753 142Q749 147 749 150V152Q750 153 753 153Q755 153 759 152Z M149 -96Q139 -95 132 -86Q125 -76 124 -62Q123 -46 123 -35Q124 -26 126 -20Q128 -14 139 0L159 32Q169 50 177 68Q187 88 190 100Q193 112 198 114Q201 115 203 115Q205 115 207 114Q211 112 215 99Q220 85 222 75Q225 66 225 51Q225 36 222 20Q217 -2 206 -26Q195 -50 183 -69Q171 -88 163 -92Q156 -96 151 -96Z"/></g></svg></div>
           <div class="dy-rows">
-            <div class="dy-row in-text"><div class="hd"><span class="py">ㄜˋ</span><span class="kind">壞的</span></div><div class="ws">善<b>惡</b>、罪<b>惡</b>、<b>惡</b>霸</div><div class="src">課文：二哥忠心不二，卻不分善<b>惡</b>。</div></div>
-            <div class="dy-row"><div class="hd"><span class="py">ㄨˋ</span><span class="kind">討厭</span></div><div class="ws">可<b>惡</b>、厭<b>惡</b></div></div>
+            <div class="dy-row in-text"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span></span><span class="kind">壞的</span></div><div class="ws">善<b>惡</b>、罪<b>惡</b>、<b>惡</b>霸</div><div class="src">課文：二哥忠心不二，卻不分善<b>惡</b>。</div></div>
+            <div class="dy-row"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span></span><span class="kind">討厭</span></div><div class="ws">可<b>惡</b>、厭<b>惡</b></div></div>
           </div>
         </div>
         <div class="dy" data-reveal>
           <div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="散"><g transform="scale(1,-1)"><path class="k" d="M239 366 228 472 204 470H197Q187 470 175 472Q160 474 148 483Q139 489 139 493Q139 494 140 495Q144 498 149 499L166 500L200 506L224 510L214 591Q212 605 209 614Q206 622 203 628Q200 634 200 638Q200 642 206 644Q209 645 213 645H217Q233 642 244 639Q255 636 264 629Q274 623 274 619Q274 614 271 604Q268 594 268 570L270 514L380 536L386 626V650L382 668Q381 680 379 685Q377 690 376 694Q376 698 380 701Q384 704 391 704Q402 702 412 699Q422 696 434 690Q446 684 454 676Q462 668 464 662Q465 660 465 658Q465 652 462 645L456 633Q454 630 450 610L437 549Q458 555 467 555Q476 554 496 549Q518 544 522 537Q527 532 527 528Q527 526 526 525Q524 520 516 519L430 499L414 396Q438 398 458 402Q474 405 483 405H487Q492 404 510 400Q527 396 534 390Q541 383 541 377V376Q540 367 509 367Q478 366 416 358Q355 349 295 339Q235 330 201 321L135 304Q107 296 95 296H92Q76 296 60 303Q44 310 38 318Q32 326 32 330Q34 336 46 339L70 341L88 344L171 356Z M377 490 272 476 280 374Q318 380 327 381L370 388Z M259 266 328 280Q336 281 361 289Q386 296 394 300Q401 302 405 303Q410 303 420 298Q430 294 440 287Q450 280 461 270Q472 261 472 256Q472 251 469 244Q461 228 459 220Q456 212 455 199Q454 186 452 147L450 80Q450 59 452 17Q453 -25 453 -47V-56Q453 -73 450 -87Q446 -113 434 -133Q422 -152 412 -158Q405 -162 400 -162H396Q387 -162 375 -144Q364 -126 355 -116L328 -90Q318 -80 318 -79L306 -68Q305 -67 305 -65Q305 -64 306 -62Q307 -59 310 -59Q311 -59 313 -60L326 -64Q334 -66 354 -75Q370 -82 379 -82H382Q390 -80 394 -72Q398 -64 400 -45L404 -19L409 79L352 32L313 0Q300 -11 292 -11H291Q284 -11 272 0L256 16L248 26Q235 -28 222 -54Q208 -80 186 -102Q164 -124 140 -138L131 -143Q125 -147 122 -147Q119 -147 118 -144Q117 -142 117 -140Q117 -136 120 -133L131 -124Q152 -106 172 -66Q192 -27 200 10Q208 46 210 99Q213 134 213 162Q213 176 212 188Q210 200 208 222Q206 243 203 252L196 266Q195 270 195 273Q195 276 196 277Q199 280 210 280Q220 278 228 276Q236 274 249 270Z M252 38 272 42Q282 44 306 52Q332 60 354 70L409 93L408 220Q408 240 404 246Q401 253 395 256Q393 257 387 257Q382 257 373 256L348 253L264 239L262 213V208L260 194Q274 194 295 192Q316 190 342 184Q368 178 376 165Q381 159 381 152Q381 145 376 137Q372 130 363 125Q358 122 351 122Q346 122 340 124Q324 126 302 148L260 188Z"/><path class="r" d="M652 85 632 116Q624 128 609 143Q595 158 587 164Q579 170 567 176Q556 184 549 186Q543 189 540 191Q537 193 537 196V197Q537 199 540 202Q544 206 553 209Q558 211 566 211Q570 211 576 210L592 206Q599 202 608 196Q616 190 641 163L672 128Q679 151 683 167Q687 184 692 219Q696 254 697 284Q697 314 692 332L686 350Q669 346 654 341Q638 336 631 335H618L602 336L573 302Q557 282 554 280L534 261Q528 255 524 255Q523 255 522 257Q521 259 521 261Q521 265 524 271L540 298Q550 314 566 350L601 428Q619 472 631 513Q644 554 648 580Q654 607 656 621Q657 629 657 635Q657 641 656 645Q655 650 655 654Q655 657 656 659Q656 662 660 665Q661 666 663 666Q667 666 674 663Q688 657 701 650Q713 642 722 635Q731 627 735 621Q739 616 740 611Q740 606 736 598L728 588Q722 578 715 563L686 492Q669 453 642 403L624 370L666 385L727 405Q770 419 792 428Q814 436 825 436Q834 436 847 434Q860 430 877 422Q893 414 893 407V406Q892 400 888 396Q882 392 867 392Q852 392 822 385L764 372L722 362Q742 348 749 342Q756 336 762 327Q770 318 770 310V307Q770 300 766 292L760 279Q757 274 756 261L752 235L746 193Q740 153 729 124L714 80L758 35Q780 14 803 -3Q827 -20 877 -43Q928 -66 970 -80L985 -86Q991 -88 992 -94V-95Q992 -99 985 -101L968 -106Q956 -110 924 -114Q892 -118 886 -118Q876 -119 867 -119Q847 -119 835 -114Q817 -108 802 -94Q787 -80 760 -46L716 7L692 39Q684 24 676 12Q668 1 653 -13Q638 -28 616 -40Q596 -52 576 -60Q558 -66 538 -71Q518 -75 504 -75H486Q479 -75 476 -70V-68Q476 -65 482 -62L504 -54Q516 -50 528 -44Q541 -39 555 -30Q569 -22 585 -8Q600 5 615 24Q629 42 636 56Z"/></g></svg></div>
           <div class="dy-rows">
-            <div class="dy-row in-text"><div class="hd"><span class="py">ㄙㄢˇ</span><span class="kind">分開的樣子</span></div><div class="ws">一盤<b>散</b>沙、懶<b>散</b></div><div class="src">課文：三哥心地良善，可是做事懶<b>散</b>。</div></div>
-            <div class="dy-row"><div class="hd"><span class="py">ㄙㄢˋ</span><span class="kind">分開的動作</span></div><div class="ws"><b>散</b>步、解<b>散</b></div></div>
+            <div class="dy-row in-text"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄙㄢˇ"><span>ㄙ</span><span>ㄢ<i class="tone">ˇ</i></span></span></span><span class="kind">分開的樣子</span></div><div class="ws">一盤<b>散</b>沙、懶<b>散</b></div><div class="src">課文：三哥心地良善，可是做事懶<b>散</b>。</div></div>
+            <div class="dy-row"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄙㄢˋ"><span>ㄙ</span><span>ㄢ<i class="tone">ˋ</i></span></span></span><span class="kind">分開的動作</span></div><div class="ws"><b>散</b>步、解<b>散</b></div></div>
           </div>
         </div>
       </div>
@@ -2499,7 +2526,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-slide-id="cp1" data-phase="learn" data-cp="C1" data-cp-kind="課中" data-cp-type="是非" data-cp-src="國L9-4" data-cp-kp="字音" data-cp-hash="e5bf4a" aria-labelledby="cp1-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 1</span> 國L9-4 · 字音</span><h2 id="cp1-t" class="title">「可惡」怎麼念？</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">「這個人真可惡！」句中的「惡」要念「ㄜˋ」。</p>
+        <p class="q-stem">「這個人真可惡！」句中的「惡」要念「<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>」。</p>
         <div class="q-options tf">
           <button class="q-opt">⭕ 對</button>
           <button class="q-opt" data-correct>❌ 錯</button>
@@ -2513,7 +2540,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">錯！討厭的意思念ㄨˋ；善惡、罪惡才念ㄜˋ</span>
+        <span class="text">錯！討厭的意思念<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span>；善惡、罪惡才念<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span></span>
       </div>
     </section>
 
@@ -2704,7 +2731,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
       <div class="page-head"><span class="label"><span class="phase phase-sum">③ 重點總結 · 5 分鐘</span> 國L9-4</span><h2 id="summary-t" class="title">今天帶走這四件事</h2></div>
       <div class="action-list">
         <div class="item" data-reveal>辨字：惱／腦／瑙、復／複／腹／覆、博／傅／搏／薄、欺／期／棋／旗</div>
-        <div class="item" data-reveal>多音字：惡（ㄜˋ 善惡／ㄨˋ 可惡）、散（ㄙㄢˇ 懶散／ㄙㄢˋ 散步）</div>
+        <div class="item" data-reveal>多音字：惡（<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span> 善惡／<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span> 可惡）、散（<span class="zyv" aria-label="ㄙㄢˇ"><span>ㄙ</span><span>ㄢ<i class="tone">ˇ</i></span></span> 懶散／<span class="zyv" aria-label="ㄙㄢˋ"><span>ㄙ</span><span>ㄢ<i class="tone">ˋ</i></span></span> 散步）</div>
         <div class="item" data-reveal>語詞：恐怕／大概／也許表示猜測；「不分」接一對相反的詞；博古通今、杯弓蛇影、苦盡甘來</div>
         <div class="item" data-reveal>讀劇本演戲：讀對白、表情提示、動作提示，語氣要配合劇情</div>
       </div>

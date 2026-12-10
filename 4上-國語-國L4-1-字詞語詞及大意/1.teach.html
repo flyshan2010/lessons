@@ -2168,6 +2168,33 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .action-list .item>b{flex-shrink:0}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
+.zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
+  font:400 max(24px,.66em)/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti","TWKaiSub",serif;text-indent:0}
+.zyv>span{position:relative;display:block}
+.zyv .tone{position:absolute;left:92%;top:-.3em;font-style:normal;font-size:1em}
+.zyv .light{line-height:.6}
+.glyph .ch-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.glyph .ch-row .zyv{font-size:28px;color:var(--ink);margin-right:.3em}
+.xj:has(.gz-zy) .xj-row{grid-template-columns:calc(var(--gz) + 30px) 1fr}
+.gz-zy{display:flex;align-items:center;gap:2px}
+.gz-zy .zyv{font-size:24px;margin:0}
+.slide:has(.zc-grid) .takeaway-band{padding-top:6px;padding-bottom:6px}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t5)}
+/* 多音頁：直排注音放卡片左欄、跨整張卡，不另佔一行高度（12-10 L7-4、L11-1 擠出框） */
+.dy-row:has(.zyv){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.dy-row:has(.zyv)>.hd{display:contents}
+.dy-row:has(.zyv) .py{grid-column:1;grid-row:1/span 3;align-self:center}
+.dy-row:has(.zyv)>:not(.hd),.dy-row:has(.zyv) .kind{grid-column:2;justify-self:start}
+/* 兩欄多音頁：注音欄吃掉文字寬度 → 字格 250→200、例詞 38→34px，避免換行變多擠出框 */
+.dy-grid:not(.n1,.n3) .dy:has(.zyv) .gz{--gz:200px}
+.dy-grid:not(.n1,.n3) .dy-row:has(.zyv) .ws{font-size:34px}
+.dy-row:has(.zyv){padding-left:10px}
+/* 形近 solo（一字一卡、字格在上）：維持單欄，字格讓出注音的寬度（12-10 L8-1 出框） */
+.xj-grid.solo .xj:has(.gz-zy) .xj-row{grid-template-columns:minmax(0,1fr)}
+.xj-grid.solo .gz-zy{justify-content:center;width:100%}
+.xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
+</style>
 </head>
 <body>
 <main class="deck" aria-label="飛行夢 字詞語詞及大意課程教學">
@@ -2405,9 +2432,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
         <div class="dy" data-reveal>
           <div class="gz"><svg class="zg" viewBox="0 -820 1024 1024" role="img" aria-label="行"><g transform="scale(1,-1)"><path class="k" d="M262 258Q250 246 246 240Q240 235 235 229Q229 223 200 199Q172 176 147 158Q123 141 104 131Q85 120 72 116L56 109Q50 107 47 107Q43 107 42 109V111Q42 115 48 120L64 132L84 146Q102 160 122 178Q142 194 164 217L206 263Q226 286 243 309Q260 332 273 353Q286 374 292 390Q298 406 302 419Q306 432 306 441Q306 449 307 452Q308 454 310 457Q312 458 317 458H322Q330 455 344 447Q356 440 366 433Q376 427 382 420Q388 412 389 406V403Q389 399 388 396Q386 392 379 388Q372 384 366 380Q360 375 354 368Q347 362 337 350L322 332L302 308L282 282Q295 274 302 268Q310 262 318 253Q326 244 326 238V236Q326 230 322 216Q318 204 314 169Q311 134 311 117L308 10Q307 -19 304 -40Q302 -62 299 -74Q297 -85 293 -94L283 -110Q278 -116 273 -117Q268 -117 261 -107Q254 -98 250 -88L244 -68L236 -47Q235 -44 235 -40Q235 -35 236 -30Q236 -22 243 -3Q250 16 254 32Q258 49 260 68Q263 87 266 120Q268 154 270 172V208Q270 213 268 229Q267 246 266 248Z M664 348Q649 346 642 344L589 337L552 330Q526 324 508 321Q489 318 475 314Q462 310 456 310H453Q445 310 436 314L412 327Q396 333 394 338Q393 341 393 343Q393 346 394 347Q396 350 406 352L422 354L468 360Q478 362 509 367Q540 372 550 374L590 382Q602 384 655 392L783 416L872 433Q887 436 894 436Q907 436 927 431Q947 425 959 419Q972 414 978 408Q986 403 986 397V395Q986 390 980 384Q972 378 938 376L882 373Q806 368 802 368L762 362L720 356Q729 353 734 350Q738 348 742 344Q746 339 747 334V332Q747 328 744 319Q741 308 738 288Q736 266 736 229L738 16V-30Q738 -57 736 -72Q736 -86 733 -99Q730 -111 724 -122Q718 -133 702 -145Q689 -156 680 -156Q678 -156 676 -155Q669 -154 664 -148Q658 -142 649 -130Q639 -118 623 -102Q608 -86 593 -74L573 -58Q566 -53 566 -50Q566 -49 567 -48Q569 -45 573 -45Q575 -45 578 -46L590 -50Q593 -50 605 -54Q617 -58 631 -61Q644 -64 654 -66Q663 -66 668 -63Q674 -60 676 -47Q678 -34 680 -10Q681 14 682 34L685 222Q685 236 681 278Q678 320 676 323Z M522 568 546 572 569 576Q591 578 625 586Q658 594 679 598Q699 602 710 607L733 616Q742 620 752 620Q762 620 783 614Q804 609 813 601Q822 593 822 585Q822 578 796 570L778 566Q768 562 749 559L668 546Q620 538 604 536H567Q551 537 538 539Q526 540 518 548Q511 555 511 559V561Q514 566 522 568Z M158 436 176 453 220 492Q242 512 265 542Q288 572 303 596Q318 620 321 632Q324 643 325 657Q326 670 328 676Q330 682 334 686Q336 687 339 687Q345 687 354 684Q366 678 372 674L393 656Q408 644 409 635V633Q409 625 404 620L396 614Q393 613 388 609Q384 604 374 594L350 564Q323 532 305 516Q288 500 264 483Q240 465 216 450Q193 436 182 431L162 422Q151 418 149 418Q148 419 147 422V423Q147 427 158 436Z"/></g></svg></div>
           <div class="dy-rows">
-            <div class="dy-row in-text"><div class="hd"><span class="py">ㄒㄧㄥˊ</span><span class="kind">做動作</span></div><div class="ws">表示外在的動作：<b>行</b>動、<b>行</b>走</div><div class="src">例：他馬上採取<b>行</b>動。</div><div class="src">課文：無論工作有多忙碌，他們都沒有忘記飛<b>行</b>的夢想。</div></div>
-            <div class="dy-row"><div class="hd"><span class="py">ㄏㄤˊ</span><span class="kind">排列、店家</span></div><div class="ws">排成一排、存錢借錢的店家：<b>行</b>列、銀<b>行</b></div><div class="src">例：他加入了志工的<b>行</b>列。</div></div>
-            <div class="dy-row"><div class="hd"><span class="py">ㄒㄧㄥˋ</span><span class="kind">人的品格</span></div><div class="ws">品<b>行</b>、德<b>行</b></div><div class="src">例：他品<b>行</b>端正，人人稱讚。</div></div>
+            <div class="dy-row in-text"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄒㄧㄥˊ"><span>ㄒ</span><span>ㄧ</span><span>ㄥ<i class="tone">ˊ</i></span></span></span><span class="kind">做動作</span></div><div class="ws">表示外在的動作：<b>行</b>動、<b>行</b>走</div><div class="src">例：他馬上採取<b>行</b>動。</div><div class="src">課文：無論工作有多忙碌，他們都沒有忘記飛<b>行</b>的夢想。</div></div>
+            <div class="dy-row"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄏㄤˊ"><span>ㄏ</span><span>ㄤ<i class="tone">ˊ</i></span></span></span><span class="kind">排列、店家</span></div><div class="ws">排成一排、存錢借錢的店家：<b>行</b>列、銀<b>行</b></div><div class="src">例：他加入了志工的<b>行</b>列。</div></div>
+            <div class="dy-row"><div class="hd"><span class="py"><span class="zyv" aria-label="ㄒㄧㄥˋ"><span>ㄒ</span><span>ㄧ</span><span>ㄥ<i class="tone">ˋ</i></span></span></span><span class="kind">人的品格</span></div><div class="ws">品<b>行</b>、德<b>行</b></div><div class="src">例：他品<b>行</b>端正，人人稱讚。</div></div>
           </div>
         </div>
       </div>
@@ -2419,9 +2446,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">「萊特兄弟在自行車<u>行</u>工作」，畫線的「行」怎麼念？</p>
         <div class="q-options">
-          <button class="q-opt">ㄒㄧㄥˊ（行動）</button>
-          <button class="q-opt" data-correct>ㄏㄤˊ（店鋪、行號）</button>
-          <button class="q-opt">ㄒㄧㄥˋ（品行）</button>
+          <button class="q-opt"><span class="zyv" aria-label="ㄒㄧㄥˊ"><span>ㄒ</span><span>ㄧ</span><span>ㄥ<i class="tone">ˊ</i></span></span>（行動）</button>
+          <button class="q-opt" data-correct><span class="zyv" aria-label="ㄏㄤˊ"><span>ㄏ</span><span>ㄤ<i class="tone">ˊ</i></span></span>（店鋪、行號）</button>
+          <button class="q-opt"><span class="zyv" aria-label="ㄒㄧㄥˋ"><span>ㄒ</span><span>ㄧ</span><span>ㄥ<i class="tone">ˋ</i></span></span>（品行）</button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2500,7 +2527,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     <section class="slide" data-slide-id="check" aria-labelledby="check-t" hidden>
       <div class="page-head"><span class="label">國L4-1 · 課堂小測驗</span><h2 id="check-t" class="title">學會了嗎？</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">「紀念<u>ㄅㄟ</u>」的「ㄅㄟ」，應該寫成哪一個字？</p>
+        <p class="q-stem">「紀念<u><span class="zyv" aria-label="ㄅㄟ"><span>ㄅ</span><span>ㄟ</span></span></u>」的「<span class="zyv" aria-label="ㄅㄟ"><span>ㄅ</span><span>ㄟ</span></span>」，應該寫成哪一個字？</p>
         <div class="q-options">
           <button class="q-opt" data-correct>碑</button>
           <button class="q-opt">牌</button>

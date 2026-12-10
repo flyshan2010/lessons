@@ -2304,6 +2304,33 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .action-list .item>b{flex-shrink:0}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
+.zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
+  font:400 max(24px,.66em)/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti","TWKaiSub",serif;text-indent:0}
+.zyv>span{position:relative;display:block}
+.zyv .tone{position:absolute;left:92%;top:-.3em;font-style:normal;font-size:1em}
+.zyv .light{line-height:.6}
+.glyph .ch-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.glyph .ch-row .zyv{font-size:28px;color:var(--ink);margin-right:.3em}
+.xj:has(.gz-zy) .xj-row{grid-template-columns:calc(var(--gz) + 30px) 1fr}
+.gz-zy{display:flex;align-items:center;gap:2px}
+.gz-zy .zyv{font-size:24px;margin:0}
+.slide:has(.zc-grid) .takeaway-band{padding-top:6px;padding-bottom:6px}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t5)}
+/* 多音頁：直排注音放卡片左欄、跨整張卡，不另佔一行高度（12-10 L7-4、L11-1 擠出框） */
+.dy-row:has(.zyv){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.dy-row:has(.zyv)>.hd{display:contents}
+.dy-row:has(.zyv) .py{grid-column:1;grid-row:1/span 3;align-self:center}
+.dy-row:has(.zyv)>:not(.hd),.dy-row:has(.zyv) .kind{grid-column:2;justify-self:start}
+/* 兩欄多音頁：注音欄吃掉文字寬度 → 字格 250→200、例詞 38→34px，避免換行變多擠出框 */
+.dy-grid:not(.n1,.n3) .dy:has(.zyv) .gz{--gz:200px}
+.dy-grid:not(.n1,.n3) .dy-row:has(.zyv) .ws{font-size:34px}
+.dy-row:has(.zyv){padding-left:10px}
+/* 形近 solo（一字一卡、字格在上）：維持單欄，字格讓出注音的寬度（12-10 L8-1 出框） */
+.xj-grid.solo .xj:has(.gz-zy) .xj-row{grid-template-columns:minmax(0,1fr)}
+.xj-grid.solo .gz-zy{justify-content:center;width:100%}
+.xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
+</style>
 </head>
 <body data-lesson="國L9-1">
 <main class="deck" aria-label="字詞語詞及大意｜課程教學 · 四上國語 國L9-1">
@@ -2576,10 +2603,10 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="strokes" aria-labelledby="strokes-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 寫字要點</span><h2 id="strokes-t" class="title">這四個字，最容易寫錯的一筆</h2></div>
       <div class="glyph-row" style="--n:4">
-        <div class="glyph" data-reveal><div class="ch">建</div><div class="zy">ㄐㄧㄢˋ</div><div class="hint">最後一筆是<b>豎鉤</b><br>不是豎</div><div class="wd">建國、建議</div></div>
-        <div class="glyph" data-reveal><div class="ch">善</div><div class="zy">ㄕㄢˋ</div><div class="hint">第九筆的<b>橫要寫長</b><br>把上下撐開</div><div class="wd">善良、善戰</div></div>
-        <div class="glyph" data-reveal><div class="ch">民</div><div class="zy">ㄇㄧㄣˊ</div><div class="hint">最後一筆是<b>斜鉤</b><br>收筆要有鉤</div><div class="wd">人民、民間</div></div>
-        <div class="glyph" data-reveal><div class="ch">爭</div><div class="zy">ㄓㄥ</div><div class="hint">第六筆的橫要夠長<br>並<b>穿過第五筆</b></div><div class="wd">爭吵、爭取</div></div>
+        <div class="glyph" data-reveal><div class="ch-row"><div class="ch">建</div><span class="zyv" aria-label="ㄐㄧㄢˋ"><span>ㄐ</span><span>ㄧ</span><span>ㄢ<i class="tone">ˋ</i></span></span></div><div class="hint">最後一筆是<b>豎鉤</b><br>不是豎</div><div class="wd">建國、建議</div></div>
+        <div class="glyph" data-reveal><div class="ch-row"><div class="ch">善</div><span class="zyv" aria-label="ㄕㄢˋ"><span>ㄕ</span><span>ㄢ<i class="tone">ˋ</i></span></span></div><div class="hint">第九筆的<b>橫要寫長</b><br>把上下撐開</div><div class="wd">善良、善戰</div></div>
+        <div class="glyph" data-reveal><div class="ch-row"><div class="ch">民</div><span class="zyv" aria-label="ㄇㄧㄣˊ"><span>ㄇ</span><span>ㄧ</span><span>ㄣ<i class="tone">ˊ</i></span></span></div><div class="hint">最後一筆是<b>斜鉤</b><br>收筆要有鉤</div><div class="wd">人民、民間</div></div>
+        <div class="glyph" data-reveal><div class="ch-row"><div class="ch">爭</div><span class="zyv" aria-label="ㄓㄥ"><span>ㄓ</span><span>ㄥ</span></span></div><div class="hint">第六筆的橫要夠長<br>並<b>穿過第五筆</b></div><div class="wd">爭吵、爭取</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
@@ -2590,9 +2617,9 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="family-xin" aria-labelledby="family-xin-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 字組家族 1/4</span><h2 id="family-xin-t" class="title">心部的字，說的都是心裡的事</h2></div>
       <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">惱（心）ㄋㄠˇ</div><div class="body">心裡不快活＝煩惱。<br>換個部首：<b>腦</b>（肉部，頭腦）、<b>瑙</b>（玉部，瑪瑙）。</div></div>
-        <div class="concept-card" data-reveal><div class="head">惡（心）ㄜˋ／ㄨˋ</div><div class="body">壞的心思＝善惡、罪惡（ㄜˋ）；討厭＝可惡（ㄨˋ）。<br>一個字兩個音，意思不一樣。</div></div>
-        <div class="concept-card" data-reveal><div class="head">懶（心）ㄌㄢˇ</div><div class="body">不想動的心情＝懶散、懶惰。<br>換個部首：<b>賴</b>（貝部，賴皮）、<b>癩</b>（疒部，生病）。</div></div>
+        <div class="concept-card" data-reveal><div class="head">惱（心）<span class="zyv" aria-label="ㄋㄠˇ"><span>ㄋ</span><span>ㄠ<i class="tone">ˇ</i></span></span></div><div class="body">心裡不快活＝煩惱。<br>換個部首：<b>腦</b>（肉部，頭腦）、<b>瑙</b>（玉部，瑪瑙）。</div></div>
+        <div class="concept-card" data-reveal><div class="head">惡（心）<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>／<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span></div><div class="body">壞的心思＝善惡、罪惡（<span class="zyv" aria-label="ㄜˋ"><span>ㄜ<i class="tone">ˋ</i></span></span>）；討厭＝可惡（<span class="zyv" aria-label="ㄨˋ"><span>ㄨ<i class="tone">ˋ</i></span></span>）。<br>一個字兩個音，意思不一樣。</div></div>
+        <div class="concept-card" data-reveal><div class="head">懶（心）<span class="zyv" aria-label="ㄌㄢˇ"><span>ㄌ</span><span>ㄢ<i class="tone">ˇ</i></span></span></div><div class="body">不想動的心情＝懶散、懶惰。<br>換個部首：<b>賴</b>（貝部，賴皮）、<b>癩</b>（疒部，生病）。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
@@ -2649,16 +2676,16 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="family-gong" aria-labelledby="family-gong-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 字組家族 4/4</span><h2 id="family-gong-t" class="title">弓和箭：兩個部首都在講器具</h2></div>
       <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">弓部：弓・引・張・強・彈</div><div class="body">本來都跟弓有關——拉弓（引）、把弓拉開（張）、拉得動硬弓叫強。<br>弓（ㄍㄨㄥ）：彈弓、弓箭。</div></div>
-        <div class="concept-card" data-reveal><div class="head">竹部：箭・筆・籃・箱</div><div class="body">古時候用竹子做的東西，部首多半是竹。<br>箭（ㄐㄧㄢˋ）：搭在弓上發射，頭尖、末梢有羽毛。</div></div>
-        <div class="concept-card" data-reveal><div class="head">其他三個字</div><div class="body"><b>鬥</b>（鬥部，ㄉㄡˋ）：爭鬥、勾心鬥角<br><b>晉</b>（日部，ㄐㄧㄣˋ）：晉見、晉級<br><b>盡</b>（皿部，ㄐㄧㄣˋ）：使盡、竭盡；<b>散</b>：一盤散沙、懶散</div></div>
+        <div class="concept-card" data-reveal><div class="head">弓部：弓・引・張・強・彈</div><div class="body">本來都跟弓有關——拉弓（引）、把弓拉開（張）、拉得動硬弓叫強。<br>弓（<span class="zyv" aria-label="ㄍㄨㄥ"><span>ㄍ</span><span>ㄨ</span><span>ㄥ</span></span>）：彈弓、弓箭。</div></div>
+        <div class="concept-card" data-reveal><div class="head">竹部：箭・筆・籃・箱</div><div class="body">古時候用竹子做的東西，部首多半是竹。<br>箭（<span class="zyv" aria-label="ㄐㄧㄢˋ"><span>ㄐ</span><span>ㄧ</span><span>ㄢ<i class="tone">ˋ</i></span></span>）：搭在弓上發射，頭尖、末梢有羽毛。</div></div>
+        <div class="concept-card" data-reveal><div class="head">其他三個字</div><div class="body"><b>鬥</b>（鬥部，<span class="zyv" aria-label="ㄉㄡˋ"><span>ㄉ</span><span>ㄡ<i class="tone">ˋ</i></span></span>）：爭鬥、勾心鬥角<br><b>晉</b>（日部，<span class="zyv" aria-label="ㄐㄧㄣˋ"><span>ㄐ</span><span>ㄧ</span><span>ㄣ<i class="tone">ˋ</i></span></span>）：晉見、晉級<br><b>盡</b>（皿部，<span class="zyv" aria-label="ㄐㄧㄣˋ"><span>ㄐ</span><span>ㄧ</span><span>ㄣ<i class="tone">ˋ</i></span></span>）：使盡、竭盡；<b>散</b>：一盤散沙、懶散</div></div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="cp1" data-phase="learn" data-cp="C1" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="國L9-1" data-cp-kp="字形" data-cp-hash="f45980" aria-labelledby="cp1-t" hidden>
-      <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 1</span> 國L9-1 · 字形</span><h2 id="cp1-t" class="title">大王，您一定會「ㄈㄨˋ」的</h2></div>
+      <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 1</span> 國L9-1 · 字形</span><h2 id="cp1-t" class="title">大王，您一定會「<span class="zyv" aria-label="ㄈㄨˋ"><span>ㄈ</span><span>ㄨ<i class="tone">ˋ</i></span></span>」的</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">「大王，您一定會康（ㄈㄨˋ）的。」空格應該填哪一個字？</p>
+        <p class="q-stem">「大王，您一定會康（<span class="zyv" aria-label="ㄈㄨˋ"><span>ㄈ</span><span>ㄨ<i class="tone">ˋ</i></span></span>）的。」空格應該填哪一個字？</p>
         <div class="q-options abcd">
           <button class="q-opt">複</button>
           <button class="q-opt">腹</button>
@@ -2681,18 +2708,18 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
     <section class="slide" data-phase="learn" data-slide-id="phrases-1" aria-labelledby="phrases-1-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 語詞加油站 1/2</span><h2 id="phrases-1-t" class="title">課文裡的重要語詞（一）</h2></div>
       <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">勾心鬥角 ㄍㄡ ㄒㄧㄣ ㄉㄡˋ ㄐㄧㄠˇ</div><div class="body">比喻彼此明爭暗鬥，各用心機。<br>兄弟相爭太過火，勾心鬥角不合作。</div></div>
-        <div class="concept-card" data-reveal><div class="head">一盤散沙 ㄧ ㄆㄢˊ ㄙㄢˇ ㄕㄚ</div><div class="body">比喻人心渙散，不能團結。<br>他們表面上和平相處，背地裡卻像一盤散沙。</div></div>
-        <div class="concept-card" data-reveal><div class="head">博學多識 ㄅㄛˊ ㄒㄩㄝˊ ㄉㄨㄛ ㄕˋ</div><div class="body">見多識廣，學識淵博。<br>老四博學多識，各有各的長處。</div></div>
+        <div class="concept-card" data-reveal><div class="head">勾心鬥角 <span class="zyv" aria-label="ㄍㄡ"><span>ㄍ</span><span>ㄡ</span></span> <span class="zyv" aria-label="ㄒㄧㄣ"><span>ㄒ</span><span>ㄧ</span><span>ㄣ</span></span> <span class="zyv" aria-label="ㄉㄡˋ"><span>ㄉ</span><span>ㄡ<i class="tone">ˋ</i></span></span> <span class="zyv" aria-label="ㄐㄧㄠˇ"><span>ㄐ</span><span>ㄧ</span><span>ㄠ<i class="tone">ˇ</i></span></span></div><div class="body">比喻彼此明爭暗鬥，各用心機。<br>兄弟相爭太過火，勾心鬥角不合作。</div></div>
+        <div class="concept-card" data-reveal><div class="head">一盤散沙 <span class="zyv" aria-label="ㄧ"><span>ㄧ</span></span> <span class="zyv" aria-label="ㄆㄢˊ"><span>ㄆ</span><span>ㄢ<i class="tone">ˊ</i></span></span> <span class="zyv" aria-label="ㄙㄢˇ"><span>ㄙ</span><span>ㄢ<i class="tone">ˇ</i></span></span> <span class="zyv" aria-label="ㄕㄚ"><span>ㄕ</span><span>ㄚ</span></span></div><div class="body">比喻人心渙散，不能團結。<br>他們表面上和平相處，背地裡卻像一盤散沙。</div></div>
+        <div class="concept-card" data-reveal><div class="head">博學多識 <span class="zyv" aria-label="ㄅㄛˊ"><span>ㄅ</span><span>ㄛ<i class="tone">ˊ</i></span></span> <span class="zyv" aria-label="ㄒㄩㄝˊ"><span>ㄒ</span><span>ㄩ</span><span>ㄝ<i class="tone">ˊ</i></span></span> <span class="zyv" aria-label="ㄉㄨㄛ"><span>ㄉ</span><span>ㄨ</span><span>ㄛ</span></span> <span class="zyv" aria-label="ㄕˋ"><span>ㄕ<i class="tone">ˋ</i></span></span></div><div class="body">見多識廣，學識淵博。<br>老四博學多識，各有各的長處。</div></div>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="phrases-2" aria-labelledby="phrases-2-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 語詞加油站 2/2</span><h2 id="phrases-2-t" class="title">課文裡的重要語詞（二）</h2></div>
       <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">各有所長 ㄍㄜˋ ㄧㄡˇ ㄙㄨㄛˇ ㄔㄤˊ</div><div class="body">各有各的長處、優點。<br>各有所長為家國。</div></div>
-        <div class="concept-card" data-reveal><div class="head">異口同聲 ㄧˋ ㄎㄡˇ ㄊㄨㄥˊ ㄕㄥ</div><div class="body">大家說同樣的話，意見相同。<br>王子們低下頭，異口同聲說：孩兒明白了。</div></div>
-        <div class="concept-card" data-reveal><div class="head">以大欺小 ㄧˇ ㄉㄚˋ ㄑㄧ ㄒㄧㄠˇ</div><div class="body">憑著自己強大去欺負弱小。<br>你老是以大欺小，連哥哥都當不好。</div></div>
+        <div class="concept-card" data-reveal><div class="head">各有所長 <span class="zyv" aria-label="ㄍㄜˋ"><span>ㄍ</span><span>ㄜ<i class="tone">ˋ</i></span></span> <span class="zyv" aria-label="ㄧㄡˇ"><span>ㄧ</span><span>ㄡ<i class="tone">ˇ</i></span></span> <span class="zyv" aria-label="ㄙㄨㄛˇ"><span>ㄙ</span><span>ㄨ</span><span>ㄛ<i class="tone">ˇ</i></span></span> <span class="zyv" aria-label="ㄔㄤˊ"><span>ㄔ</span><span>ㄤ<i class="tone">ˊ</i></span></span></div><div class="body">各有各的長處、優點。<br>各有所長為家國。</div></div>
+        <div class="concept-card" data-reveal><div class="head">異口同聲 <span class="zyv" aria-label="ㄧˋ"><span>ㄧ<i class="tone">ˋ</i></span></span> <span class="zyv" aria-label="ㄎㄡˇ"><span>ㄎ</span><span>ㄡ<i class="tone">ˇ</i></span></span> <span class="zyv" aria-label="ㄊㄨㄥˊ"><span>ㄊ</span><span>ㄨ</span><span>ㄥ<i class="tone">ˊ</i></span></span> <span class="zyv" aria-label="ㄕㄥ"><span>ㄕ</span><span>ㄥ</span></span></div><div class="body">大家說同樣的話，意見相同。<br>王子們低下頭，異口同聲說：孩兒明白了。</div></div>
+        <div class="concept-card" data-reveal><div class="head">以大欺小 <span class="zyv" aria-label="ㄧˇ"><span>ㄧ<i class="tone">ˇ</i></span></span> <span class="zyv" aria-label="ㄉㄚˋ"><span>ㄉ</span><span>ㄚ<i class="tone">ˋ</i></span></span> <span class="zyv" aria-label="ㄑㄧ"><span>ㄑ</span><span>ㄧ</span></span> <span class="zyv" aria-label="ㄒㄧㄠˇ"><span>ㄒ</span><span>ㄧ</span><span>ㄠ<i class="tone">ˇ</i></span></span></div><div class="body">憑著自己強大去欺負弱小。<br>你老是以大欺小，連哥哥都當不好。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>

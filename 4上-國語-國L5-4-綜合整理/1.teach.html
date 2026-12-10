@@ -2080,6 +2080,33 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .action-list .item>b{flex-shrink:0}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
+.zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
+  font:400 max(24px,.66em)/1.02 "BiauKai","標楷體","DFKai-SB","Kaiti TC","STKaiti","TWKaiSub",serif;text-indent:0}
+.zyv>span{position:relative;display:block}
+.zyv .tone{position:absolute;left:92%;top:-.3em;font-style:normal;font-size:1em}
+.zyv .light{line-height:.6}
+.glyph .ch-row{display:flex;align-items:center;justify-content:center;gap:2px}
+.glyph .ch-row .zyv{font-size:28px;color:var(--ink);margin-right:.3em}
+.xj:has(.gz-zy) .xj-row{grid-template-columns:calc(var(--gz) + 30px) 1fr}
+.gz-zy{display:flex;align-items:center;gap:2px}
+.gz-zy .zyv{font-size:24px;margin:0}
+.slide:has(.zc-grid) .takeaway-band{padding-top:6px;padding-bottom:6px}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t5)}
+/* 多音頁：直排注音放卡片左欄、跨整張卡，不另佔一行高度（12-10 L7-4、L11-1 擠出框） */
+.dy-row:has(.zyv){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.dy-row:has(.zyv)>.hd{display:contents}
+.dy-row:has(.zyv) .py{grid-column:1;grid-row:1/span 3;align-self:center}
+.dy-row:has(.zyv)>:not(.hd),.dy-row:has(.zyv) .kind{grid-column:2;justify-self:start}
+/* 兩欄多音頁：注音欄吃掉文字寬度 → 字格 250→200、例詞 38→34px，避免換行變多擠出框 */
+.dy-grid:not(.n1,.n3) .dy:has(.zyv) .gz{--gz:200px}
+.dy-grid:not(.n1,.n3) .dy-row:has(.zyv) .ws{font-size:34px}
+.dy-row:has(.zyv){padding-left:10px}
+/* 形近 solo（一字一卡、字格在上）：維持單欄，字格讓出注音的寬度（12-10 L8-1 出框） */
+.xj-grid.solo .xj:has(.gz-zy) .xj-row{grid-template-columns:minmax(0,1fr)}
+.xj-grid.solo .gz-zy{justify-content:center;width:100%}
+.xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
+</style>
 </head>
 <body>
 <main class="deck" aria-label="月光下 綜合整理課程教學">
