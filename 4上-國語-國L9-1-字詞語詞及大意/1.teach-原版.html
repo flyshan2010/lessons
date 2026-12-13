@@ -1158,6 +1158,22 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.zfam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.zfam-grid.two{grid-template-columns:repeat(2,1fr)}
+.zfam{background:var(--surface,#fff);border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:14px;padding:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.zf-head{font-size:var(--t4);line-height:1.3;font-weight:700;color:var(--accent);text-align:center}
+.zf-chars{display:grid;grid-template-columns:repeat(var(--zc,2),auto);justify-content:center;gap:var(--s1) var(--s3)}
+.zf-chars.n5{--zc:3;gap:var(--s1) var(--s1)}
+.zf-c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.zf-c b{font-size:72px;line-height:1;font-weight:700;width:90px;height:90px;display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,#fff)}
+.zf-chars.n5 .zf-c b{font-size:64px;width:80px;height:80px}
+.zf-c i{white-space:nowrap;font-style:normal;font-size:28px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 14px;line-height:1.3}
+.zf-say .nw{white-space:nowrap}
+.zf-say{font-size:var(--t4);line-height:1.4;border-top:2px dashed var(--line);padding-top:var(--s2)}
+@media (max-width:1024px){.zfam-grid{grid-template-columns:repeat(2,1fr)}.zfam-grid.two{grid-template-columns:1fr}}
+@media (max-width:768px){.zf-chars,.zf-chars[style]{--zc:3}.zf-c b,.zf-chars.n5 .zf-c b{font-size:56px;width:70px;height:70px}.zf-c i{font-size:22px;padding:1px 10px}}
+@media (max-width:480px){.zfam-grid{grid-template-columns:1fr}}
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2509,22 +2525,10 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="overview" aria-labelledby="overview-t" hidden>
       <div class="page-head"><span class="label">國L9-1 · 生字總覽</span><h2 id="overview-t" class="title">十七個生字，兩種學法</h2></div>
-      <div class="compare-pair">
-        <div class="side is-focus" data-reveal>
-          <div class="head">八個字：一起讀音、寫法、造詞</div>
-          <div class="item">善　爭　祈　復</div>
-          <div class="item">惱　博　欺　懶</div>
-        </div>
-        <div class="vs">＋</div>
-        <div class="side" data-reveal>
-          <div class="head">九個字：用「字組」一次認一家人</div>
-          <div class="item">箭　弓　建　民　鬥</div>
-          <div class="item">惡　晉　散　盡</div>
-        </div>
-      </div>
+      <div class="zfam-grid two"><div class="zfam" data-reveal><div class="zf-head">八個字：一起讀音、寫法、造詞</div><div class="zf-chars" style="--zc:4"><span class="zf-c"><b>善</b><i>口部</i></span><span class="zf-c"><b>爭</b><i>爪部</i></span><span class="zf-c"><b>祈</b><i>示部</i></span><span class="zf-c"><b>復</b><i>彳部</i></span><span class="zf-c"><b>惱</b><i>心部</i></span><span class="zf-c"><b>博</b><i>十部</i></span><span class="zf-c"><b>欺</b><i>欠部</i></span><span class="zf-c"><b>懶</b><i>心部</i></span></div></div><div class="zfam" data-reveal><div class="zf-head">九個字：用「字組」一次認一家人</div><div class="zf-chars" style="--zc:5"><span class="zf-c"><b>箭</b><i>竹部</i></span><span class="zf-c"><b>弓</b><i>弓部</i></span><span class="zf-c"><b>建</b><i>廴部</i></span><span class="zf-c"><b>民</b><i>氏部</i></span><span class="zf-c"><b>鬥</b><i>鬥部</i></span><span class="zf-c"><b>惡</b><i>心部</i></span><span class="zf-c"><b>晉</b><i>日部</i></span><span class="zf-c"><b>散</b><i>攴部</i></span><span class="zf-c"><b>盡</b><i>皿部</i></span></div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">同一個部件會長出一整串字——學會一個部件，認得的字就多好幾個</span>
+        <span class="text">同一個部件會長出一整串字——學會一個部件，認得的字就<span style="white-space:nowrap">多好幾個</span></span>
       </div>
     </section>
 

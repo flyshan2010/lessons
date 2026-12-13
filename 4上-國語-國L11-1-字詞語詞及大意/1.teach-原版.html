@@ -1158,6 +1158,22 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.zfam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.zfam-grid.two{grid-template-columns:repeat(2,1fr)}
+.zfam{background:var(--surface,#fff);border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:14px;padding:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.zf-head{font-size:var(--t4);line-height:1.3;font-weight:700;color:var(--accent);text-align:center}
+.zf-chars{display:grid;grid-template-columns:repeat(var(--zc,2),auto);justify-content:center;gap:var(--s1) var(--s3)}
+.zf-chars.n5{--zc:3;gap:var(--s1) var(--s1)}
+.zf-c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.zf-c b{font-size:72px;line-height:1;font-weight:700;width:90px;height:90px;display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,#fff)}
+.zf-chars.n5 .zf-c b{font-size:64px;width:80px;height:80px}
+.zf-c i{white-space:nowrap;font-style:normal;font-size:28px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 14px;line-height:1.3}
+.zf-say .nw{white-space:nowrap}
+.zf-say{font-size:var(--t4);line-height:1.4;border-top:2px dashed var(--line);padding-top:var(--s2)}
+@media (max-width:1024px){.zfam-grid{grid-template-columns:repeat(2,1fr)}.zfam-grid.two{grid-template-columns:1fr}}
+@media (max-width:768px){.zf-chars,.zf-chars[style]{--zc:3}.zf-c b,.zf-chars.n5 .zf-c b{font-size:56px;width:70px;height:70px}.zf-c i{font-size:22px;padding:1px 10px}}
+@media (max-width:480px){.zfam-grid{grid-template-columns:1fr}}
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2531,12 +2547,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="overview" aria-labelledby="overview-t" hidden>
       <div class="page-head"><span class="label">國L11-1 · 生字總覽</span><h2 id="overview-t" class="title">十五個生字，四個家族</h2></div>
-      <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">海裡的動物</div><div class="body">鯊　鯨　鮮　豚<br>魚部、豕部——故事裡的角色幾乎都在這一組。</div></div>
-        <div class="concept-card" data-reveal><div class="head">又大又多</div><div class="body">闊　拼　虎<br>門部、手部、虍部——用來形容這座島有多大、有多熱鬧。</div></div>
-        <div class="concept-card" data-reveal><div class="head">吃東西的動作</div><div class="body">叼　嘗　餵<br>口部、食部——動物們怎麼把「美食」吃下肚。</div></div>
-        <div class="concept-card" data-reveal><div class="head">藏起來的危機</div><div class="body">鑽　纏　沉　潮　籠<br>金部、糸部、水部、竹部——課文的轉折全都藏在這一組字裡。</div></div>
-      </div>
+      <div class="zfam-grid"><div class="zfam" data-reveal><div class="zf-head">海裡的動物</div><div class="zf-chars"><span class="zf-c"><b>鯊</b><i>魚部</i></span><span class="zf-c"><b>鯨</b><i>魚部</i></span><span class="zf-c"><b>鮮</b><i>魚部</i></span><span class="zf-c"><b>豚</b><i>豕部</i></span></div><div class="zf-say"><span class="nw">故事裡的</span><span class="nw">角色</span><span class="nw">幾乎</span><span class="nw">都在</span><span class="nw">這一組。</span></div></div><div class="zfam" data-reveal><div class="zf-head">又大又多</div><div class="zf-chars"><span class="zf-c"><b>闊</b><i>門部</i></span><span class="zf-c"><b>拼</b><i>手部</i></span><span class="zf-c"><b>虎</b><i>虍部</i></span></div><div class="zf-say"><span class="nw">用來形容</span><span class="nw">這座島</span><span class="nw">有多大、</span><span class="nw">有多熱鬧。</span></div></div><div class="zfam" data-reveal><div class="zf-head">吃東西的動作</div><div class="zf-chars"><span class="zf-c"><b>叼</b><i>口部</i></span><span class="zf-c"><b>嘗</b><i>口部</i></span><span class="zf-c"><b>餵</b><i>食部</i></span></div><div class="zf-say"><span class="nw">動物們</span><span class="nw">怎麼把</span><span class="nw">「美食」</span><span class="nw">吃下肚。</span></div></div><div class="zfam" data-reveal><div class="zf-head">藏起來的危機</div><div class="zf-chars n5"><span class="zf-c"><b>鑽</b><i>金部</i></span><span class="zf-c"><b>纏</b><i>糸部</i></span><span class="zf-c"><b>沉</b><i>水部</i></span><span class="zf-c"><b>潮</b><i>水部</i></span><span class="zf-c"><b>籠</b><i>竹部</i></span></div><div class="zf-say"><span class="nw">課文的</span><span class="nw">轉折</span><span class="nw">全都</span><span class="nw">藏在</span><span class="nw">這一組</span><span class="nw">字裡。</span></div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
         <span class="text">先看部首分家族，再一個一個記——比從頭背到尾快得多</span>
