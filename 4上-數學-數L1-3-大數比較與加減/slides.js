@@ -15,6 +15,12 @@
 
   const clamp = (value) => Math.max(0, Math.min(value, slides.length - 1));
 
+  /* 左下頁碼依實際頁序重算，與右下導覽列一致（繪本版插頁後原本寫死的「X / N」會對不上，2026-12-13） */
+  slides.forEach((slide, i) => {
+    const meta = slide.querySelector('.pagemeta');
+    if (meta) meta.textContent = meta.textContent.replace(/\d+\s*\/\s*\d+\s*$/, `${i + 1} / ${slides.length}`);
+  });
+
   /* ── 逐步揭露：一次只出一個元件，讓推論過程在課堂上展開 ──
      data-after-answer 的元件（含答案的判斷帶）不在手動揭露序列裡，
      必須等學生作答才會出現，否則測驗形同先公布答案。
