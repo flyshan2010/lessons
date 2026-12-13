@@ -2026,8 +2026,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .tri-fig { display:flex; flex-direction:column; align-items:center; gap:var(--s1);
   border:var(--line-mid) solid var(--line); border-radius:var(--r-md);
   background:var(--surface); padding:var(--s2); }
-.tri-fig .tri { max-height:150px; }
-.tri-fig.sm .tri { max-height:130px; }
+.tri-fig .tri { max-height:min(36vh,330px); }
+.tri-fig.sm .tri { max-height:min(30vh,270px); }
+.tri-grid:has(> :nth-child(4)) .tri-fig.sm .tri { max-height:min(19vh,170px); }
+.tilt-stack .tri-fig .tri { max-height:min(19vh,172px); }
+.tilt-stack { gap:var(--s2); }
 .tri-fig .cap { font-size:var(--t5); font-weight:700; color:var(--muted); text-align:center; }
 .tri-fig .name { font-size:var(--t3); font-weight:var(--fw-bold); }
 .tri-fig.is-focus { border-color:var(--accent); border-width:var(--line-bold); }
@@ -2039,7 +2042,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .drag-match.tri-sort .zone > .zone-head { font-size:var(--t4); }
 .drag-match.tri-sort .chip { padding:var(--s1) var(--s2); display:flex; flex-direction:column;
   align-items:center; gap:2px; font-size:var(--t5); }
-.drag-match.tri-sort .chip .tri { width:88px; height:70px; }
+.drag-match.tri-sort .chip .tri { width:150px; height:120px; }
 /* 紙本／工具提示帶 */
 .paper-note { display:flex; align-items:flex-start; gap:var(--s3);
   background:var(--accent-soft); border:var(--line-mid) dashed var(--accent);
@@ -2529,7 +2532,7 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-phase="learn" data-slide-id="tilt" hidden>
       <div class="page-head"><span class="label">7-1 三角形的分類</span><h2 id="tilt-t" class="title">頂角一定在上面嗎？</h2></div>
       <div class="two-col">
-        <div class="tri-grid c2">
+        <div class="tri-grid tilt-stack" style="grid-template-columns:1fr">
           <div class="tri-fig"><svg viewBox="0 0 200 160" class="tri" aria-hidden="true"><polygon points="43.7,16 66.3,144 156.3,81" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><line x1="104.0" y1="41.6" x2="96.0" y2="55.4" stroke="var(--ink)" stroke-width="2"/><line x1="62.9" y1="78.6" x2="47.1" y2="81.4" stroke="var(--ink)" stroke-width="2"/><path d="M48.9,45.5 A30,30 0 0,0 69.7,31.0" fill="none" stroke="var(--accent)" stroke-width="3"/></svg><span class="cap">歪一邊</span></div>
           <div class="tri-fig"><svg viewBox="0 0 200 160" class="tri" aria-hidden="true"><polygon points="100,144 159.7,16 40.3,16" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><line x1="62.9" y1="83.4" x2="77.4" y2="76.6" stroke="var(--ink)" stroke-width="2"/><line x1="122.6" y1="76.6" x2="137.1" y2="83.4" stroke="var(--ink)" stroke-width="2"/><path d="M112.7,116.8 A30,30 0 0,0 87.3,116.8" fill="none" stroke="var(--accent)" stroke-width="3"/></svg><span class="cap">倒過來</span></div>
         </div>

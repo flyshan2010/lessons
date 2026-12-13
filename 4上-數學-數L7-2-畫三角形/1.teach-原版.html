@@ -2026,8 +2026,9 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .tri-fig { display:flex; flex-direction:column; align-items:center; gap:var(--s1);
   border:var(--line-mid) solid var(--line); border-radius:var(--r-md);
   background:var(--surface); padding:var(--s2); }
-.tri-fig .tri { max-height:150px; }
-.tri-fig.sm .tri { max-height:130px; }
+.tri-fig .tri { max-height:min(36vh,330px); }
+.tri-fig.sm .tri { max-height:min(30vh,270px); }
+.tri-grid:has(> :nth-child(4)) .tri-fig.sm .tri { max-height:min(19vh,170px); }
 .tri-fig .cap { font-size:var(--t5); font-weight:700; color:var(--muted); text-align:center; }
 .tri-fig .name { font-size:var(--t3); font-weight:var(--fw-bold); }
 .tri-fig.is-focus { border-color:var(--accent); border-width:var(--line-bold); }
@@ -2039,7 +2040,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .drag-match.tri-sort .zone > .zone-head { font-size:var(--t4); }
 .drag-match.tri-sort .chip { padding:var(--s1) var(--s2); display:flex; flex-direction:column;
   align-items:center; gap:2px; font-size:var(--t5); }
-.drag-match.tri-sort .chip .tri { width:88px; height:70px; }
+.drag-match.tri-sort .chip .tri { width:150px; height:120px; }
 /* 紙本／工具提示帶 */
 .paper-note { display:flex; align-items:flex-start; gap:var(--s3);
   background:var(--accent-soft); border:var(--line-mid) dashed var(--accent);
