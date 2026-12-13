@@ -2213,6 +2213,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 /* 圖左題右：圖看得夠大，整頁又不超過 900 */
 .qsplit { display:grid; grid-template-columns:1.15fr 1fr; gap:var(--s3); align-items:start; }
 .qsplit .chartbox.sm .ck-svg { height:404px; }
+/* 2026-12-13 老師：圖左題右的圖太小 → 圖欄加寬、圖填滿欄寬、圖內字放大（投影實際約 32px） */
+.deck .qsplit { grid-template-columns:1.6fr 1fr; }
+.deck .qsplit .chartbox.sm .ck-svg { width:100%; height:auto; max-height:600px; }
+.deck .qsplit .quiz .q-options.two { grid-template-columns:1fr; }
+.slide .qsplit .quiz:has(> .row > :is(button, .ds-btn)) > .ans-feedback { grid-column:1 / -1; }
 .qsplit .quiz .q-options { display:grid; grid-template-columns:1fr; gap:var(--s2); }
 @media (max-width:768px) { .qsplit { grid-template-columns:1fr; } }
 /* 統計表（畫圖前的原始資料） */
@@ -2564,7 +2569,7 @@ svg text{font-size-adjust:ic-width 1}
       <figure class="chartbox sm" data-chart><script type="application/json">
       {"type":"bar","title":"臺灣夜市小吃熱量長條圖","xLabel":"種類","yLabel":"熱量（大卡）","yUnit":"大卡",
        "categories":["碳烤雞排","蚵仔煎","營養三明治","煎蘿蔔糕","豬血糕","章魚燒"],"series":[{"values":[440,520,470,90,240,300]}],
-       "major":100,"minorPer":10,"max":600,"height":430,"readout":true}
+       "major":100,"minorPer":10,"max":600,"width":900,"height":470,"readout":true}
       </script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">豬血糕的長條比章魚燒低了 6 小格。少了幾大卡？</p>
@@ -2649,15 +2654,15 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數L10-1" data-cp-kp="報讀長條圖" data-cp-hash="b4a052" aria-labelledby="cp2-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 2</span> 數L10-1 · 報讀長條圖</span><h2 id="cp2-t" class="title">換你判斷</h2></div>
-      <div class="qsplit">
+      <div class="qsplit" style="grid-template-columns:1.4fr 1fr">
       <figure class="chartbox sm" data-chart><script type="application/json">
       {"type":"hbar","title":"美福國小四年級社團男生人數長條圖","xLabel":"人數（人）","yLabel":"社團名稱","yUnit":"人",
        "categories":["水彩畫社","直笛社","桌球社","漫畫社"],"series":[{"values":[13,18,17,12]}],
-       "major":5,"minorPer":5,"max":25,"height":420,"readout":true}
+       "major":5,"minorPer":5,"max":25,"width":900,"height":470,"readout":true}
       </script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">直笛社的男生長條比漫畫社長了 6 小格，一小格代表 1 人。直笛社男生比漫畫社男生多幾人？</p>
-        <div class="q-options abcd two">
+        <div class="q-options abcd two" style="grid-template-columns:repeat(3,minmax(0,1fr));white-space:nowrap">
           <button class="q-opt">12 人</button>
           <button class="q-opt">30 人</button>
           <button class="q-opt" data-correct>6 人</button>
@@ -2792,14 +2797,17 @@ svg text{font-size-adjust:ic-width 1}
       const minorPer = cfg.minorPer || 1;
       const minor = major / minorPer;
       const pos = (v) => (v - base) / (max - base);           // 0..1
-      const yOf = (v) => mT + pH - pos(v) * pH;
+      /* 省略符號（課本樣式）：底部留一段放 0、一大格與雙波浪帶，省略起點以上照比例畫 */
+      const Z = (state.breakOn && !horiz) ? 82 : 0;
+      const pH2 = pH - Z;
+      const yOf = (v) => mT + pH2 - pos(v) * pH2;
       const xOf = (v) => mL + pos(v) * pW;
 
       /* ── 刻度與格線 ── */
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH) * major / (max - base))));
+      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH2) * major / (max - base))));
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
         const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
@@ -2824,9 +2832,10 @@ svg text{font-size-adjust:ic-width 1}
           for (let y2 = mT; y2 < mT + pH; y2 += 24) d += `M ${mL} ${y2} q 8 6 16 0 q 8 -6 16 0 `;
           svg.appendChild(el('path', { d, class: 'ck-break' }));
         } else {
-          for (let x = mL; x < mL + pW; x += 24) d += `M ${x} ${y} q 6 -8 12 0 q 6 8 12 0 `;
-          svg.appendChild(el('path', { d, class: 'ck-break' }));
-          svg.appendChild(el('text', { x: mL - 18, y: y + 46, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          const yM = y - 38;
+          svg.appendChild(el('line', { x1: mL, y1: yM, x2: mL + pW, y2: yM, class: 'ck-grid major' }));
+          svg.appendChild(el('text', { x: mL - 18, y: y + 10, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
         }
       } else if (!horiz) {
         svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
@@ -2875,7 +2884,7 @@ svg text{font-size-adjust:ic-width 1}
             const v = s.values[i];
             const color = s.color || PALETTE[si % PALETTE.length];
             const x = mL + slot * i + slot * 0.2, w = slot * 0.6;
-            const y1 = yOf(acc), y2 = yOf(acc + v);
+            const y1 = (Z && acc === base) ? mT + pH : yOf(acc), y2 = yOf(acc + v);
             svg.appendChild(el('rect', { x, y: y2, width: w, height: Math.max(0, y1 - y2), fill: color, class: 'ck-bar' }));
             acc += v;
           });
@@ -2929,7 +2938,7 @@ svg text{font-size-adjust:ic-width 1}
           hit.addEventListener('click', (ev) => {
             const r = svg.getBoundingClientRect();
             const yPix = (ev.clientY - r.top) / r.height * H;
-            let v = base + (mT + pH - yPix) / pH * (max - base);
+            let v = base + (mT + pH2 - yPix) / pH2 * (max - base);
             v = Math.max(base, Math.min(max, Math.round(v / minor) * minor));
             state.drawn[i] = v;
             say.textContent = `${c}：畫到 ${v}${cfg.yUnit || ''}`;
@@ -2949,6 +2958,15 @@ svg text{font-size-adjust:ic-width 1}
         if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.7 }, c));
         else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.9 }, c));
       });
+      /* 省略符號的雙波浪帶：畫在資料之後，白底蓋過長條、格線與縱軸 */
+      if (Z) {
+        const yb = mT + pH - 66, gap = 10;
+        let w1 = '', w2 = '';
+        for (let x = mL - 12; x < mL + pW + 12; x += 24) { w1 += `M ${x} ${yb} q 6 -7 12 0 q 6 7 12 0 `; w2 += `M ${x} ${yb + gap} q 6 -7 12 0 q 6 7 12 0 `; }
+        svg.appendChild(el('rect', { x: mL - 12, y: yb, width: pW + 24, height: gap, fill: '#fff' }));
+        svg.appendChild(el('path', { d: w1, class: 'ck-break' }));
+        svg.appendChild(el('path', { d: w2, class: 'ck-break' }));
+      }
       if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: mT + pH + (horiz ? 92 : 50), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
       if (cfg.yLabel) svg.appendChild(el('text', { x: 16, y: 40, class: 'ck-axname', 'text-anchor': 'start' }, cfg.yLabel));
 

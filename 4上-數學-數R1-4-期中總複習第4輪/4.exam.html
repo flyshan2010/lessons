@@ -1159,6 +1159,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2230,11 +2239,11 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">10.（L4）下列哪一個是假分數？</p>
-      <div class="q-options">
-          <button class="q-opt">5 分之 3</button>
-          <button class="q-opt">1 又 3 分之 1</button>
-          <button class="q-opt">5 分之 4</button>
-          <button class="q-opt" data-correct="true">3 分之 5</button>
+      <div class="q-options cols-4">
+          <button class="q-opt"><span class="frac"><span class="num">3</span><span class="den">5</span></span></button>
+          <button class="q-opt"><span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">4</span><span class="den">5</span></span></button>
+          <button class="q-opt" data-correct="true"><span class="frac"><span class="num">5</span><span class="den">3</span></span></button>
         </div>
       <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
       <div class="ans-feedback"></div>
@@ -2244,12 +2253,12 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">11.（L4）5 又 3 分之 2 換成假分數是多少？</p>
-      <div class="q-options">
-          <button class="q-opt" data-correct="true">3 分之 17</button>
-          <button class="q-opt">3 分之 12</button>
-          <button class="q-opt">17 分之 3</button>
-          <button class="q-opt">15 分之 2</button>
+      <p class="q-stem">11.（L4）<span class="mixed"><span class="whole">5</span><span class="frac"><span class="num">2</span><span class="den">3</span></span></span> 換成假分數是多少？</p>
+      <div class="q-options cols-4">
+          <button class="q-opt" data-correct="true"><span class="frac"><span class="num">17</span><span class="den">3</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">12</span><span class="den">3</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">3</span><span class="den">17</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">2</span><span class="den">15</span></span></button>
         </div>
       <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
       <div class="ans-feedback"></div>
@@ -2296,10 +2305,10 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
   </div>
 
   <div class="q-block">
-    <p class="q-stem">16.（L4）把 7 分之 45 換成帶分數，寫出過程。</p>
+    <p class="q-stem">16.（L4）把 <span class="frac"><span class="num">45</span><span class="den">7</span></span> 換成帶分數，寫出過程。</p>
     <div class="write-field" contenteditable="true" role="textbox" aria-label="第16題作答欄" data-placeholder="請寫出算式與答案"></div>
     <div class="row"><button class="ds-btn primary" data-show-answer>看參考答案</button></div>
-    <div class="concept-card" data-reveal><div class="head">參考答案</div><div class="body">45 ÷ 7 ＝ 6 餘 3 → 6 又 7 分之 3（餘數當分子、分母不變）。</div></div>
+    <div class="concept-card" data-reveal><div class="head">參考答案</div><div class="body">45 ÷ 7 ＝ 6 餘 3 → <span class="mixed"><span class="whole">6</span><span class="frac"><span class="num">3</span><span class="den">7</span></span></span>（餘數當分子、分母不變）。</div></div>
   </div>
 
   <div class="q-block">

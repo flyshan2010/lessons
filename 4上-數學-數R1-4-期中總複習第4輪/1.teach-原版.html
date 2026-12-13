@@ -1159,6 +1159,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2251,12 +2260,12 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="q2" data-phase="recall" data-cp="Q2" data-cp-kind="小考" data-cp-type="選擇" data-cp-src="數R1-3" data-cp-kp="假分數與帶分數互換" data-cp-hash="0dc96e" aria-labelledby="q2-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-quiz">小考 2/5 · 選擇</span> 數R1-3 · 假分數與帶分數互換</span><h2 id="q2-t" class="title">舉 A／B／C／D 卡</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">5 分之 17 換成帶分數是多少？</p>
-        <div class="q-options abcd two">
-          <button class="q-opt">2 又 5 分之 7</button>
-          <button class="q-opt">3 又 17 分之 2</button>
-          <button class="q-opt">2 又 5 分之 3</button>
-          <button class="q-opt" data-correct>3 又 5 分之 2</button>
+        <p class="q-stem"><span class="frac"><span class="num">17</span><span class="den">5</span></span> 換成帶分數是多少？</p>
+        <div class="q-options abcd two cols-4">
+          <button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">7</span><span class="den">5</span></span></span></button>
+          <button class="q-opt"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">2</span><span class="den">17</span></span></span></button>
+          <button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">5</span></span></span></button>
+          <button class="q-opt" data-correct><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">2</span><span class="den">5</span></span></span></button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2407,22 +2416,22 @@ svg text{font-size-adjust:ic-width 1}
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="u4" aria-labelledby="u4-t" hidden>
-      <div class="page-head"><span class="label">步驟拆解 · 第四單元</span><h2 id="u4-t" class="title">3 又 7 分之 4 換成假分數</h2></div><div class="flow-steps vertical"><div class="step" data-reveal><div class="badge">1</div><div class="head">整數換成幾個「七分之一」</div><div class="body">3 × 7 ＝ 21，也就是 21 個七分之一</div></div><div class="step" data-reveal><div class="badge">2</div><div class="head">再加上原本的分子</div><div class="body">21 ＋ 4 ＝ 25</div></div><div class="step" data-reveal><div class="badge">3</div><div class="head">分母不變</div><div class="body">答案是 7 分之 25</div></div></div><div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">乘分母、加分子、<b>分母不變</b></span></div>
+      <div class="page-head"><span class="label">步驟拆解 · 第四單元</span><h2 id="u4-t" class="title"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span> 換成假分數</h2></div><div class="flow-steps vertical"><div class="step" data-reveal><div class="badge">1</div><div class="head">整數換成幾個「<span class="frac"><span class="num">1</span><span class="den">7</span></span>」</div><div class="body">3 × 7 ＝ 21，也就是 21 個 <span class="frac"><span class="num">1</span><span class="den">7</span></span></div></div><div class="step" data-reveal><div class="badge">2</div><div class="head">再加上原本的分子</div><div class="body">21 ＋ 4 ＝ 25</div></div><div class="step" data-reveal><div class="badge">3</div><div class="head">分母不變</div><div class="body">答案是 <span class="frac"><span class="num">25</span><span class="den">7</span></span></div></div></div><div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">乘分母、加分子、<b>分母不變</b></span></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="m4" aria-labelledby="m4-t" hidden>
-      <div class="page-head"><span class="label">錯在哪一步 · 第四單元</span><h2 id="m4-t" class="title">他卡在第 3 步</h2></div><div class="misconception"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="key">分母也跟著變</div><div class="text">3 又 7 分之 4 → 21 分之 25</div></div><div class="becomes" data-reveal>其實</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="key">換算時<b>分母不變</b></div><div class="text">換算時<strong>分母不會變</strong>，被換掉的只有整數部分。分母寫成 21，整份就被改小了 → 正確是 <strong>7 分之 25</strong>。</div></div></div>
+      <div class="page-head"><span class="label">錯在哪一步 · 第四單元</span><h2 id="m4-t" class="title">他卡在第 3 步</h2></div><div class="misconception"><div class="wrong-side" data-reveal><div class="mark">✗ 他這樣算</div><div class="key">分母也跟著變</div><div class="text"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span> → <span class="frac"><span class="num">25</span><span class="den">21</span></span></div></div><div class="becomes" data-reveal>其實</div><div class="right-side" data-reveal><div class="mark">✓ 錯在哪一步</div><div class="key">換算時<b>分母不變</b></div><div class="text">換算時<strong>分母不會變</strong>，被換掉的只有整數部分。分母寫成 21，整份就被改小了 → 正確是 <strong><span class="frac"><span class="num">25</span><span class="den">7</span></span></strong>。</div></div></div>
     </section>
 
     <section class="slide" data-slide-id="cp3" data-phase="learn" data-cp="C3" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數R1-4" data-cp-kp="假分數與帶分數互換" data-cp-hash="1c1efb" aria-labelledby="cp3-t" hidden>
-      <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 3</span> 數R1-4 · 假分數與帶分數互換</span><h2 id="cp3-t" class="title">9 分之 23 是幾又幾分之幾？</h2></div>
+      <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 3</span> 數R1-4 · 假分數與帶分數互換</span><h2 id="cp3-t" class="title"><span class="frac"><span class="num">23</span><span class="den">9</span></span> 是幾又幾分之幾？</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">把假分數 9 分之 23 換成帶分數，答案是哪一個？</p>
-        <div class="q-options abcd two">
-          <button class="q-opt">2 又 5 分之 9</button>
-          <button class="q-opt">3 又 9 分之 4</button>
-          <button class="q-opt" data-correct>2 又 9 分之 5</button>
-          <button class="q-opt">23 又 9 分之 1</button>
+        <p class="q-stem">把假分數 <span class="frac"><span class="num">23</span><span class="den">9</span></span> 換成帶分數，答案是哪一個？</p>
+        <div class="q-options abcd two cols-4">
+          <button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">9</span><span class="den">5</span></span></span></button>
+          <button class="q-opt"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">9</span></span></span></button>
+          <button class="q-opt" data-correct><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">5</span><span class="den">9</span></span></span></button>
+          <button class="q-opt"><span class="mixed"><span class="whole">23</span><span class="frac"><span class="num">1</span><span class="den">9</span></span></span></button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2466,7 +2475,7 @@ svg text{font-size-adjust:ic-width 1}
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="h3" aria-labelledby="h3-t" hidden>
-      <div class="page-head"><span class="label">疑難解答 3 / 3</span><h2 id="h3-t" class="title">找出錯在第幾步</h2></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">小安算 3 又 5 分之 2 ＝ 5 分之 11，老師說錯了。他錯在哪一步？</p><div class="q-options"><button class="q-opt" data-correct="true">整數乘分母那一步（3 × 5 算錯）</button><button class="q-opt">加分子那一步（忘了加 2）</button><button class="q-opt">分母那一步（分母不該變）</button><button class="q-opt">沒有錯，答案是對的</button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">3 × 5 ＝ 15，15 ＋ 2 ＝ 17 → 正確是 <b>5 分之 17</b>；他把 3 × 5 當成了 9</span></div></div>
+      <div class="page-head"><span class="label">疑難解答 3 / 3</span><h2 id="h3-t" class="title">找出錯在第幾步</h2></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">小安算 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">2</span><span class="den">5</span></span></span> ＝ <span class="frac"><span class="num">11</span><span class="den">5</span></span>，老師說錯了。他錯在哪一步？</p><div class="q-options"><button class="q-opt" data-correct="true">整數乘分母那一步（3 × 5 算錯）</button><button class="q-opt">加分子那一步（忘了加 2）</button><button class="q-opt">分母那一步（分母不該變）</button><button class="q-opt">沒有錯，答案是對的</button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">3 × 5 ＝ 15，15 ＋ 2 ＝ 17 → 正確是 <b><span class="frac"><span class="num">17</span><span class="den">5</span></span></b>；他把 3 × 5 當成了 9</span></div></div>
     </section>
 
     <!-- ③ 重點總結：本節 points（非本課最後一節時同時是下一節小考範圍） -->

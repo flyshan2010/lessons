@@ -1165,6 +1165,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2253,7 +2262,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">1 公里比想像中長很多——操場繞一圈，還不到 1 公里的四分之一</span>
+        <span class="text">1 公里比想像中長很多——操場繞一圈，還不到 1 公里的 <span class="frac"><span class="num">1</span><span class="den">4</span></span></span>
       </div>
     </section>
 
@@ -2262,7 +2271,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="misconception">
         <div class="wrong-side" data-reveal><div class="head">常見的說法</div><div class="key">操場一圈就是 1 公里</div></div>
         <div class="becomes" data-reveal>其實</div>
-        <div class="right-side" data-reveal><div class="head">實際上</div><div class="key">一圈 200 公尺，要 <b>5 圈</b></div><div class="body">一圈 200 公尺，1 公里要 <strong>5 圈</strong>；<br>一圈只有 1 公里的 <strong>五分之一</strong></div></div>
+        <div class="right-side" data-reveal><div class="head">實際上</div><div class="key">一圈 200 公尺，要 <b>5 圈</b></div><div class="body">一圈 200 公尺，1 公里要 <strong>5 圈</strong>；<br>一圈只有 1 公里的 <strong><span class="frac"><span class="num">1</span><span class="den">5</span></span></strong></div></div>
       </div>
     </section>
 

@@ -2017,9 +2017,13 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2062,7 +2066,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">1. <span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">8</span></span> 和 <span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">8</span></span>，哪一個比較大？</p>
       <div class="fig-row" style="margin-bottom:8px"><svg viewBox="0 0 120 120" role="img" aria-label="8等分的圓，塗色3份" style="width:120px;height:120px;flex:none"><path d="M 60.0 60.0 L 60.0 8.0 A 52 52 0 0 1 96.8 23.2 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 96.8 23.2 A 52 52 0 0 1 112.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 112.0 60.0 A 52 52 0 0 1 96.8 96.8 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 96.8 96.8 A 52 52 0 0 1 60.0 112.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 60.0 112.0 A 52 52 0 0 1 23.2 96.8 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 23.2 96.8 A 52 52 0 0 1 8.0 60.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 8.0 60.0 A 52 52 0 0 1 23.2 23.2 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 23.2 23.2 A 52 52 0 0 1 60.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 120 120" role="img" aria-label="8等分的圓，塗色5份" style="width:120px;height:120px;flex:none"><path d="M 60.0 60.0 L 60.0 8.0 A 52 52 0 0 1 96.8 23.2 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 96.8 23.2 A 52 52 0 0 1 112.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 112.0 60.0 A 52 52 0 0 1 96.8 96.8 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 96.8 96.8 A 52 52 0 0 1 60.0 112.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 60.0 112.0 A 52 52 0 0 1 23.2 96.8 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 23.2 96.8 A 52 52 0 0 1 8.0 60.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 8.0 60.0 A 52 52 0 0 1 23.2 23.2 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 23.2 23.2 A 52 52 0 0 1 60.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg></div>
-      <div class="q-options"><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">8</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">8</span></span></button><button class="q-opt">一樣大</button><button class="q-opt">沒辦法比</button></div>
+      <div class="q-options cols-4"><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">8</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">8</span></span></button><button class="q-opt">一樣大</button><button class="q-opt">沒辦法比</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2071,7 +2075,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 分母相同，比分子</div>
-      <div class="body">兩個都以八分之一為單位，一個 3 個、一個 5 個，5 個比較多。</div>
+      <div class="body">兩個都以 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 為單位，一個 3 個、一個 5 個，5 個比較多。</div>
     </div>
   </div>
 
@@ -2080,7 +2084,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">2. <span class="frac" style="font-size:1.0em"><span class="num">11</span><span class="den">4</span></span> 換成帶分數是多少？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">4</span></span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">4</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2089,7 +2093,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 11 ÷ 4 ＝ 2 … 3</div>
-      <div class="body">商 2 是整數部分，餘 3 是分子，分母不變 → 2 又四分之三。</div>
+      <div class="body">商 2 是整數部分，餘 3 是分子，分母不變 → <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>。</div>
     </div>
   </div>
 
@@ -2098,7 +2102,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">3. <span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">5</span></span></span> 換成假分數是多少？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">15</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">4</span><span class="den">5</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">16</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">31</span><span class="den">5</span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">15</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">4</span><span class="den">5</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">16</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">31</span><span class="den">5</span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2107,7 +2111,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 5 × 3 ＋ 1 ＝ 16</div>
-      <div class="body">整數 3 條＝15 個五分之一，再加 1 個 → 16 個 → 五分之十六。</div>
+      <div class="body">整數 3 條＝15 個 <span class="frac"><span class="num">1</span><span class="den">5</span></span>，再加 1 個 → 16 個 → <span class="frac"><span class="num">16</span><span class="den">5</span></span>。</div>
     </div>
   </div>
 
@@ -2125,7 +2129,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 2 再加一點點</div>
-      <div class="body">帶分數是整數加上一個真分數，所以 2 又五分之一比 2 大，但還不到 3。</div>
+      <div class="body">帶分數是整數加上一個真分數，所以 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="den">5</span></span></span> 比 2 大，但還不到 3。</div>
     </div>
   </div>
 
@@ -2134,7 +2138,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">5. <span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">7</span></span> 等於多少？</p>
       
-      <div class="q-options"><button class="q-opt" data-correct>1</button><button class="q-opt">7</button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">7</span></span></button><button class="q-opt">0</button></div>
+      <div class="q-options cols-4"><button class="q-opt" data-correct>1</button><button class="q-opt">7</button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">7</span></span></button><button class="q-opt">0</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2143,7 +2147,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 分子＝分母，等於 1</div>
-      <div class="body">7 個七分之一剛好合成一整個。比大小時，1 常常是很好用的參考點。</div>
+      <div class="body">7 個 <span class="frac"><span class="num">1</span><span class="den">7</span></span> 剛好合成一整個。比大小時，1 常常是很好用的參考點。</div>
     </div>
   </div>
 

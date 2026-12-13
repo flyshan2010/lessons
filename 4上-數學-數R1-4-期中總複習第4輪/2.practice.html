@@ -1158,6 +1158,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2154,7 +2163,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     </section>
 
     <section class="slide" data-slide-id="b4" aria-labelledby="b4-t" hidden>
-      <div class="page-head"><span class="label">第四單元 · 同題換數字</span><h2 id="b4-t" class="title">分母不變</h2><span class="step">基礎題 · 4</span></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">2 又 5 分之 3 換成假分數是多少？</p><div class="q-options"><button class="q-opt">5 分之 11</button><button class="q-opt">10 分之 13</button><button class="q-opt">13 分之 5</button><button class="q-opt" data-correct="true">5 分之 13</button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">2 × 5 ＝ 10，10 ＋ 3 ＝ 13，分母不變 → <b>5 分之 13</b></span></div></div>
+      <div class="page-head"><span class="label">第四單元 · 同題換數字</span><h2 id="b4-t" class="title">分母不變</h2><span class="step">基礎題 · 4</span></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">5</span></span></span> 換成假分數是多少？</p><div class="q-options cols-4"><button class="q-opt"><span class="frac"><span class="num">11</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac"><span class="num">13</span><span class="den">10</span></span></button><button class="q-opt"><span class="frac"><span class="num">5</span><span class="den">13</span></span></button><button class="q-opt" data-correct="true"><span class="frac"><span class="num">13</span><span class="den">5</span></span></button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">2 × 5 ＝ 10，10 ＋ 3 ＝ 13，分母不變 → <b><span class="frac"><span class="num">13</span><span class="den">5</span></span></b></span></div></div>
     </section>
 
     <section class="slide" data-slide-id="p1" aria-labelledby="p1-t" hidden>
@@ -2170,7 +2179,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
     </section>
 
     <section class="slide" data-slide-id="p4" aria-labelledby="p4-t" hidden>
-      <div class="page-head"><span class="label">第四單元 · 同型不同情境</span><h2 id="p4-t" class="title">誰比較大</h2><span class="step">進階題 · 4</span></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">下面哪一個數最大？</p><div class="q-options"><button class="q-opt">4 分之 9</button><button class="q-opt">2 又 4 分之 3</button><button class="q-opt">3 又 4 分之 1</button><button class="q-opt" data-correct="true">4 分之 15</button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">全換成四分之幾：9/4、11/4、13/4、15/4 → 最大是 <b>4 分之 15</b></span></div></div>
+      <div class="page-head"><span class="label">第四單元 · 同型不同情境</span><h2 id="p4-t" class="title">誰比較大</h2><span class="step">進階題 · 4</span></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">下面哪一個數最大？</p><div class="q-options cols-4"><button class="q-opt"><span class="frac"><span class="num">9</span><span class="den">4</span></span></button><button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt" data-correct="true"><span class="frac"><span class="num">15</span><span class="den">4</span></span></button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">全換成四分之幾：<span class="frac"><span class="num">9</span><span class="den">4</span></span>、<span class="frac"><span class="num">11</span><span class="den">4</span></span>、<span class="frac"><span class="num">13</span><span class="den">4</span></span>、<span class="frac"><span class="num">15</span><span class="den">4</span></span> → 最大是 <b><span class="frac"><span class="num">15</span><span class="den">4</span></span></b></span></div></div>
     </section>
 
     <section class="slide" data-slide-id="c1" aria-labelledby="c1-t" hidden>

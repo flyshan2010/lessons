@@ -2212,6 +2212,11 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 /* 圖左題右：圖看得夠大，整頁又不超過 900 */
 .qsplit { display:grid; grid-template-columns:1.15fr 1fr; gap:var(--s3); align-items:start; }
 .qsplit .chartbox.sm .ck-svg { height:404px; }
+/* 2026-12-13 老師：圖左題右的圖太小 → 圖欄加寬、圖填滿欄寬、圖內字放大（投影實際約 32px） */
+.deck .qsplit { grid-template-columns:1.6fr 1fr; }
+.deck .qsplit .chartbox.sm .ck-svg { width:100%; height:auto; max-height:600px; }
+.deck .qsplit .quiz .q-options.two { grid-template-columns:1fr; }
+.slide .qsplit .quiz:has(> .row > :is(button, .ds-btn)) > .ans-feedback { grid-column:1 / -1; }
 .qsplit .quiz .q-options { display:grid; grid-template-columns:1fr; gap:var(--s2); }
 @media (max-width:768px) { .qsplit { grid-template-columns:1fr; } }
 /* 統計表（畫圖前的原始資料） */
@@ -2457,14 +2462,17 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       const minorPer = cfg.minorPer || 1;
       const minor = major / minorPer;
       const pos = (v) => (v - base) / (max - base);           // 0..1
-      const yOf = (v) => mT + pH - pos(v) * pH;
+      /* 省略符號（課本樣式）：底部留一段放 0、一大格與雙波浪帶，省略起點以上照比例畫 */
+      const Z = (state.breakOn && !horiz) ? 82 : 0;
+      const pH2 = pH - Z;
+      const yOf = (v) => mT + pH2 - pos(v) * pH2;
       const xOf = (v) => mL + pos(v) * pW;
 
       /* ── 刻度與格線 ── */
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH) * major / (max - base))));
+      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH2) * major / (max - base))));
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
         const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
@@ -2489,9 +2497,10 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
           for (let y2 = mT; y2 < mT + pH; y2 += 24) d += `M ${mL} ${y2} q 8 6 16 0 q 8 -6 16 0 `;
           svg.appendChild(el('path', { d, class: 'ck-break' }));
         } else {
-          for (let x = mL; x < mL + pW; x += 24) d += `M ${x} ${y} q 6 -8 12 0 q 6 8 12 0 `;
-          svg.appendChild(el('path', { d, class: 'ck-break' }));
-          svg.appendChild(el('text', { x: mL - 18, y: y + 46, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          const yM = y - 38;
+          svg.appendChild(el('line', { x1: mL, y1: yM, x2: mL + pW, y2: yM, class: 'ck-grid major' }));
+          svg.appendChild(el('text', { x: mL - 18, y: y + 10, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
         }
       } else if (!horiz) {
         svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
@@ -2540,7 +2549,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
             const v = s.values[i];
             const color = s.color || PALETTE[si % PALETTE.length];
             const x = mL + slot * i + slot * 0.2, w = slot * 0.6;
-            const y1 = yOf(acc), y2 = yOf(acc + v);
+            const y1 = (Z && acc === base) ? mT + pH : yOf(acc), y2 = yOf(acc + v);
             svg.appendChild(el('rect', { x, y: y2, width: w, height: Math.max(0, y1 - y2), fill: color, class: 'ck-bar' }));
             acc += v;
           });
@@ -2594,7 +2603,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
           hit.addEventListener('click', (ev) => {
             const r = svg.getBoundingClientRect();
             const yPix = (ev.clientY - r.top) / r.height * H;
-            let v = base + (mT + pH - yPix) / pH * (max - base);
+            let v = base + (mT + pH2 - yPix) / pH2 * (max - base);
             v = Math.max(base, Math.min(max, Math.round(v / minor) * minor));
             state.drawn[i] = v;
             say.textContent = `${c}：畫到 ${v}${cfg.yUnit || ''}`;
@@ -2614,6 +2623,15 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
         if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.7 }, c));
         else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.9 }, c));
       });
+      /* 省略符號的雙波浪帶：畫在資料之後，白底蓋過長條、格線與縱軸 */
+      if (Z) {
+        const yb = mT + pH - 66, gap = 10;
+        let w1 = '', w2 = '';
+        for (let x = mL - 12; x < mL + pW + 12; x += 24) { w1 += `M ${x} ${yb} q 6 -7 12 0 q 6 7 12 0 `; w2 += `M ${x} ${yb + gap} q 6 -7 12 0 q 6 7 12 0 `; }
+        svg.appendChild(el('rect', { x: mL - 12, y: yb, width: pW + 24, height: gap, fill: '#fff' }));
+        svg.appendChild(el('path', { d: w1, class: 'ck-break' }));
+        svg.appendChild(el('path', { d: w2, class: 'ck-break' }));
+      }
       if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: mT + pH + (horiz ? 92 : 50), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
       if (cfg.yLabel) svg.appendChild(el('text', { x: 16, y: 40, class: 'ck-axname', 'text-anchor': 'start' }, cfg.yLabel));
 

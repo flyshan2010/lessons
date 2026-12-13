@@ -2018,9 +2018,13 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2074,7 +2078,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">1. <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">7</span></span></span> 和 <span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">7</span></span></span>，哪一個大？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">7</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">7</span></span></span></button><button class="q-opt">不能比</button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">7</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">7</span></span></span></button><button class="q-opt">不能比</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2083,7 +2087,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">先比整數部分：2 > 1，所以 2 又七分之三比較大。</div>
+      <div class="body">先比整數部分：2 > 1，所以 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">7</span></span></span> 比較大。</div>
     </div>
   </div>
 
@@ -2091,7 +2095,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">2. <span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">9</span></span></span> 和 <span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">9</span></span></span>，哪一個大？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">9</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt">不能比</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">9</span></span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">9</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt">不能比</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">4</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">9</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2100,7 +2104,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">整數都是 4，比分數部分：5 個九分之一 > 2 個九分之一。</div>
+      <div class="body">整數都是 4，比分數部分：5 個 <span class="frac"><span class="num">1</span><span class="den">9</span></span> > 2 個 <span class="frac"><span class="num">1</span><span class="den">9</span></span>。</div>
     </div>
   </div>
 
@@ -2108,7 +2112,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">3. <span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">8</span></span> 和 <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">8</span></span></span>，哪一個大？</p>
       
-      <div class="q-options"><button class="q-opt" data-correct>一樣大</button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">8</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">8</span></span></span></button><button class="q-opt">不能比</button></div>
+      <div class="q-options cols-4"><button class="q-opt" data-correct>一樣大</button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">8</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">8</span></span></span></button><button class="q-opt">不能比</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2134,7 +2138,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">3 又四分之一 ＝ 十三／四，13 < 15，所以填「小於」。</div>
+      <div class="body"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span> ＝ <span class="frac"><span class="num">13</span><span class="den">4</span></span>，13 < 15，所以填「小於」。</div>
     </div>
   </div>
 
@@ -2159,7 +2163,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">6. 下面哪一個數<b>比 3 小</b>？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">13</span><span class="den">4</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">12</span><span class="den">4</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">11</span><span class="den">4</span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">13</span><span class="den">4</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">12</span><span class="den">4</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">11</span><span class="den">4</span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2168,7 +2172,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">11 ÷ 4 ＝ 2 … 3，是 2 又四分之三，比 3 小；12/4 剛好等於 3。</div>
+      <div class="body">11 ÷ 4 ＝ 2 … 3，是 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>，比 3 小；<span class="frac"><span class="num">12</span><span class="den">4</span></span> 剛好等於 3。</div>
     </div>
   </div>
 
@@ -2176,7 +2180,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">7. <span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span>、<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span> 由小到大排列是？</p>
       
-      <div class="q-options"><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span>、<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span>、<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">7</span><span class="den">5</span></span>、<span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">5</span></span>、<span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">5</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2185,7 +2189,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">全部換成假分數：7/5、8/5、9/5，由小到大就是這個順序。</div>
+      <div class="body">全部換成假分數：<span class="frac"><span class="num">7</span><span class="den">5</span></span>、<span class="frac"><span class="num">8</span><span class="den">5</span></span>、<span class="frac"><span class="num">9</span><span class="den">5</span></span>，由小到大就是這個順序。</div>
     </div>
   </div>
 
@@ -2202,7 +2206,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">不一定：3 又二分之一（帶分數）就比 5/2（假分數）大。要換成同一種形式才知道。</div>
+      <div class="body">不一定：<span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>（帶分數）就比 <span class="frac"><span class="num">5</span><span class="den">2</span></span>（假分數）大。要換成同一種形式才知道。</div>
     </div>
   </div>
 
@@ -2210,7 +2214,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 
   <div class="q-block">
     <div class="fillq" data-answer="<|＜|小於">
-      <p class="q-stem">9. 二又六分之五 ______ 三又六分之一（填 &gt;、&lt; 或 ＝）</p>
+      <p class="q-stem">9. <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">5</span><span class="den">6</span></span></span> ______ <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">6</span></span></span>（填 &gt;、&lt; 或 ＝）</p>
       
       <div class="fill-row">
         <input class="fill-in" type="text" aria-label="第9題作答欄" placeholder="在這裡作答">
@@ -2225,7 +2229,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 
   <div class="q-block">
     <div class="fillq" data-answer="<|＜|小於">
-      <p class="q-stem">10. 五又七分之二 ______ 五又七分之六（填 &gt;、&lt; 或 ＝）</p>
+      <p class="q-stem">10. <span class="mixed"><span class="whole">5</span><span class="frac"><span class="num">2</span><span class="den">7</span></span></span> ______ <span class="mixed"><span class="whole">5</span><span class="frac"><span class="num">6</span><span class="den">7</span></span></span>（填 &gt;、&lt; 或 ＝）</p>
       
       <div class="fill-row">
         <input class="fill-in" type="text" aria-label="第10題作答欄" placeholder="在這裡作答">
@@ -2240,7 +2244,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 
   <div class="q-block">
     <div class="fillq" data-answer="=|＝|等於">
-      <p class="q-stem">11. 八分之十七 ______ 二又八分之一（填 &gt;、&lt; 或 ＝）</p>
+      <p class="q-stem">11. <span class="frac"><span class="num">17</span><span class="den">8</span></span> ______ <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="den">8</span></span></span>（填 &gt;、&lt; 或 ＝）</p>
       
       <div class="fill-row">
         <input class="fill-in" type="text" aria-label="第11題作答欄" placeholder="在這裡作答">
@@ -2265,7 +2269,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">2 ＝ 12/6，2 又六分之三 ＝ 15/6，中間的分子有 13、14，最小是 13。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">2 ＝ <span class="frac"><span class="num">12</span><span class="den">6</span></span>，<span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">6</span></span></span> ＝ <span class="frac"><span class="num">15</span><span class="den">6</span></span>，中間的分子有 13、14，最小是 13。</div></div>
   </div>
 
   <div class="q-block">
@@ -2285,7 +2289,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 
   <div class="q-block">
     <div class="fillq" data-answer="九分之三十五|35/9">
-      <p class="q-stem">14. 二又九分之八 和 九分之三十五，比較大的是 ______（寫「二又九分之八」或「九分之三十五」）</p>
+      <p class="q-stem">14. <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">8</span><span class="den">9</span></span></span> 和 <span class="frac"><span class="num">35</span><span class="den">9</span></span>，比較大的是 ______（寫「<span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">8</span><span class="den">9</span></span></span>」或「<span class="frac"><span class="num">35</span><span class="den">9</span></span>」）</p>
       
       <div class="fill-row">
         <input class="fill-in" type="text" aria-label="第14題作答欄" placeholder="在這裡作答">
@@ -2295,7 +2299,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">2 又九分之八 ＝ 9×2＋8 ＝ 26 → 26/9；26 < 35，所以九分之三十五比較大。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">8</span><span class="den">9</span></span></span> ＝ 9×2＋8 ＝ 26 → <span class="frac"><span class="num">26</span><span class="den">9</span></span>；26 < 35，所以 <span class="frac"><span class="num">35</span><span class="den">9</span></span> 比較大。</div></div>
   </div>
 
   <div class="takeaway-band">

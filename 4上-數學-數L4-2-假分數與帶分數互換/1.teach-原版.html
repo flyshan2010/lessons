@@ -2017,9 +2017,13 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2156,11 +2160,11 @@ svg text{font-size-adjust:ic-width 1}
     </section>
 
     <section class="slide" data-slide-id="story" aria-labelledby="story-t" hidden>
-<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="story-t" class="title">四分之九張蔥花餅，是幾張？</h2></div>
+<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="story-t" class="title"><span class="frac"><span class="num">9</span><span class="den">4</span></span> 張蔥花餅，是幾張？</h2></div>
       <div class="figure-block">
         <div class="figure"><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap;" role="group" aria-label="共9個4分之1"><svg viewBox="0 0 120 120" role="img" aria-label="4等分的圓，塗色4份" style="width:288px;height:288px;flex:none"><path d="M 60.0 60.0 L 60.0 8.0 A 52 52 0 0 1 112.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 112.0 60.0 A 52 52 0 0 1 60.0 112.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 60.0 112.0 A 52 52 0 0 1 8.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 8.0 60.0 A 52 52 0 0 1 60.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 120 120" role="img" aria-label="4等分的圓，塗色4份" style="width:288px;height:288px;flex:none"><path d="M 60.0 60.0 L 60.0 8.0 A 52 52 0 0 1 112.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 112.0 60.0 A 52 52 0 0 1 60.0 112.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 60.0 112.0 A 52 52 0 0 1 8.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 8.0 60.0 A 52 52 0 0 1 60.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 120 120" role="img" aria-label="4等分的圓，塗色1份" style="width:288px;height:288px;flex:none"><path d="M 60.0 60.0 L 60.0 8.0 A 52 52 0 0 1 112.0 60.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 112.0 60.0 A 52 52 0 0 1 60.0 112.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 60.0 112.0 A 52 52 0 0 1 8.0 60.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 60.0 60.0 L 8.0 60.0 A 52 52 0 0 1 60.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg></div></div>
         <div class="caption">
-          <div class="head">拿出 9 個四分之一張</div>
+          <div class="head">拿出 9 個 <span class="frac"><span class="num">1</span><span class="den">4</span></span> 張</div>
           <div class="body">問題：這 9 個裡面，可以合成幾張完整的餅？還剩下幾個？</div>
         </div>
       </div>
@@ -2171,7 +2175,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="fig-row"><svg viewBox="0 0 124 124" role="img" aria-label="4等分的圓，塗色4份" style="width:273px;height:273px;flex:none"><path d="M 62.0 62.0 L 62.0 8.0 A 54 54 0 0 1 116.0 62.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 116.0 62.0 A 54 54 0 0 1 62.0 116.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 62.0 116.0 A 54 54 0 0 1 8.0 62.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 8.0 62.0 A 54 54 0 0 1 62.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 124 124" role="img" aria-label="4等分的圓，塗色4份" style="width:273px;height:273px;flex:none"><path d="M 62.0 62.0 L 62.0 8.0 A 54 54 0 0 1 116.0 62.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 116.0 62.0 A 54 54 0 0 1 62.0 116.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 62.0 116.0 A 54 54 0 0 1 8.0 62.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 8.0 62.0 A 54 54 0 0 1 62.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 124 124" role="img" aria-label="4等分的圓，塗色1份" style="width:273px;height:273px;flex:none"><path d="M 62.0 62.0 L 62.0 8.0 A 54 54 0 0 1 116.0 62.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 116.0 62.0 A 54 54 0 0 1 62.0 116.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 62.0 116.0 A 54 54 0 0 1 8.0 62.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 62.0 62.0 L 8.0 62.0 A 54 54 0 0 1 62.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg></div>
       <div class="figure-block" data-reveal>
         <div class="figure"><div class="calc">4 個 → 1 張　·　再 4 個 → 又 1 張　·　剩下 <span class="hi">1 個</span></div></div>
-        <div class="caption"><div class="head">合成 2 張，還剩 1 個四分之一張</div>
+        <div class="caption"><div class="head">合成 2 張，還剩 1 個 <span class="frac"><span class="num">1</span><span class="den">4</span></span> 張</div>
         <div class="body">所以 <span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">4</span></span> 張 ＝ <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span> 張。</div></div>
       </div>
     </section>
@@ -2188,7 +2192,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">連減 2 次、剩 1 個 → 2 又四分之一張</span>
+        <span class="text">連減 2 次、剩 1 個 → <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span> 張</span>
       </div>
     </section>
 
@@ -2198,17 +2202,17 @@ svg text{font-size-adjust:ic-width 1}
         <div class="figure-num" data-reveal><span class="num">9 ÷ 4</span><span class="unit">＝</span><span class="num" style="font-size:calc(var(--num-xl, 160px) * 0.6);">2 … 1</span></div>
         <div class="readout" data-reveal>
           <div class="claim">商＝整數部分　餘＝分子　除數（4）＝分母不變</div>
-          <div class="note">9 個四分之一裡有 2 組「4 個」，所以合成 2 張；剩下 1 個，就是 <span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span> 張。答案：<span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span> 張。</div>
+          <div class="note">9 個 <span class="frac"><span class="num">1</span><span class="den">4</span></span> 裡有 2 組「4 個」，所以合成 2 張；剩下 1 個，就是 <span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span> 張。答案：<span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span> 張。</div>
         </div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="try13" aria-labelledby="try13-t" hidden>
-<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="try13-t" class="title">換你算：四分之十三張是幾張？</h2></div>
+<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="try13-t" class="title">換你算：<span class="frac"><span class="num">13</span><span class="den">4</span></span> 張是幾張？</h2></div>
       <div class="quiz" data-quiz data-mode="single">
-        <p class="q-stem">13 張蔥花餅的四分之一，用帶分數記是多少？</p>
-        <div class="fig-row" style="margin-bottom:8px"><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap;" role="group" aria-label="共13個4分之1"><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:122px;height:122px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:122px;height:122px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:122px;height:122px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色1份" style="width:122px;height:122px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg></div></div>
-        <div class="q-options"><button class="q-opt" data-correct>三又四分之一 張</button><button class="q-opt">四又四分之一 張</button><button class="q-opt">三又四分之二 張</button><button class="q-opt">二又四分之三 張</button></div>
+        <p class="q-stem">13 張蔥花餅的 <span class="frac"><span class="num">1</span><span class="den">4</span></span>，用帶分數記是多少？</p>
+        <div class="fig-row" style="margin-bottom:8px"><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap;" role="group" aria-label="共13個4分之1"><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:104px;height:104px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:104px;height:104px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色4份" style="width:104px;height:104px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/></svg><svg viewBox="0 0 72 72" role="img" aria-label="4等分的圓，塗色1份" style="width:104px;height:104px;flex:none"><path d="M 36.0 36.0 L 36.0 8.0 A 28 28 0 0 1 64.0 36.0 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 64.0 36.0 A 28 28 0 0 1 36.0 64.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 36.0 64.0 A 28 28 0 0 1 8.0 36.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M 36.0 36.0 L 8.0 36.0 A 28 28 0 0 1 36.0 8.0 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg></div></div>
+        <div class="q-options cols-4"><button class="q-opt" data-correct><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span> 張</button><button class="q-opt"><span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span> 張</button><button class="q-opt"><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">2</span><span class="den">4</span></span></span> 張</button><button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> 張</button></div>
         <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
         <div class="ans-feedback"></div>
       </div>
@@ -2223,7 +2227,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="figure-block">
         <div class="figure"><div class="calc"><span class="frac" style="font-size:1.0em"><span class="num">32</span><span class="den">8</span></span> ＝ 32 ÷ 8 ＝ <span class="hi">4</span>（沒有餘數）</div></div>
         <div class="caption"><div class="head">剛好合成 4 個，沒有剩下</div>
-        <div class="body">每 8 個八分之一合成 1 個，32 個剛好分成 4 組，所以 <span class="frac" style="font-size:1.0em"><span class="num">32</span><span class="den">8</span></span> ＝ 4，不用寫分數部分。</div></div>
+        <div class="body">每 8 個 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 合成 1 個，32 個剛好分成 4 組，所以 <span class="frac" style="font-size:1.0em"><span class="num">32</span><span class="den">8</span></span> ＝ 4，不用寫分數部分。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
@@ -2232,11 +2236,11 @@ svg text{font-size-adjust:ic-width 1}
     </section>
 
     <section class="slide" data-slide-id="try41" aria-labelledby="try41-t" hidden>
-<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="try41-t" class="title">八分之四十一張呢？</h2></div>
+<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="try41-t" class="title"><span class="frac"><span class="num">41</span><span class="den">8</span></span> 張呢？</h2></div>
       <div class="figure-block">
         <div class="figure"><div class="calc">41 ÷ 8 ＝ <span class="hi">5</span> … <span class="hi">1</span>　→　<span class="frac" style="font-size:1.0em"><span class="num">41</span><span class="den">8</span></span> ＝ <span class="mixed" style="font-size:1.0em"><span class="whole">5</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">8</span></span></span></div></div>
         <div class="caption"><div class="head">數字變大，方法一樣</div>
-        <div class="body">41 個八分之一裡有 5 組 8 個（合成 5 張），剩 1 個。這時候用除法比排圖快很多。</div></div>
+        <div class="body">41 個 <span class="frac"><span class="num">1</span><span class="den">8</span></span> 裡有 5 組 8 個（合成 5 張），剩 1 個。這時候用除法比排圖快很多。</div></div>
       </div>
     </section>
 
@@ -2263,7 +2267,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="section-divider" style="height:100%;justify-content:center;">
         <div class="kicker">反過來</div>
         <div id="divider2-t" class="headline">帶分數要怎麼換回假分數？</div>
-        <div class="sub">先想：1 條奶油是幾個三分之一條？</div>
+        <div class="sub">先想：1 條奶油是幾個 <span class="frac"><span class="num">1</span><span class="den">3</span></span> 條？</div>
       </div>
     </section>
 
@@ -2274,13 +2278,13 @@ svg text{font-size-adjust:ic-width 1}
         <div class="figure"><div class="calc">
           1 ＝ <span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">3</span></span>　·　2 ＝ <span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">3</span></span>（3×2）　·　3 ＝ <span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">3</span></span>（3×3）
         </div></div>
-        <div class="caption"><div class="head">1 條有 3 個三分之一條</div>
-        <div class="body">幾條就是「3 × 幾」個三分之一條。這一步是帶分數換假分數的基礎。</div></div>
+        <div class="caption"><div class="head">1 條有 3 個 <span class="frac"><span class="num">1</span><span class="den">3</span></span> 條</div>
+        <div class="body">幾條就是「3 × 幾」個 <span class="frac"><span class="num">1</span><span class="den">3</span></span> 條。這一步是帶分數換假分數的基礎。</div></div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="mix2frac" aria-labelledby="mix2frac-t" hidden>
-<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="mix2frac-t" class="title">四又三分之二條是幾個三分之一條？</h2></div>
+<div class="page-head"><span class="label">4-2 假分數與帶分數互換</span><h2 id="mix2frac-t" class="title"><span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">2</span><span class="den">3</span></span></span> 條是幾個 <span class="frac"><span class="num">1</span><span class="den">3</span></span> 條？</h2></div>
       <div class="figure-block">
         <div class="figure"><div class="calc">
           整數部分：3 × 4 ＝ <span class="hi">12</span> 個<br>
@@ -2288,7 +2292,7 @@ svg text{font-size-adjust:ic-width 1}
           合起來：12 ＋ 2 ＝ <span class="hi">14</span> 個 → <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">3</span></span> 條
         </div></div>
         <div class="caption"><div class="head">先把整數換成假分數，再合起來</div>
-        <div class="body">4 條＝12 個三分之一，再加原本的 <span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span> 條（2 個），一共 14 個。</div></div>
+        <div class="body">4 條＝12 個 <span class="frac"><span class="num">1</span><span class="den">3</span></span>，再加原本的 <span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span> 條（2 個），一共 14 個。</div></div>
       </div>
     </section>
 
@@ -2328,7 +2332,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="misconception">
         <div class="wrong-side"><div class="mark">✗ 常見迷思</div><div class="key">分母也乘進去</div><div class="text">把分母也乘進去，答成 <span class="frac" style="font-size:1.0em"><span class="num">14</span><span class="den">12</span></span>。</div></div>
         <div class="becomes">其實</div>
-        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key"><b>分母不變</b>，還是 3</div><div class="text">單位沒有變，還是三分之一，所以分母永遠是 3。</div></div>
+        <div class="right-side"><div class="mark">✓ 正確理解</div><div class="key"><b>分母不變</b>，還是 3</div><div class="text">單位沒有變，還是 <span class="frac"><span class="num">1</span><span class="den">3</span></span>，所以分母永遠是 3。</div></div>
       </div>
     </section>
 
@@ -2337,13 +2341,13 @@ svg text{font-size-adjust:ic-width 1}
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">6</span></span></span> 盒換成假分數是多少？</p>
         
-        <div class="q-options"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">18</span><span class="den">6</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">6</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">18</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">15</span><span class="den">6</span></span></button></div>
+        <div class="q-options cols-4"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">18</span><span class="den">6</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">6</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">23</span><span class="den">18</span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">15</span><span class="den">6</span></span></button></div>
         <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
         <div class="ans-feedback"></div>
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">6 × 3 ＝ 18，18 ＋ 5 ＝ 23，分母不變 → 六分之二十三</span>
+        <span class="text">6 × 3 ＝ 18，18 ＋ 5 ＝ 23，分母不變 → <span class="frac"><span class="num">23</span><span class="den">6</span></span></span>
       </div>
     </section>
 

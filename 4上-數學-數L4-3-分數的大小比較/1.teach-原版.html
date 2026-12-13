@@ -2017,9 +2017,13 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2189,13 +2193,13 @@ svg text{font-size-adjust:ic-width 1}
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem"><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">6</span></span></span> 和 <span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">6</span></span></span>，哪一個大？</p>
         
-        <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">6</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">6</span></span></span></button><button class="q-opt">沒辦法比</button></div>
+        <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">6</span></span></span></button><button class="q-opt">一樣大</button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">6</span></span></span></button><button class="q-opt">沒辦法比</button></div>
         <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
         <div class="ans-feedback"></div>
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">3 比 2 大，所以三又六分之一比較大——雖然它的分數部分比較小</span>
+        <span class="text">3 比 2 大，所以 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">6</span></span></span> 比較大——雖然它的分數部分比較小</span>
       </div>
     </section>
 
@@ -2207,7 +2211,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="fig-row" data-reveal><svg viewBox="0 0 380 48" role="img" aria-label="長條分成5等分塗色2份" style="width:912px;height:115px;flex:none"><rect x="0" y="0" width="380" height="48" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="0.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="38.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="76.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="114.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="152.0" y="0" width="76.0" height="48" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="190.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="228.0" y="0" width="76.0" height="48" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="266.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="304.0" y="0" width="76.0" height="48" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="342.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text></svg><svg viewBox="0 0 380 48" role="img" aria-label="長條分成5等分塗色4份" style="width:912px;height:115px;flex:none"><rect x="0" y="0" width="380" height="48" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="0.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="38.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="76.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="114.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="152.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="190.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="228.0" y="0" width="76.0" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><text x="266.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text><rect x="304.0" y="0" width="76.0" height="48" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="342.0" y="24" font-size="20" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">1/5</text></svg></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">都超過 1 杯，就看「多出來的部分」誰多：2 個五分之一 < 4 個五分之一</span>
+        <span class="text">都超過 1 杯，就看「多出來的部分」誰多：2 個 <span class="frac"><span class="num">1</span><span class="den">5</span></span> < 4 個 <span class="frac"><span class="num">1</span><span class="den">5</span></span></span>
       </div>
     </section>
 
@@ -2222,7 +2226,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">整數都是 3，比分數部分：1 個六分之一 < 5 個六分之一，所以填「小於」</span>
+        <span class="text">整數都是 3，比分數部分：1 個 <span class="frac"><span class="num">1</span><span class="den">6</span></span> < 5 個 <span class="frac"><span class="num">1</span><span class="den">6</span></span>，所以填「小於」</span>
       </div>
     </section>
 
@@ -2230,7 +2234,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="section-divider" style="height:100%;justify-content:center;">
         <div class="kicker">再進一步</div>
         <div id="divider2-t" class="headline"><span style="white-space:nowrap">一個是</span><span style="white-space:nowrap">帶分數，</span><span style="white-space:nowrap">一個是</span><span style="white-space:nowrap">假分數呢？</span></div>
-        <div class="sub">1 又九分之四盒　和　九分之十四盒，哪個多？</div>
+        <div class="sub"><span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">4</span><span class="den">9</span></span></span> 盒　和　<span class="frac"><span class="num">14</span><span class="den">9</span></span> 盒，哪個多？</div>
       </div>
     </section>
 

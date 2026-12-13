@@ -1158,6 +1158,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2188,12 +2197,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       <div class="misconception">
         <div class="wrong-side" data-reveal>
           <div class="mark">✗ 這一輪常錯</div><div class="key">餘數寫到分母</div>
-          <div class="text">6 分之 23：23 ÷ 6 ＝ 3 餘 5 → 寫成 3 又 5 分之 6。</div>
+          <div class="text"><span class="frac"><span class="num">23</span><span class="den">6</span></span>：23 ÷ 6 ＝ 3 餘 5 → 寫成 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">6</span><span class="den">5</span></span></span>。</div>
         </div>
         <div class="becomes" data-reveal>要改成</div>
         <div class="right-side" data-reveal>
           <div class="mark">✓ 訂正後</div><div class="key"><b>餘數是分子</b>，分母不變</div>
-          <div class="text">餘數放<strong>分子</strong>，分母跟原本一樣 → <strong>3 又 6 分之 5</strong>。</div>
+          <div class="text">餘數放<strong>分子</strong>，分母跟原本一樣 → <strong><span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">5</span><span class="den">6</span></span></span></strong>。</div>
         </div>
       </div>
     </section>

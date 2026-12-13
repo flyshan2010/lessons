@@ -2018,9 +2018,13 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2073,7 +2077,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">1. 數線上藍點的位置，用真分數記是多少？</p>
       <div class="nl-wrap" style="margin-bottom:8px"><svg viewBox="0 0 760 110" role="img" aria-label="0到1的數線，每1平分成6格" style="width:100%;max-width:760px;height:auto"><line x1="60" y1="55" x2="728" y2="55" stroke="var(--ink)" stroke-width="3"/><polygon points="728,55 714,48 714,62" fill="var(--ink)"/><line x1="60.0" y1="39" x2="60.0" y2="71" stroke="var(--ink)" stroke-width="3"/><text x="60.0" y="101" font-size="26" fill="var(--ink)" text-anchor="middle">0</text><line x1="166.7" y1="46" x2="166.7" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="273.3" y1="46" x2="273.3" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="380.0" y1="46" x2="380.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="486.7" y1="46" x2="486.7" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="593.3" y1="46" x2="593.3" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="700.0" y1="39" x2="700.0" y2="71" stroke="var(--ink)" stroke-width="3"/><text x="700.0" y="101" font-size="26" fill="var(--ink)" text-anchor="middle">1</text><circle cx="593.3" cy="55" r="8" fill="var(--accent-2)"/></svg></div>
-      <div class="q-options"><button class="q-opt">六分之四</button><button class="q-opt">五分之六</button><button class="q-opt" data-correct>六分之五</button><button class="q-opt">六分之六</button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="frac"><span class="num">4</span><span class="den">6</span></span></button><button class="q-opt"><span class="frac"><span class="num">6</span><span class="den">5</span></span></button><button class="q-opt" data-correct><span class="frac"><span class="num">5</span><span class="den">6</span></span></button><button class="q-opt"><span class="frac"><span class="num">6</span><span class="den">6</span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2082,7 +2086,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">0 到 1 平分成 6 格，藍點在第 5 格 → 六分之五。</div>
+      <div class="body">0 到 1 平分成 6 格，藍點在第 5 格 → <span class="frac"><span class="num">5</span><span class="den">6</span></span>。</div>
     </div>
   </div>
 
@@ -2090,7 +2094,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">2. 數線上藍點的位置，用帶分數記是多少？</p>
       <div class="nl-wrap" style="margin-bottom:8px"><svg viewBox="0 0 760 110" role="img" aria-label="0到2的數線，每1平分成4格" style="width:100%;max-width:760px;height:auto"><line x1="60" y1="55" x2="728" y2="55" stroke="var(--ink)" stroke-width="3"/><polygon points="728,55 714,48 714,62" fill="var(--ink)"/><line x1="60.0" y1="39" x2="60.0" y2="71" stroke="var(--ink)" stroke-width="3"/><text x="60.0" y="101" font-size="26" fill="var(--ink)" text-anchor="middle">0</text><line x1="140.0" y1="46" x2="140.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="220.0" y1="46" x2="220.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="300.0" y1="46" x2="300.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="380.0" y1="39" x2="380.0" y2="71" stroke="var(--ink)" stroke-width="3"/><text x="380.0" y="101" font-size="26" fill="var(--ink)" text-anchor="middle">1</text><line x1="460.0" y1="46" x2="460.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="540.0" y1="46" x2="540.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="620.0" y1="46" x2="620.0" y2="64" stroke="var(--ink)" stroke-width="2"/><line x1="700.0" y1="39" x2="700.0" y2="71" stroke="var(--ink)" stroke-width="3"/><text x="700.0" y="101" font-size="26" fill="var(--ink)" text-anchor="middle">2</text><circle cx="620.0" cy="55" r="8" fill="var(--accent-2)"/></svg></div>
-      <div class="q-options"><button class="q-opt">一又四分之一</button><button class="q-opt">二又四分之三</button><button class="q-opt">四分之三</button><button class="q-opt" data-correct>一又四分之三</button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="frac"><span class="num">3</span><span class="den">4</span></span></button><button class="q-opt" data-correct><span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2099,7 +2103,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">共 7 格，每格四分之一 → 四分之七 ＝ 一又四分之三。</div>
+      <div class="body">共 7 格，每格 <span class="frac"><span class="num">1</span><span class="den">4</span></span> → <span class="frac"><span class="num">7</span><span class="den">4</span></span> ＝ <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>。</div>
     </div>
   </div>
 
@@ -2124,7 +2128,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">4. 一條數線上 0 到 1 之間有 8 個小格，每一小格是多少？</p>
       
-      <div class="q-options"><button class="q-opt">八分之八</button><button class="q-opt" data-correct>八分之一</button><button class="q-opt">一</button><button class="q-opt">八</button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="frac"><span class="num">8</span><span class="den">8</span></span></button><button class="q-opt" data-correct><span class="frac"><span class="num">1</span><span class="den">8</span></span></button><button class="q-opt">一</button><button class="q-opt">八</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2133,7 +2137,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">平分成 8 格，每格就是八分之一。</div>
+      <div class="body">平分成 8 格，每格就是 <span class="frac"><span class="num">1</span><span class="den">8</span></span>。</div>
     </div>
   </div>
 
@@ -2141,7 +2145,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">5. 下面哪一個數在數線上<b>最靠左邊</b>？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">4</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">4</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">3</span><span class="den">4</span></span></span></button><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">9</span><span class="den">4</span></span></button><button class="q-opt" data-correct><span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">4</span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">4</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2150,7 +2154,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">全部換成四分之幾：5、7、9、9 → 四分之五最小，最靠左。</div>
+      <div class="body">全部換成四分之幾：5、7、9、9 → <span class="frac"><span class="num">5</span><span class="den">4</span></span> 最小，最靠左。</div>
     </div>
   </div>
 
@@ -2167,7 +2171,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">13 ÷ 5 ＝ 2 … 3，所以是 2 又五分之三，落在 2 和 3 之間。</div>
+      <div class="body">13 ÷ 5 ＝ 2 … 3，所以是 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">5</span></span></span>，落在 2 和 3 之間。</div>
     </div>
   </div>
 
@@ -2192,7 +2196,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">8. <span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">2</span></span></span> 和 <span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">2</span></span>，在數線上誰比較靠右？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">2</span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">2</span></span></span></button><button class="q-opt">一樣</button><button class="q-opt">不能比</button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="frac" style="font-size:1.0em"><span class="num">6</span><span class="den">2</span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">3</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">2</span></span></span></button><button class="q-opt">一樣</button><button class="q-opt">不能比</button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>
@@ -2201,7 +2205,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">解說</div>
-      <div class="body">6/2 ＝ 3，3 又二分之一比 3 大，所以比較靠右。</div>
+      <div class="body"><span class="frac"><span class="num">6</span><span class="den">2</span></span> ＝ 3，<span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">1</span><span class="den">2</span></span></span> 比 3 大，所以比較靠右。</div>
     </div>
   </div>
 
@@ -2219,7 +2223,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">每格五分之一，4 格就是五分之四。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">每格 <span class="frac"><span class="num">1</span><span class="den">5</span></span>，4 格就是 <span class="frac"><span class="num">4</span><span class="den">5</span></span>。</div></div>
   </div>
 
   <div class="q-block">
@@ -2234,12 +2238,12 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">11 ÷ 4 ＝ 2 … 3 → 2 又四分之三，落在 2 和 3 之間。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">11 ÷ 4 ＝ 2 … 3 → <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>，落在 2 和 3 之間。</div></div>
   </div>
 
   <div class="q-block">
     <div class="fillq" data-answer="7/3">
-      <p class="q-stem">11. 數線上每格是三分之一，從 0 往右數 7 格的位置，用假分數記是 ______</p>
+      <p class="q-stem">11. 數線上每格是 <span class="frac"><span class="num">1</span><span class="den">3</span></span>，從 0 往右數 7 格的位置，用假分數記是 ______</p>
       
       <div class="fill-row">
         <input class="fill-in" type="text" aria-label="第11題作答欄" placeholder="在這裡作答">
@@ -2249,7 +2253,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">7 個三分之一 → 三分之七。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">7 個 <span class="frac"><span class="num">1</span><span class="den">3</span></span> → <span class="frac"><span class="num">7</span><span class="den">3</span></span>。</div></div>
   </div>
 
   <div class="q-block">
@@ -2264,7 +2268,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">7 ÷ 3 ＝ 2 … 1 → 2 又三分之一。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">7 ÷ 3 ＝ 2 … 1 → <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>。</div></div>
   </div>
 
   <div class="q-block">
@@ -2279,7 +2283,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
       </div>
       <div class="ans-feedback"></div>
     </div>
-    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">1 ＝ 6/6，2 ＝ 12/6，中間的分子是 7～11，最小是 7。</div></div>
+    <div class="concept-card" data-reveal><div class="head">解說</div><div class="body">1 ＝ <span class="frac"><span class="num">6</span><span class="den">6</span></span>，2 ＝ <span class="frac"><span class="num">12</span><span class="den">6</span></span>，中間的分子是 7～11，最小是 7。</div></div>
   </div>
 
   <div class="q-block">

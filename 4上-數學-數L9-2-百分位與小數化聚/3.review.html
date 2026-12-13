@@ -1158,6 +1158,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2251,7 +2260,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
         <tr><th>個位</th><th class="dot"></th><th>十分位</th><th>百分位</th></tr>
         <tr><th>1</th><th class="dot"></th><th>0.1</th><th>0.01</th></tr>
       </table>
-      <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">往右一格就變成 1/10：<b>1 → 0.1 → 0.01</b>。</span></div>
+      <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">往右一格就變成 <span class="frac"><span class="num">1</span><span class="den">10</span></span>：<b>1 → 0.1 → 0.01</b>。</span></div>
     </section>
 
     <section class="slide" data-slide-id="rule" hidden>

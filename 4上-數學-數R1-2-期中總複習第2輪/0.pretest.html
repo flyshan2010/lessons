@@ -1158,6 +1158,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2171,26 +2180,26 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">第 7 題（分數 · 數線定位）　數線上 0 到 1 之間平分成 4 格。箭頭指的位置在 1 的右邊再過 2 格，這個數是多少？</p>
-      <div class="q-options"><button class="q-opt" data-correct>4 分之 6</button><button class="q-opt">4 分之 2</button><button class="q-opt">6 分之 4</button><button class="q-opt">2 分之 4</button></div>
+      <div class="q-options cols-4"><button class="q-opt" data-correct><span class="frac"><span class="num">6</span><span class="den">4</span></span></button><button class="q-opt"><span class="frac"><span class="num">2</span><span class="den">4</span></span></button><button class="q-opt"><span class="frac"><span class="num">4</span><span class="den">6</span></span></button><button class="q-opt"><span class="frac"><span class="num">4</span><span class="den">2</span></span></button></div>
       <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
       <div class="ans-feedback"></div>
     </div>
     <div class="concept-card" data-reveal>
-      <div class="head">✓ 4 分之 6（也就是 1 又 4 分之 2）</div>
-      <div class="body">一格是 4 分之 1。從 0 走到 1 是 4 格，再走 2 格共 6 格 → 4 分之 6。分母是「一格多大」，分子是「走了幾格」。</div>
+      <div class="head">✓ <span class="frac"><span class="num">6</span><span class="den">4</span></span>（也就是 <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">2</span><span class="den">4</span></span></span>）</div>
+      <div class="body">一格是 <span class="frac"><span class="num">1</span><span class="den">4</span></span>。從 0 走到 1 是 4 格，再走 2 格共 6 格 → <span class="frac"><span class="num">6</span><span class="den">4</span></span>。分母是「一格多大」，分子是「走了幾格」。</div>
     </div>
   </div>
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 8 題（分數 · 大小比較）　7 分之 5、7 分之 9、1 這三個數，由小到大排列是？</p>
-      <div class="q-options"><button class="q-opt">1 ＜ 7 分之 5 ＜ 7 分之 9</button><button class="q-opt" data-correct>7 分之 5 ＜ 1 ＜ 7 分之 9</button><button class="q-opt">7 分之 9 ＜ 1 ＜ 7 分之 5</button><button class="q-opt">7 分之 5 ＜ 7 分之 9 ＜ 1</button></div>
+      <p class="q-stem">第 8 題（分數 · 大小比較）　<span class="frac"><span class="num">5</span><span class="den">7</span></span>、<span class="frac"><span class="num">9</span><span class="den">7</span></span>、1 這三個數，由小到大排列是？</p>
+      <div class="q-options"><button class="q-opt">1 ＜ <span class="frac"><span class="num">5</span><span class="den">7</span></span> ＜ <span class="frac"><span class="num">9</span><span class="den">7</span></span></button><button class="q-opt" data-correct><span class="frac"><span class="num">5</span><span class="den">7</span></span> ＜ 1 ＜ <span class="frac"><span class="num">9</span><span class="den">7</span></span></button><button class="q-opt"><span class="frac"><span class="num">9</span><span class="den">7</span></span> ＜ 1 ＜ <span class="frac"><span class="num">5</span><span class="den">7</span></span></button><button class="q-opt"><span class="frac"><span class="num">5</span><span class="den">7</span></span> ＜ <span class="frac"><span class="num">9</span><span class="den">7</span></span> ＜ 1</button></div>
       <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
       <div class="ans-feedback"></div>
     </div>
     <div class="concept-card" data-reveal>
-      <div class="head">✓ 7 分之 5 ＜ 1 ＜ 7 分之 9</div>
-      <div class="body">1 可以看成 7 分之 7。分母相同就比分子：5 ＜ 7 ＜ 9。真分數一定小於 1，假分數一定大於或等於 1。</div>
+      <div class="head">✓ <span class="frac"><span class="num">5</span><span class="den">7</span></span> ＜ 1 ＜ <span class="frac"><span class="num">9</span><span class="den">7</span></span></div>
+      <div class="body">1 可以看成 <span class="frac"><span class="num">7</span><span class="den">7</span></span>。分母相同就比分子：5 ＜ 7 ＜ 9。真分數一定小於 1，假分數一定大於或等於 1。</div>
     </div>
   </div>
 

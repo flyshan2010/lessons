@@ -2017,9 +2017,13 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 </style>
 <style>
 
-.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:-0.45em; line-height:1.05; margin:0 .12em; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
 .frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
 .frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
 .mixed { display:inline-flex; align-items:center; gap:.12em; }
 .mixed .whole { font-weight:700; }
 
@@ -2106,7 +2110,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     </div>
     <div class="concept-card" data-reveal>
       <div class="head">✓ 分子＝有幾個單位分數</div>
-      <div class="body">3 個四分之一合起來就是四分之三。等一下要用「一格一格接排」的方式畫在數線上。</div>
+      <div class="body">3 個 <span class="frac"><span class="num">1</span><span class="den">4</span></span> 合起來就是 <span class="frac"><span class="num">3</span><span class="den">4</span></span>。等一下要用「一格一格接排」的方式畫在數線上。</div>
     </div>
   </div>
 
@@ -2115,7 +2119,7 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
     <div class="quiz" data-quiz data-mode="single">
       <p class="q-stem">4. <span class="frac" style="font-size:1.0em"><span class="num">5</span><span class="den">3</span></span> 換成帶分數是多少？</p>
       
-      <div class="q-options"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">5</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button></div>
+      <div class="q-options cols-4"><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">2</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button><button class="q-opt" data-correct><span class="mixed" style="font-size:1.0em"><span class="whole">1</span><span class="frac" style="font-size:1.0em"><span class="num">2</span><span class="den">3</span></span></span></button><button class="q-opt"><span class="mixed" style="font-size:1.0em"><span class="whole">5</span><span class="frac" style="font-size:1.0em"><span class="num">1</span><span class="den">3</span></span></span></button></div>
       <div class="row">
         <button class="ds-btn primary" data-quiz-check>對答案</button>
         <button class="ds-btn" data-quiz-reset>重做</button>

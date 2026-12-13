@@ -1159,6 +1159,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2367,11 +2376,11 @@ svg text{font-size-adjust:ic-width 1}
       <div class="page-head"><span class="label"><span class="phase phase-quiz">小考 2/5 · 選擇</span> 先備 · 二位小數的意義與讀寫</span><h2 id="q2-t" class="title">舉 A／B／C／D 卡</h2></div>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">0.7 要怎麼唸？</p>
-        <div class="q-options abcd">
+        <div class="q-options abcd cols-4">
           <button class="q-opt">零點七十</button>
           <button class="q-opt" data-correct>零點七</button>
           <button class="q-opt">七</button>
-          <button class="q-opt">七分之一</button>
+          <button class="q-opt"><span class="frac"><span class="num">1</span><span class="den">7</span></span></button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2389,11 +2398,11 @@ svg text{font-size-adjust:ic-width 1}
       <div class="page-head"><span class="label"><span class="phase phase-quiz">小考 3/5 · 選擇</span> 先備 · 二位小數的意義與讀寫</span><h2 id="q3-t" class="title">舉 A／B／C／D 卡</h2></div>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">把 1 條繩子平分成 100 段，1 段是這條繩子的幾分之幾？</p>
-        <div class="q-options abcd">
-          <button class="q-opt">1/10</button>
-          <button class="q-opt">100/1</button>
-          <button class="q-opt" data-correct>1/100</button>
-          <button class="q-opt">10/100</button>
+        <div class="q-options abcd cols-4">
+          <button class="q-opt"><span class="frac"><span class="num">1</span><span class="den">10</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">100</span><span class="den">1</span></span></button>
+          <button class="q-opt" data-correct><span class="frac"><span class="num">1</span><span class="den">100</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">10</span><span class="den">100</span></span></button>
         </div>
         <div class="row">
           <button class="ds-btn primary" data-quiz-check>對答案</button>
@@ -2404,7 +2413,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">答案是「1/100」</span>
+        <span class="text">答案是「<span class="frac"><span class="num">1</span><span class="den">100</span></span>」</span>
       </div>
     </section>
     <section class="slide" data-slide-id="q4" data-phase="recall" data-cp="Q4" data-cp-kind="小考" data-cp-type="選擇" data-cp-src="數L9-1" data-cp-kp="二位小數的意義與讀寫" data-cp-hash="623fc2" aria-labelledby="q4-t" hidden>
@@ -2482,12 +2491,12 @@ svg text{font-size-adjust:ic-width 1}
           <div class="hg-readout"></div>
         </div>
         <div class="calc-rows">
-          <div class="calc-card" data-reveal><span class="cap">分數的記法</span><span class="calc">1 等分 ＝ <b>1/100</b> 張</span></div>
+          <div class="calc-card" data-reveal><span class="cap">分數的記法</span><span class="calc">1 等分 ＝ <b><span class="frac"><span class="num">1</span><span class="den">100</span></span></b> 張</span></div>
           <div class="calc-card" data-reveal><span class="cap">小數的記法</span><span class="calc"><b>0.01</b> 張</span></div>
           <div class="calc-card" data-reveal><span class="cap">怎麼唸</span><div style="font-size:var(--t3);">0.01 讀作「<b>零點零一</b>」</div></div>
         </div>
       </div>
-      <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">1/10 記成 0.1；1/100 就記成 <b>0.01</b>。</span></div>
+      <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text"><span class="frac"><span class="num">1</span><span class="den">10</span></span> 記成 0.1；<span class="frac"><span class="num">1</span><span class="den">100</span></span> 就記成 <b>0.01</b>。</span></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="try-007" hidden>
@@ -2671,13 +2680,13 @@ svg text{font-size-adjust:ic-width 1}
       <div class="page-head"><span class="label">數L9-1 · 總結影片</span><h2 id="motion-t" class="title">影片回顧：從 0.01 到 2.05</h2></div>
       <div class="motion-wrap">
         <div class="motion-frame"><iframe src="https://www.youtube-nocookie.com/embed/rE2OHI6FHeE?rel=0" title="數9-1認識二位小數總結影片" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-        <details class="motion-offline"><summary>看不到影片？看旁白稿（一分十五秒）</summary><ol><li>剛剛這節課，我們認識了二位小數，從零點零一，到二點零五，一起來回顧。</li><li>把一張紙，平分成一百份，一份是一百分之一張，小數記作零點零一，唸作零點零一。</li><li>塗七格，就是七個零點零一，也就是零點零七張。再往下數，零點零八、零點零九，幾個零點零一，就是零點零幾。</li><li>零點二三，不能唸成零點二十三。小數點後面，不唸位名，只要一個一個唸數字。</li><li>二點五四張是多少？兩張全塗，再塗五條，一條是十小格，再加四小格，合起來就是二點五四張。</li><li>二點零五和二點五，一樣嗎？二點零五，是兩張又五小格，二點五，是兩張又五條，差很多。中間的零，用來占位置，不能省。</li><li>下一節小考前，想一想：兩個一，和八個零點零一，合起來是多少？要怎麼唸？</li></ol></details>
+        <details class="motion-offline"><summary>看不到影片？看旁白稿（一分十五秒）</summary><ol><li>剛剛這節課，我們認識了二位小數，從零點零一，到二點零五，一起來回顧。</li><li>把一張紙，平分成一百份，一份是 <span class="frac"><span class="num">1</span><span class="den">100</span></span> 張，小數記作零點零一，唸作零點零一。</li><li>塗七格，就是七個零點零一，也就是零點零七張。再往下數，零點零八、零點零九，幾個零點零一，就是零點零幾。</li><li>零點二三，不能唸成零點二十三。小數點後面，不唸位名，只要一個一個唸數字。</li><li>二點五四張是多少？兩張全塗，再塗五條，一條是十小格，再加四小格，合起來就是二點五四張。</li><li>二點零五和二點五，一樣嗎？二點零五，是兩張又五小格，二點五，是兩張又五條，差很多。中間的零，用來占位置，不能省。</li><li>下一節小考前，想一想：兩個一，和八個零點零一，合起來是多少？要怎麼唸？</li></ol></details>
       </div>
     </section>
     <section class="slide" data-slide-id="summary" data-phase="summary" aria-labelledby="summary-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-sum">③ 重點總結 · 5 分鐘</span> 數L9-1</span><h2 id="summary-t" class="title">今天帶走這三件事</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal>1 平分成 100 份，1 份是 1/100，記作 0.01，讀作零點零一<span class="next-tag">下節考 選擇</span></div>
+        <div class="item" data-reveal>1 平分成 100 份，1 份是 <span class="frac"><span class="num">1</span><span class="den">100</span></span>，記作 0.01，讀作零點零一<span class="next-tag">下節考 選擇</span></div>
         <div class="item" data-reveal>幾個 0.01 就是零點零幾；小數部分不唸位名，0.23 唸零點二三<span class="next-tag">下節考 選擇</span></div>
         <div class="item" data-reveal>整數和小數合起來：2.05＝2 個 1 和 5 個 0.01，中間的 0 不能省<span class="next-tag">下節考 是非・簡答</span></div>
       </div>

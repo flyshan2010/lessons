@@ -1158,6 +1158,15 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 html, body { overflow: auto; height: auto; background: var(--bg); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor;
        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 .12em; }
+.frac .num { border-bottom: 3px solid currentColor; padding:0 .18em; }
+.frac .den { padding:0 .18em; }
+.frac:not([style]) { font-size:1em; }
+.q-opt .frac:not([style]), .order-item .frac:not([style]) { font-size:1.15em; }
+.order-item:has(.frac) { min-height:0; padding-top:4px; padding-bottom:4px; }
+.slide .quiz > .q-options.q-options:has(.frac):not(.tf) { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.mixed { display:inline-flex; align-items:center; gap:.12em; }
+.mixed .whole { font-weight:700; }
 </style>
 
 <svg id="tds-icons" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2200,12 +2209,12 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 <div class="page-head"><span class="label">總複習 · 分數與公里</span><h2 id="b3-t" class="title">分類：比 1 大還是比 1 小</h2><span class="step">基礎題 · 3</span></div>
       <div class="drag-match" data-drag-match>
         <div class="pool">
-          <span class="chip" draggable="true" data-answer="s">5 分之 2</span>
-          <span class="chip" draggable="true" data-answer="b">4 分之 7</span>
-          <span class="chip" draggable="true" data-answer="s">9 分之 8</span>
-          <span class="chip" draggable="true" data-answer="b">6 分之 6</span>
-          <span class="chip" draggable="true" data-answer="s">3 分之 1</span>
-          <span class="chip" draggable="true" data-answer="b">2 分之 5</span>
+          <span class="chip" draggable="true" data-answer="s"><span class="frac"><span class="num">2</span><span class="den">5</span></span></span>
+          <span class="chip" draggable="true" data-answer="b"><span class="frac"><span class="num">7</span><span class="den">4</span></span></span>
+          <span class="chip" draggable="true" data-answer="s"><span class="frac"><span class="num">8</span><span class="den">9</span></span></span>
+          <span class="chip" draggable="true" data-answer="b"><span class="frac"><span class="num">6</span><span class="den">6</span></span></span>
+          <span class="chip" draggable="true" data-answer="s"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+          <span class="chip" draggable="true" data-answer="b"><span class="frac"><span class="num">5</span><span class="den">2</span></span></span>
         </div>
         <div class="zones">
           <div class="zone" data-zone="s"><div class="zone-head">比 1 小（真分數）</div><div class="drop"></div></div>
@@ -2262,18 +2271,18 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 <div class="page-head"><span class="label">總複習 · 分數</span><h2 id="p3-t" class="title">帶分數比大小</h2><span class="step">進階題 · 3</span></div>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">下面哪一個最大？</p>
-        <div class="q-options">
-          <button class="q-opt">2 又 5 分之 1</button>
-          <button class="q-opt">5 分之 12</button>
-          <button class="q-opt">5 分之 9</button>
-          <button class="q-opt" data-correct>2 又 5 分之 3</button>
+        <div class="q-options cols-4">
+          <button class="q-opt"><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="den">5</span></span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">12</span><span class="den">5</span></span></button>
+          <button class="q-opt"><span class="frac"><span class="num">9</span><span class="den">5</span></span></button>
+          <button class="q-opt" data-correct><span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">5</span></span></span></button>
         </div>
         <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
         <div class="ans-feedback"></div>
       </div>
       <div class="paper-note" data-reveal data-after-answer>
         <svg class="ico"><use href="#ico-pencil"></use></svg>
-        <span>全換成同分母的假分數：11/5、12/5、<b>13/5</b>、9/5，最大的是 2 又 5 分之 3。接著請完成 <b>2b.差異化教材_進階題基礎穩固</b>。</span>
+        <span>全換成同分母的假分數：<span class="frac"><span class="num">11</span><span class="den">5</span></span>、<span class="frac"><span class="num">12</span><span class="den">5</span></span>、<b><span class="frac"><span class="num">13</span><span class="den">5</span></span></b>、<span class="frac"><span class="num">9</span><span class="den">5</span></span>，最大的是 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">5</span></span></span>。接著請完成 <b>2b.差異化教材_進階題基礎穩固</b>。</span>
       </div>
     </section>
 
@@ -2284,7 +2293,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
         <div class="q-options">
           <button class="q-opt" data-correct>180° － 65° ＝ 115°</button>
           <button class="q-opt">4 公里 86 公尺 ＝ 486 公尺</button>
-          <button class="q-opt">6 分之 6 是真分數</button>
+          <button class="q-opt"><span class="frac"><span class="num">6</span><span class="den">6</span></span> 是真分數</button>
           <button class="q-opt">300 × 400 ＝ 12000</button>
         </div>
         <div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div>
@@ -2292,7 +2301,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">其他三個分別錯在：應為 4086 公尺、6/6 是假分數、300×400＝120000</span>
+        <span class="text">其他三個分別錯在：應為 4086 公尺、<span class="frac"><span class="num">6</span><span class="den">6</span></span> 是假分數、300×400＝120000</span>
       </div>
     </section>
 
