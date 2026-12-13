@@ -2064,6 +2064,73 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
 .misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
 /* ===== /DS-PATCH misconception-key ===== */
+/* ===== DS-PATCH deck-pattern-table（2026-12-06，國L10-3「因果說明」頁定版）=====
+   語文「句型／短語拆解」頁：把一行一行念的條列，改成一眼看得出結構的對齊表。
+   ① .pt 句型拆解表：前半｜連接詞｜後半 三欄對齊（加 .has-tag 左側多一欄列標：課文／課本／換你）。
+      揭露單位＝每一格（先出前半，問學生後半）；想整列一次出就把三格包進 .pt-row（subgrid）。表頭不揭露。.pt-src 放課文原句、.pt-tip 放判斷口訣。
+   ② .chunk 積木拆解：短語逐塊對齊，表頭標詞性，每個例子一列（.chunk-row 用 subgrid，整列一次揭露）。
+      欄數用 style="--n:欄數"（不含列標欄）。積木角色 .r1～.r4 對應表頭同色；固定字（的、最、在）用 .f。
+   ③ 中欄 .pt-link 只放連接詞或線索，不加箭頭（學生會把「→」當成標點照抄，2026-12-06 老師裁定）；標點本身當中欄用 .pt-link.punct＋每格一個 <i>。 */
+.pt { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 10px 12px; align-items: stretch; }
+.pt.has-tag { grid-template-columns: auto minmax(0, 1fr) 190px minmax(0, 1fr); }
+.pt.pt5.has-tag { grid-template-columns: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+.pt.pt6.has-tag { grid-template-columns: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+.pt-grp { display: grid; grid-column: span 3; grid-template-columns: subgrid; }
+.pt-head.s { background: var(--neutral-soft); color: var(--ink); }
+.pt-cell.s { border-left-color: var(--muted); }
+.pt.pt5 .pt-cell, .pt.pt6 .pt-cell { padding: 5px 12px; white-space: nowrap; }
+.pt.pt5 .pt-head, .pt.pt6 .pt-head { white-space: nowrap; }
+.pt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
+.pt-head { text-align: center; font-size: var(--t4); font-weight: var(--fw-bold); padding: 6px; border-radius: var(--r-md); }
+.pt-head.a { background: var(--warn-soft); color: var(--warn); }
+.pt-head.k { color: var(--accent); }
+.pt-head.b { background: var(--correct-soft); color: var(--correct); }
+.pt-tag, .chunk-tag { align-self: center; justify-self: center; padding: 4px 14px; font-size: var(--t5); font-weight: var(--fw-bold); color: var(--ink); background: var(--neutral-soft); border-radius: 999px; white-space: nowrap; }
+.pt-cell { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 94px; padding: 5px 20px; font-size: 32px; line-height: 1.25; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--warn); border-radius: var(--r-md); }
+.pt-cell.b { border-left-color: var(--correct); }
+.pt-cell.k { border-left-color: var(--accent); }  /* 中欄也是文字時（段落｜寫法｜效果）用 */
+.pt-cell.blank, .chunk .blank { border-style: dashed; color: var(--muted); }
+.pt-cell.b.blank { border-left: 8px solid var(--correct); }
+.pt .kw, .chunk .kw, .pt-src .kw { color: var(--accent); font-weight: var(--fw-bold); }
+.pt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent); font-size: 38px; line-height: 1.1; white-space: nowrap; }
+.pt-link.sm b { font-size: var(--t4); }
+.pt-link.hid b { font-size: var(--t4); padding: 2px 12px; border: 2px dashed var(--accent); border-radius: var(--r-md); }
+/* 標點本身當中欄（破折號等）：畫成稿紙方格，一格一個符號，學生看得出「占幾格」、不會當成線或箭頭 */
+.pt-link.punct b { display: inline-flex; font-weight: var(--fw-bold); }
+.pt-link.punct i { display: grid; place-items: center; width: 64px; height: 64px; font-style: normal; font-size: 44px; line-height: 1; color: var(--ink); background: var(--surface); border: 2px solid var(--muted); }
+.pt-link.punct i + i { border-left: 1px dashed var(--muted); }
+.pt-link.punct.sm i { width: 48px; height: 48px; font-size: 32px; }
+.pt-src { text-align: center; font-size: var(--t4); line-height: 1.4; padding: 8px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); }
+.pt-tip { margin: -8px 0; text-align: center; font-size: var(--t4); line-height: 1.35; }
+.chunk { display: grid; grid-template-columns: auto repeat(var(--n, 6), auto); justify-content: center; gap: 10px 8px; }
+.chunk-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: stretch; }
+.chunk-lab { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 10px; font-size: var(--t5); font-weight: var(--fw-bold); line-height: 1.2; border-radius: var(--r-md); }
+.chunk-row > .ck { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 80px; padding: 4px 16px; font-size: 32px; line-height: 1.2; white-space: nowrap; background: var(--surface); border: 2px solid var(--line); border-top: 8px solid var(--line-mid); border-radius: var(--r-md); }
+.chunk-row > .ck.f { background: none; border: 0; padding: 4px 2px; color: var(--accent); font-weight: var(--fw-bold); }
+.chunk-lab.r1 { background: var(--warn-soft); color: var(--warn); }    .chunk-row > .ck.r1 { border-top-color: var(--warn); }
+.chunk-lab.r2 { background: var(--correct-soft); color: var(--correct); } .chunk-row > .ck.r2 { border-top-color: var(--correct); }
+.chunk-lab.r3 { background: var(--accent-soft); color: var(--accent); }   .chunk-row > .ck.r3 { border-top-color: var(--accent); }
+.chunk-lab.r4 { background: var(--neutral-soft); color: var(--accent-2); } .chunk-row > .ck.r4 { border-top-color: var(--accent-2); }
+.chunk-lab.f { color: var(--muted); }
+.pt.ptx.has-tag { grid-template-columns: var(--cols); }
+.pt.ptx .pt-cell { padding: 5px 12px; white-space: nowrap; }
+.pt.ptx .pt-head { white-space: nowrap; }
+.pt-cell.empty { visibility: hidden; }
+@media (max-width: 768px) {
+  .pt.ptx, .pt.ptx.has-tag { grid-template-columns: var(--mcols); }
+  .pt.ptx .pt-cell, .pt.ptx .pt-head { white-space: normal; }
+  .pt, .pt.has-tag { gap: 6px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .pt.pt5, .pt.pt5.has-tag { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); }
+  .pt.pt6, .pt.pt6.has-tag { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr); }
+  .pt.pt5 .pt-cell, .pt.pt5 .pt-head, .pt.pt6 .pt-cell, .pt.pt6 .pt-head { white-space: normal; }
+  .pt.has-tag > .pt-tag, .pt.has-tag > .pt-corner { grid-column: 1 / -1; justify-self: start; }
+  .pt-cell { min-height: 0; padding: 6px 10px; font-size: var(--t4); border-left-width: 5px; }
+  .pt-link { font-size: var(--t4); }
+  .chunk { overflow-x: auto; justify-content: start; }
+  .chunk-row > .ck { min-height: 0; padding: 4px 8px; font-size: var(--t4); }
+  .pt-tip { margin: 0; }
+}
+/* ===== /DS-PATCH deck-pattern-table ===== */
 </style>
 <style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
 .zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
@@ -2301,29 +2368,23 @@ svg text{font-size-adjust:ic-width 1}
     <!-- 12 因果複句 -->
     <section class="slide" data-slide-id="s1" aria-labelledby="s1-t" hidden>
       <div class="page-head"><span class="label">國L6-3 · 句型 1／2</span><h2 id="s1-t" class="title">因果複句：由於……因而……</h2></div>
-      <div class="flow-steps">
-        <div class="step" data-reveal><div class="badge">因</div><div class="head">由於</div><div class="body">表面不像地球有水和大氣保護，受到無數的隕石撞擊</div></div>
-        <div class="arrow" data-reveal>→</div>
-        <div class="step" data-reveal><div class="badge">果</div><div class="head">因而</div><div class="body">到處都是坑洞</div></div>
+      <div class="pt ptx has-tag" style="--cols: auto auto minmax(max-content, 1fr) auto minmax(max-content, 1fr); --mcols: auto minmax(0, 1fr) auto minmax(0, 1fr);">
+        <div class="pt-corner"></div><div class="pt-head k">由於</div><div class="pt-head a">……（原因）</div><div class="pt-head k">因而</div><div class="pt-head b">……（結果）</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>由於</b></div><div class="pt-cell">表面不像地球有水和大氣保護，<br>受到無數的隕石撞擊，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>因而</b></div><div class="pt-cell b">到處都是坑洞</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>由於</b></div><div class="pt-cell">這趟旅程路途十分遙遠，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>因而</b></div><div class="pt-cell b">要花費更多的時間開車</div></div>
       </div>
-      <div class="concept-card" data-reveal>
-        <div class="head">換一個例子</div>
-        <div class="body">由於這趟旅程路途十分遙遠，因而要花費更多的時間開車。</div>
-      </div>
+      <div class="pt-tip" data-reveal>「由於」後面是<b>原因</b>，「因而」後面是<b>結果</b></div>
     </section>
 
     <!-- 13 假設複句 -->
     <section class="slide" data-slide-id="s2" aria-labelledby="s2-t" hidden>
-      <div class="page-head"><span class="label">國L6-3 · 句型 2／2</span><h2 id="s2-t" class="title">假設複句：就算……也……</h2></div>
-      <div class="flow-steps">
-        <div class="step" data-reveal><div class="badge">假設</div><div class="head">就算</div><div class="body">搭飛機去月球</div></div>
-        <div class="arrow" data-reveal>→</div>
-        <div class="step" data-reveal><div class="badge">結果</div><div class="head">也</div><div class="body">要花上半個月</div></div>
+      <div class="page-head"><span class="label">國L6-3 · 句型 2／2</span><h2 id="s2-t" class="title">假設複句：……就算……也……</h2></div>
+      <div class="pt ptx has-tag" style="--cols: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr); --mcols: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);">
+        <div class="pt-corner"></div><div class="pt-head s">……（誰／什麼）</div><div class="pt-head k">就算</div><div class="pt-head a">……（假設的情況）</div><div class="pt-head k">也</div><div class="pt-head b">……（結果不變）</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s empty"></div><div class="pt-link"><b>就算</b></div><div class="pt-cell">搭飛機去月球，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>也</b></div><div class="pt-cell b">要花上半個月</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">新鮮的牛奶</div><div class="pt-link"><b>就算</b></div><div class="pt-cell">存放在冰箱裡，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>也</b></div><div class="pt-cell b">不能保存太久</div></div>
       </div>
-      <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">用來強調</div><div class="body">加上「就算……也……」，是用假設的情況來強調某件事物的程度或範圍。</div></div>
-        <div class="concept-card" data-reveal><div class="head">換一個例子</div><div class="body">新鮮的牛奶就算存放在冰箱裡，也不能保存太久。</div></div>
-      </div>
+      <div class="pt-tip" data-reveal>用假設的情況，<b>強調</b>某件事物的程度或範圍</div>
     </section>
 
     <!-- 14 短語結構 -->

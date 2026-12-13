@@ -2114,7 +2114,16 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .chunk-lab.r3 { background: var(--accent-soft); color: var(--accent); }   .chunk-row > .ck.r3 { border-top-color: var(--accent); }
 .chunk-lab.r4 { background: var(--neutral-soft); color: var(--accent-2); } .chunk-row > .ck.r4 { border-top-color: var(--accent-2); }
 .chunk-lab.f { color: var(--muted); }
+.pt-grp { display: grid; grid-template-columns: subgrid; }
+.pt-head.s { background: var(--neutral-soft); color: var(--ink); }
+.pt-cell.s { border-left-color: var(--muted); }
+.pt.ptx.has-tag { grid-template-columns: var(--cols); }
+.pt.ptx .pt-cell { padding: 5px 12px; white-space: nowrap; }
+.pt.ptx .pt-head { white-space: nowrap; }
+.pt-cell.empty { visibility: hidden; }
 @media (max-width: 768px) {
+  .pt.ptx, .pt.ptx.has-tag { grid-template-columns: var(--mcols); }
+  .pt.ptx .pt-cell, .pt.ptx .pt-head { white-space: normal; }
   .pt, .pt.has-tag { gap: 6px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .pt.has-tag > .pt-tag, .pt.has-tag > .pt-corner { grid-column: 1 / -1; justify-self: start; }
   .pt-cell { min-height: 0; padding: 6px 10px; font-size: var(--t4); border-left-width: 5px; }
@@ -2500,35 +2509,25 @@ svg text{font-size-adjust:ic-width 1}
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="clause1" aria-labelledby="clause1-t" hidden>
-      <div class="page-head"><span class="label">國L9-3 · 句型 1／2</span><h2 id="clause1-t" class="title">並列複句：不是……而是……</h2></div>
-      <div class="concept-card" data-reveal>
-        <div class="head">課文例句</div>
-        <div class="body">「父王<b>不是</b>要我們把箭折斷，<b>而是</b>想告訴我們重要的道理。」</div>
+      <div class="page-head"><span class="label">國L9-3 · 句型 1／2</span><h2 id="clause1-t" class="title">並列複句：……不是……而是……</h2></div>
+      <div class="pt ptx has-tag" style="--cols: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr); --mcols: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);">
+        <div class="pt-corner"></div><div class="pt-head s">……（誰／什麼）</div><div class="pt-head k">不是</div><div class="pt-head a">……（先否定的）</div><div class="pt-head k">而是</div><div class="pt-head b">……（真正的答案）</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">父王</div><div class="pt-link"><b>不是</b></div><div class="pt-cell">要我們把箭折斷，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>而是</b></div><div class="pt-cell b">想告訴我們重要的道理</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">媽媽</div><div class="pt-link"><b>不是</b></div><div class="pt-cell">不准我們玩，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>而是</b></div><div class="pt-cell b">要我們注意時間</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">老師</div><div class="pt-link"><b>不是</b></div><div class="pt-cell">要我們比賽，</div></div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>而是</b></div><div class="pt-cell b">要我們學會合作</div></div>
       </div>
-      <div class="concept-card" data-reveal>
-        <div class="head">怎麼用</div>
-        <div class="body">前一半先否定別人可能的誤會，後一半說出真正的意思——前後平行相對。</div>
-      </div>
-      <div class="concept-card" data-reveal>
-        <div class="head">換你造</div>
-        <div class="body">「媽媽不是不准我們玩，而是要我們注意時間。」<br>「老師不是要我們比賽，而是要我們學會合作。」</div>
-      </div>
+      <div class="pt-tip" data-reveal>前一半先<b>否定</b>別人可能的誤會，後一半說出<b>真正的意思</b></div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="clause2" aria-labelledby="clause2-t" hidden>
       <div class="page-head"><span class="label">國L9-3 · 句型 2／2</span><h2 id="clause2-t" class="title">條件複句：不論……都……</h2></div>
-      <div class="concept-card" data-reveal>
-        <div class="head">課文例句</div>
-        <div class="body">「<b>不論</b>我把王位傳給誰，你們<b>都</b>要團結一心，守護國家。」</div>
+      <div class="pt ptx has-tag" style="--cols: auto auto minmax(max-content, 1fr) minmax(max-content, 1fr) auto minmax(max-content, 1fr); --mcols: auto minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr);">
+        <div class="pt-corner"></div><div class="pt-head k">不論</div><div class="pt-head a">……（什麼條件）</div><div class="pt-head s">……（誰）</div><div class="pt-head k">都</div><div class="pt-head b">……（不變的結果）</div>
+        <div class="pt-tag" data-reveal>課文</div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>不論</b></div><div class="pt-cell">我把王位傳給誰，</div></div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">你們</div><div class="pt-link"><b>都</b></div><div class="pt-cell b">要團結一心，守護國家</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>不論</b></div><div class="pt-cell">你如何辯解，</div></div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s empty"></div><div class="pt-link"><b>都</b></div><div class="pt-cell b">沒辦法改變事實</div></div>
+        <div class="pt-tag" data-reveal>例句</div><div class="pt-grp" data-reveal style="grid-column: span 2;"><div class="pt-link"><b>不論</b></div><div class="pt-cell">天氣多冷，</div></div><div class="pt-grp" data-reveal style="grid-column: span 3;"><div class="pt-cell s">我</div><div class="pt-link"><b>都</b></div><div class="pt-cell b">會早起運動</div></div>
       </div>
-      <div class="concept-card" data-reveal>
-        <div class="head">怎麼用</div>
-        <div class="body">前面提出一個條件（不管怎麼變），後面說出不變的結果。</div>
-      </div>
-      <div class="concept-card" data-reveal>
-        <div class="head">換你造</div>
-        <div class="body">「不論你如何辯解，都沒辦法改變事實。」<br>「不論天氣多冷，我都會早起運動。」</div>
-      </div>
+      <div class="pt-tip" data-reveal>前面提出一個條件（不管怎麼變），後面說出<b>不變的結果</b></div>
     </section>
 
     <section class="slide" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="國L9-3" data-cp-kp="句型" data-cp-hash="e9cb88" aria-labelledby="cp2-t" hidden>
