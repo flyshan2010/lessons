@@ -127,7 +127,7 @@ p, li { font-size: 27px; line-height: 1.55; }
 /* 底部核心判斷條 */
 .judgement {
   flex-shrink: 0;
-  margin: 20px 250px 0 0;
+  margin: 20px 520px 0 0;  /* 讓位給右下控制列（2026-12-13 由 250 加寬）*/
   padding: 13px 28px;
   border: 3px dashed var(--sect);
   border-radius: var(--r);
@@ -545,3 +545,8 @@ table.grid tbody tr.is-focus td { border-color: var(--sect); background: #EEF4FE
 [data-reveal]:not(.is-shown) { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } }
 @media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+/* 控制列：隨舞台等比縮放（--ui-scale 由 slides.js 設定）；文字鈕不換行（2026-12-13） */
+.controls { transform: scale(var(--ui-scale, 1)); transform-origin: 100% 100%; }
+.controls .status { white-space: nowrap; }
+.controls button[data-action="reveal-all"] { width: auto; padding: 0 16px; border-radius: 999px; white-space: nowrap; font-size: 20px; font-weight: 700; }

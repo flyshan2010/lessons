@@ -102,6 +102,7 @@
   const resize = () => {
     const scale = Math.min(innerWidth / STAGE_WIDTH, innerHeight / STAGE_HEIGHT);
     stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    document.documentElement.style.setProperty('--ui-scale', Math.max(scale, 0.6));
   };
 
   const isInteractiveTarget = (target) => Boolean(target.closest('a, button, input, textarea, select, [contenteditable="true"]'));
