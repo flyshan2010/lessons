@@ -2014,43 +2014,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 [data-reveal]:not(.is-shown) { pointer-events: none; }
 
 /* ===== 本課專用 ===== */
-/* v4-shell:start */
-/* 單節課簡報 v4 殼層（SPEC_單節課簡報v4 §3）：階段標籤、作答題頁、小考結果、重點總結 */
-.phase { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: var(--t5); font-weight: var(--fw-bold); margin-right: 8px; }
-.phase-quiz { background: var(--warn-soft); color: var(--ink); }
-.phase-learn { background: var(--accent-soft); color: var(--ink); }
-.phase-sum { background: var(--correct-soft); color: var(--ink); }
-.answer-modes { display: flex; gap: var(--s4); margin-top: var(--s5); }
-.answer-modes .mode { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); padding: var(--s3) var(--s4); font-size: var(--t4); display: flex; flex-direction: column; gap: 6px; }
-.answer-modes .mode b { font-size: var(--t3); }
-.q-options.abcd { counter-reset: opt; }
-.q-options.abcd .q-opt::before { counter-increment: opt; content: counter(opt, upper-alpha); display: inline-flex; width: 1.6em; height: 1.6em; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: var(--fw-bold); margin-right: 12px; font-size: .8em; }
-.q-options.tf { grid-template-columns: 1fr 1fr; }
-.q-stem.big { font-size: var(--t2); line-height: var(--lh-normal); text-align: center; margin: var(--s3) 0; }
-.row.center { justify-content: center; display: flex; gap: var(--s3); margin-top: var(--s3); }
-.flip-card.short-ans { width: 820px; height: 140px; }
-.flip-card.short-ans .face { font-size: var(--t3); }
-/* 「📋 記錄本題」：預設隱藏，JS 確認被同源電子白板嵌入才掛 body.is-embedded 顯示（RULE §4 feature flag） */
-.rec-open { display: none; border-style: dashed; }
-body.is-embedded .rec-open { display: inline-flex; }
-/* 嵌入電子白板時由白板負責滿版，簡報自己的「全螢幕」鈕拿掉（範本做法） */
-body.is-embedded .hud [data-action="fullscreen"] { display: none; }
-.next-tag { margin-left: auto; padding: 2px 12px; border-radius: 999px; background: var(--warn-soft); font-size: var(--t5); white-space: nowrap; }
-.action-list > .item { display: flex; align-items: center; gap: 12px; }
-.result-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s5); flex: 1; align-items: center; }
-.bars { display: flex; flex-direction: column; gap: 18px; }
-.bar-row { display: grid; grid-template-columns: 170px 1fr 110px; align-items: center; gap: 16px; font-size: var(--t4); }
-.bar-track { height: 36px; border-radius: 18px; background: var(--neutral-soft); overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 18px; background: var(--correct); transition: width 300ms ease; }
-.bar-fill.low { background: var(--wrong); }
-.bar-row .pct { font-weight: var(--fw-bold); text-align: right; }
-.decision { font-size: var(--t4); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); padding: var(--s4); line-height: var(--lh-normal); }
-/* 作答題頁：「對答案」列與回饋並排、長選項排 2×2——作答後判斷帶才不壓 HUD（2026-10-22 國L7 實測 943→798） */
-.slide .quiz { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s3); }
-.slide .quiz > .q-stem, .slide .quiz > .q-options { grid-column: 1 / -1; }
-.slide .quiz > .ans-feedback { margin: 0; }
-.q-options.two { grid-template-columns: 1fr 1fr; }
-/* v4-shell:end */
+
 
 /* ===== DS-PATCH deck-quiz-compact（DT 線 2026-12-05，v4）=====
    投影頁（.slide 內）的選擇題／排序題／拖曳題，作答後回饋＋答案帶常把整頁推過 HUD（全庫 check_deck 實測 419 頁溢出中約 360 頁屬此型）。
@@ -2213,6 +2177,59 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
 .misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
 /* ===== /DS-PATCH misconception-key ===== */
+
+/* ===== 本課專用 ===== */
+/* v4-shell:start */
+/* 單節課簡報 v4 殼層（SPEC_單節課簡報v4 §3）：階段標籤、作答題頁、小考結果、重點總結 */
+.phase { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: var(--t5); font-weight: var(--fw-bold); margin-right: 8px; }
+.phase-quiz { background: var(--warn-soft); color: var(--ink); }
+.phase-learn { background: var(--accent-soft); color: var(--ink); }
+.phase-sum { background: var(--correct-soft); color: var(--ink); }
+.answer-modes { display: flex; gap: var(--s4); margin-top: var(--s5); }
+.answer-modes .mode { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); padding: var(--s3) var(--s4); font-size: var(--t4); display: flex; flex-direction: column; gap: 6px; }
+.answer-modes .mode b { font-size: var(--t3); }
+.q-options.abcd { counter-reset: opt; }
+.q-options.abcd .q-opt::before { counter-increment: opt; content: counter(opt, upper-alpha); display: inline-flex; width: 1.6em; height: 1.6em; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: var(--fw-bold); margin-right: 12px; font-size: .8em; }
+.q-options.tf { grid-template-columns: 1fr 1fr; }
+.q-stem.big { font-size: var(--t2); line-height: var(--lh-normal); text-align: center; margin: var(--s3) 0; }
+.row.center { justify-content: center; display: flex; gap: var(--s3); margin-top: var(--s3); }
+.flip-card.short-ans { width: 820px; height: 140px; }
+.flip-card.short-ans .face { font-size: var(--t3); }
+/* 「📋 記錄本題」：預設隱藏，JS 確認被同源電子白板嵌入才掛 body.is-embedded 顯示（RULE §4 feature flag） */
+.rec-open { display: none; border-style: dashed; }
+body.is-embedded .rec-open { display: inline-flex; }
+/* 嵌入電子白板時由白板負責滿版，簡報自己的「全螢幕」鈕拿掉（範本做法） */
+body.is-embedded .hud [data-action="fullscreen"] { display: none; }
+.next-tag { margin-left: auto; padding: 2px 12px; border-radius: 999px; background: var(--warn-soft); font-size: var(--t5); white-space: nowrap; }
+.action-list > .item { display: flex; align-items: center; gap: 12px; }
+.result-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s5); flex: 1; align-items: center; }
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: grid; grid-template-columns: 170px 1fr 110px; align-items: center; gap: 16px; font-size: var(--t4); }
+.bar-track { height: 36px; border-radius: 18px; background: var(--neutral-soft); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 18px; background: var(--correct); transition: width 300ms ease; }
+.bar-fill.low { background: var(--wrong); }
+.bar-row .pct { font-weight: var(--fw-bold); text-align: right; }
+.decision { font-size: var(--t4); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); padding: var(--s4); line-height: var(--lh-normal); }
+/* 作答題頁：「對答案」列與回饋並排、長選項排 2×2——作答後判斷帶才不壓 HUD（2026-10-22 國L7 實測 943→798） */
+.slide .quiz { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s3); }
+.slide .quiz > .q-stem, .slide .quiz > .q-options { grid-column: 1 / -1; }
+.slide .quiz > .ans-feedback { margin: 0; }
+.q-options.two { grid-template-columns: 1fr 1fr; }
+/* 看圖題圖左題右（.qsplit）：版型本身也放這裡，各科頁都能用（數L10 頁內原有同名規則，數值相同） */
+.qsplit { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s3); align-items: start; }
+.qsplit > * { min-width: 0; }
+.qsplit:has(> .calc-card) { grid-template-columns: 1fr 1.8fr; }   /* 算式卡窄，讓長選項有寬度（數L8-3b） */
+.qsplit .quiz .q-options { display: grid; grid-template-columns: 1fr; gap: var(--s2); }
+.qsplit .tri-fig .tri { max-height: 320px; }
+.qsplit .map-svg { max-height: 520px; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 768px) { .qsplit { grid-template-columns: 1fr; } }
+/* .qsplit 右欄窄：字縮一級、短選項排兩欄（長選項一欄免折行），判斷帶才不會壓到導覽列（1600×900 實測） */
+.qsplit .quiz { padding: var(--s3); gap: var(--s2); }
+.qsplit .quiz > .q-stem { font-size: var(--t4); }
+.qsplit .quiz .q-opt { padding: var(--s1) var(--s3); }
+.qsplit .quiz .q-options.two, .qsplit .quiz .q-options.tf { grid-template-columns: 1fr 1fr; }
+/* v4-shell:end */
+
 </style>
 <style id="zy-layout">/* 注音直排在字右（zy_layout.py） */
 .zyv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;
@@ -2340,7 +2357,7 @@ svg text{font-size-adjust:ic-width 1}
         <span class="text">「從來」＝從以前到現在，讓句意更強</span>
       </div>
     </section>
-    <section class="slide" data-slide-id="q3" data-phase="recall" data-cp="Q3" data-cp-kind="小考" data-cp-type="是非" data-cp-src="國L11-3" data-cp-kp="結構" data-cp-hash="eabf74" aria-labelledby="q3-t" hidden>
+    <section class="slide" data-slide-id="q3" data-phase="recall" data-cp="Q3" data-cp-kind="小考" data-cp-type="是非" data-cp-src="國L11-3" data-cp-kp="結構" data-cp-hash="38f293" aria-labelledby="q3-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-quiz">小考 3/5 · 是非</span> 國L11-3 · 結構</span><h2 id="q3-t" class="title">比出 ⭕ 或 ❌</h2></div>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">「嗚——我想回家！」句中的破折號，是補充說明前面的詞。</p>
