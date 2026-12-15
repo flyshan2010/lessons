@@ -2126,6 +2126,20 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
 .misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
 /* ===== /DS-PATCH misconception-key ===== */
+/* ===== DS-PATCH deck-quiz-opt-xl（EZ 線 2026-12-15，老師上課投影：中後排學生看不清選項）=====
+   投影頁（.slide 內）選擇題／是非題選項字級 --t4 → --t3（1600 寬 30→38px，與題幹同級、題幹靠粗體區分）；
+   未選標記格跟著放大（ABCD 字母圈本來就用 em，會自己跟著變大）；字變大、選項上下內距 --s2→--s1、行高 1.45→1.25 抵銷高度
+   （v1 只放大字級時全庫 131 頁溢出，主因是選項換成兩行）。≤768px（手機、平板直）維持原字級。 */
+@media (min-width: 769px) {
+  .slide .q-opt { font-size: var(--t3); line-height: 1.25; padding: var(--s1) var(--s3); min-height: 60px; }
+  .slide .q-opt::before { width: 38px; height: 38px; }
+  /* 半寬欄（兩欄圖左題右）裡選項別再兩兩並排：每格至少 340px，放不下自動改一欄（數L7-3 猜猜看擠成三行） */
+  .slide .quiz:not([data-mode="tf"]) > .q-options:not(.cols-4) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  /* 個別頁放不下（check_deck 量到溢出）才在該頁 .slide 加 opt-fit（34px）／opt-fit2（回 --t4）；2026-12-15 全庫只有 25 頁用到 */
+  .slide.opt-fit .q-opt { font-size: 34px; }
+  .slide.opt-fit2 .q-opt { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-quiz-opt-xl ===== */
 </style>
 
 </head>
@@ -2252,7 +2266,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
         <span class="text"><b>先確定全等</b>，才能用對應邊、對應角的性質；這兩個形狀不同</span>
       </div>
     </section>
-    <section class="slide" data-slide-id="p4" hidden>
+    <section class="slide opt-fit" data-slide-id="p4" hidden>
       <div class="page-head"><span class="label">7-3 認識全等</span><h2 id="p4-t" class="title">等腰三角形的全等</h2><span class="step">進階題 · 4</span></div>
       <div class="two-col">
         <div class="tri-fig"><svg viewBox="0 0 340 170" class="tri" aria-hidden="true"><polygon points="35.9,150.2 128.1,150.2 82,19.8" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><line x1="51.4" y1="82.3" x2="66.5" y2="87.7" stroke="var(--ink)" stroke-width="2"/><line x1="82.0" y1="142.2" x2="82.0" y2="158.2" stroke="var(--ink)" stroke-width="2"/><text x="21.3" y="166.0" class="tri-t" text-anchor="middle">A</text><text x="142.7" y="166.0" class="tri-t" text-anchor="middle">B</text><text x="82.0" y="10.0" class="tri-t" text-anchor="middle">C</text><polygon points="326,112.3 279.9,32.4 190,137.6" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><line x1="259.5" y1="132.8" x2="256.5" y2="117.1" stroke="var(--ink)" stroke-width="2"/><line x1="296.0" y1="76.3" x2="309.9" y2="68.4" stroke="var(--ink)" stroke-width="2"/><text x="328.0" y="124.0" class="tri-t" text-anchor="middle">D</text><text x="284.5" y="18.9" class="tri-t" text-anchor="middle">E</text><text x="172.7" y="153.6" class="tri-t" text-anchor="middle">F</text></svg><span class="cap">兩個全等的等腰三角形</span></div>

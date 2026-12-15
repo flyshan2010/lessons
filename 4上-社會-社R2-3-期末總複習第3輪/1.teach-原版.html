@@ -2190,6 +2190,20 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .motion-offline:has(li:nth-child(8)) ol{font-size:var(--t5)}
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
+/* ===== DS-PATCH deck-quiz-opt-xl（EZ 線 2026-12-15，老師上課投影：中後排學生看不清選項）=====
+   投影頁（.slide 內）選擇題／是非題選項字級 --t4 → --t3（1600 寬 30→38px，與題幹同級、題幹靠粗體區分）；
+   未選標記格跟著放大（ABCD 字母圈本來就用 em，會自己跟著變大）；字變大、選項上下內距 --s2→--s1、行高 1.45→1.25 抵銷高度
+   （v1 只放大字級時全庫 131 頁溢出，主因是選項換成兩行）。≤768px（手機、平板直）維持原字級。 */
+@media (min-width: 769px) {
+  .slide .q-opt { font-size: var(--t3); line-height: 1.25; padding: var(--s1) var(--s3); min-height: 60px; }
+  .slide .q-opt::before { width: 38px; height: 38px; }
+  /* 半寬欄（兩欄圖左題右）裡選項別再兩兩並排：每格至少 340px，放不下自動改一欄（數L7-3 猜猜看擠成三行） */
+  .slide .quiz:not([data-mode="tf"]) > .q-options:not(.cols-4) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  /* 個別頁放不下（check_deck 量到溢出）才在該頁 .slide 加 opt-fit（34px）／opt-fit2（回 --t4）；2026-12-15 全庫只有 25 頁用到 */
+  .slide.opt-fit .q-opt { font-size: 34px; }
+  .slide.opt-fit2 .q-opt { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-quiz-opt-xl ===== */
 </style>
 </head>
 <body data-lesson="社R2-3">
@@ -2455,7 +2469,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
     </section>
 
-    <section class="slide" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="社R2-3" data-cp-kp="老街的變遷" data-cp-hash="0989de" aria-labelledby="cp2-t" hidden>
+    <section class="slide opt-fit2" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="社R2-3" data-cp-kp="老街的變遷" data-cp-hash="0989de" aria-labelledby="cp2-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 2</span> 社R2-3 · 老街的變遷</span><h2 id="cp2-t" class="title">圖上讀得到，還是自己猜的？</h2></div>
       <div class="qsplit">
       <div class="figure-block" style="display:block"><svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="某老街店家數量變化長條圖" style="width:100%;height:auto;max-height:270px"><text x="20" y="30" text-anchor="start" font-size="24" fill="currentColor" font-weight="bold">某老街店家數量變化（單位：家）</text><line x1="90" y1="60" x2="90" y2="270" stroke="currentColor" stroke-width="4"/><line x1="90" y1="270" x2="870" y2="270" stroke="currentColor" stroke-width="4"/><text x="70" y="278" text-anchor="end" font-size="20" fill="currentColor">0</text><line x1="82" y1="212" x2="90" y2="212" stroke="currentColor" stroke-width="4"/><text x="70" y="220" text-anchor="end" font-size="20" fill="currentColor">20</text><line x1="82" y1="154" x2="90" y2="154" stroke="currentColor" stroke-width="4"/><text x="70" y="162" text-anchor="end" font-size="20" fill="currentColor">40</text><line x1="82" y1="96" x2="90" y2="96" stroke="currentColor" stroke-width="4"/><text x="70" y="104" text-anchor="end" font-size="20" fill="currentColor">60</text><rect x="150" y="160" width="110" height="110" fill="#2f7d6f"/><text x="205" y="150" text-anchor="middle" font-size="22" fill="currentColor" font-weight="bold">38</text><text x="205" y="300" text-anchor="middle" font-size="22" fill="currentColor">1970 年</text><rect x="330" y="82" width="110" height="188" fill="#2f7d6f"/><text x="385" y="72" text-anchor="middle" font-size="22" fill="currentColor" font-weight="bold">65</text><text x="385" y="300" text-anchor="middle" font-size="22" fill="currentColor">1990 年</text><rect x="510" y="151" width="110" height="119" fill="#2f7d6f"/><text x="565" y="141" text-anchor="middle" font-size="22" fill="currentColor" font-weight="bold">41</text><text x="565" y="300" text-anchor="middle" font-size="22" fill="currentColor">2010 年</text><rect x="690" y="119" width="110" height="151" fill="#2f7d6f"/><text x="745" y="109" text-anchor="middle" font-size="22" fill="currentColor" font-weight="bold">52</text><text x="745" y="300" text-anchor="middle" font-size="22" fill="currentColor">2025 年</text></svg></div>

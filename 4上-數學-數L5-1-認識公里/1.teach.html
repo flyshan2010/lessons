@@ -2184,6 +2184,20 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .motion-offline:has(li:nth-child(8)) ol{font-size:var(--t5)}
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
+/* ===== DS-PATCH deck-quiz-opt-xl（EZ 線 2026-12-15，老師上課投影：中後排學生看不清選項）=====
+   投影頁（.slide 內）選擇題／是非題選項字級 --t4 → --t3（1600 寬 30→38px，與題幹同級、題幹靠粗體區分）；
+   未選標記格跟著放大（ABCD 字母圈本來就用 em，會自己跟著變大）；字變大、選項上下內距 --s2→--s1、行高 1.45→1.25 抵銷高度
+   （v1 只放大字級時全庫 131 頁溢出，主因是選項換成兩行）。≤768px（手機、平板直）維持原字級。 */
+@media (min-width: 769px) {
+  .slide .q-opt { font-size: var(--t3); line-height: 1.25; padding: var(--s1) var(--s3); min-height: 60px; }
+  .slide .q-opt::before { width: 38px; height: 38px; }
+  /* 半寬欄（兩欄圖左題右）裡選項別再兩兩並排：每格至少 340px，放不下自動改一欄（數L7-3 猜猜看擠成三行） */
+  .slide .quiz:not([data-mode="tf"]) > .q-options:not(.cols-4) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  /* 個別頁放不下（check_deck 量到溢出）才在該頁 .slide 加 opt-fit（34px）／opt-fit2（回 --t4）；2026-12-15 全庫只有 25 頁用到 */
+  .slide.opt-fit .q-opt { font-size: 34px; }
+  .slide.opt-fit2 .q-opt { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-quiz-opt-xl ===== */
 </style>
 </head>
 <body>

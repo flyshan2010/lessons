@@ -2233,6 +2233,20 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .motion-offline:has(li:nth-child(8)) ol{font-size:var(--t5)}
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
+/* ===== DS-PATCH deck-quiz-opt-xl（EZ 線 2026-12-15，老師上課投影：中後排學生看不清選項）=====
+   投影頁（.slide 內）選擇題／是非題選項字級 --t4 → --t3（1600 寬 30→38px，與題幹同級、題幹靠粗體區分）；
+   未選標記格跟著放大（ABCD 字母圈本來就用 em，會自己跟著變大）；字變大、選項上下內距 --s2→--s1、行高 1.45→1.25 抵銷高度
+   （v1 只放大字級時全庫 131 頁溢出，主因是選項換成兩行）。≤768px（手機、平板直）維持原字級。 */
+@media (min-width: 769px) {
+  .slide .q-opt { font-size: var(--t3); line-height: 1.25; padding: var(--s1) var(--s3); min-height: 60px; }
+  .slide .q-opt::before { width: 38px; height: 38px; }
+  /* 半寬欄（兩欄圖左題右）裡選項別再兩兩並排：每格至少 340px，放不下自動改一欄（數L7-3 猜猜看擠成三行） */
+  .slide .quiz:not([data-mode="tf"]) > .q-options:not(.cols-4) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  /* 個別頁放不下（check_deck 量到溢出）才在該頁 .slide 加 opt-fit（34px）／opt-fit2（回 --t4）；2026-12-15 全庫只有 25 頁用到 */
+  .slide.opt-fit .q-opt { font-size: 34px; }
+  .slide.opt-fit2 .q-opt { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-quiz-opt-xl ===== */
 </style>
 </head>
 <body data-lesson="數R1-4">
@@ -2508,7 +2522,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="page-head"><span class="label">疑難解答 2 / 3</span><h2 id="h2-t" class="title">三個檢查動作，寫完就做</h2></div><div class="flow-steps vertical"><div class="step" data-reveal><div class="badge">1</div><div class="head">位數對不對</div><div class="body">大數寫完數一次位數，四位一組畫線</div></div><div class="step" data-reveal><div class="badge">2</div><div class="head">對齊對不對</div><div class="body">直式第二列往左退一位，尾巴要空一格</div></div><div class="step" data-reveal><div class="badge">3</div><div class="head">單位對不對</div><div class="body">換算前先默唸「1 公里＝1000 公尺」</div></div></div><div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">三個動作各花五秒，比整題重算快得多</span></div>
     </section>
 
-    <section class="slide" data-phase="learn" data-slide-id="h3" aria-labelledby="h3-t" hidden>
+    <section class="slide opt-fit" data-phase="learn" data-slide-id="h3" aria-labelledby="h3-t" hidden>
       <div class="page-head"><span class="label">疑難解答 3 / 3</span><h2 id="h3-t" class="title">找出錯在第幾步</h2></div><div style="display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s3);align-items:start;"><div class="quiz" data-quiz data-mode="single"><p class="q-stem">小安算 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">2</span><span class="den">5</span></span></span> ＝ <span class="frac"><span class="num">11</span><span class="den">5</span></span>，老師說錯了。他錯在哪一步？</p><div class="q-options"><button class="q-opt" data-correct="true">整數乘分母那一步（3 × 5 算錯）</button><button class="q-opt">加分子那一步（忘了加 2）</button><button class="q-opt">分母那一步（分母不該變）</button><button class="q-opt">沒有錯，答案是對的</button></div><div class="row"><button class="ds-btn primary" data-quiz-check>對答案</button><button class="ds-btn" data-quiz-reset>重做</button></div><div class="ans-feedback"></div></div><div class="takeaway-band" data-reveal data-after-answer><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">3 × 5 ＝ 15，15 ＋ 2 ＝ 17 → 正確是 <b><span class="frac"><span class="num">17</span><span class="den">5</span></span></b>；他把 3 × 5 當成了 9</span></div></div>
     </section>
 

@@ -2219,6 +2219,20 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .misconception > :is(.wrong-side, .right-side) > :is(.text, .body) :is(b, strong) { color: var(--correct); }
 .misconception > .becomes { align-self: center; justify-self: center; font-size: var(--t4); font-weight: var(--fw-bold); color: var(--accent); background: var(--accent-soft); padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
 /* ===== /DS-PATCH misconception-key ===== */
+/* ===== DS-PATCH deck-quiz-opt-xl（EZ 線 2026-12-15，老師上課投影：中後排學生看不清選項）=====
+   投影頁（.slide 內）選擇題／是非題選項字級 --t4 → --t3（1600 寬 30→38px，與題幹同級、題幹靠粗體區分）；
+   未選標記格跟著放大（ABCD 字母圈本來就用 em，會自己跟著變大）；字變大、選項上下內距 --s2→--s1、行高 1.45→1.25 抵銷高度
+   （v1 只放大字級時全庫 131 頁溢出，主因是選項換成兩行）。≤768px（手機、平板直）維持原字級。 */
+@media (min-width: 769px) {
+  .slide .q-opt { font-size: var(--t3); line-height: 1.25; padding: var(--s1) var(--s3); min-height: 60px; }
+  .slide .q-opt::before { width: 38px; height: 38px; }
+  /* 半寬欄（兩欄圖左題右）裡選項別再兩兩並排：每格至少 340px，放不下自動改一欄（數L7-3 猜猜看擠成三行） */
+  .slide .quiz:not([data-mode="tf"]) > .q-options:not(.cols-4) { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  /* 個別頁放不下（check_deck 量到溢出）才在該頁 .slide 加 opt-fit（34px）／opt-fit2（回 --t4）；2026-12-15 全庫只有 25 頁用到 */
+  .slide.opt-fit .q-opt { font-size: 34px; }
+  .slide.opt-fit2 .q-opt { font-size: var(--t4); }
+}
+/* ===== /DS-PATCH deck-quiz-opt-xl ===== */
 </style><table class="lowq-table"><thead><tr><th>學習點</th><th>常見錯法</th><th>怎麼避免</th></tr></thead><tbody><tr data-reveal><td class="q">大數位值</td><td>中間沒說的位忘了補 0；看錯位名</td><td>寫進定位板，由右往左數</td></tr><tr data-reveal><td class="q">排最大最小</td><td>把 0 放在最前面</td><td>最高位不能是 0</td></tr><tr data-reveal><td class="q">假分數互換</td><td>分子分母寫反；整數忘了乘分母</td><td>整數 × 分母 ＋ 分子</td></tr><tr data-reveal><td class="q">量角器</td><td>內外圈讀錯；0 度線沒對齊</td><td>從 0 開始那一圈往上數</td></tr><tr data-reveal><td class="q">旋轉方向</td><td>順、逆弄反；只算一次</td><td>順時針加，逆時針減，一步一步</td></tr><tr data-reveal><td class="q">生活應用題</td><td>「比…少」直接用減的；單位不同就算</td><td>先想誰多誰少，換同單位</td></tr></tbody></table>
     </section>
 
