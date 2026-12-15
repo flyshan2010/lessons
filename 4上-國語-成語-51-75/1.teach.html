@@ -2330,7 +2330,8 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .xj-grid.solo .gz-zy .gz{flex:none;width:min(220px,calc(100% - 34px));height:auto;aspect-ratio:1}
 </style>
 
-<style id="sb-style">/* 繪本版（EZ 線試做；DS-PATCH 候選 deck-storybook）。圖為 AI 生成，prompt 留底在正本 _ai生圖/ */
+<style id="sb-style">
+/* ===== DS-PATCH deck-storybook（EZ 線 2026-12-15；繪本版，圖為 AI 生成）=====
 /* 封面／過場：滿版底圖，左側宣紙色實底＋柔和漸層，字直接寫在紙上（不再疊卡片框） */
 .slide.sb-cover{overflow:hidden}  /* .slide 本身已是 absolute inset:0，勿改 position */
 .slide.sb-cover::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -2362,6 +2363,7 @@ body.is-embedded .hud [data-action="fullscreen"] { display: none; }
 .sb-cap{margin:0;font-size:var(--t3);font-weight:var(--fw-bold);line-height:var(--lh-normal);color:var(--ink);text-align:center;max-width:85%}
 @media (max-width:768px){.slide>.sb-spread,.slide>.sb-spread.sb-flip{grid-template-columns:1fr}.sb-spread.sb-flip>.sb-fig{order:0}
   .slide.sb-cover .section-divider{max-width:100%}}
+/* ===== /DS-PATCH deck-storybook ===== */
 </style>
 <style id="cy-deck">
 .cy-w{white-space:nowrap}
