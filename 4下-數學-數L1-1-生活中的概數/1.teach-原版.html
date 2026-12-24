@@ -2406,6 +2406,15 @@ svg text{font-size-adjust:ic-width 1}
 .slide .zc-grid.n4 .zc-wd span{line-height:1.35}
 .slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t4)}
 @media (max-width:768px){.slide .drag-match{grid-template-columns:minmax(0,1fr)!important}}
+/* 易讀易理解（老師 2026-12-25）：只在標點或空格斷行，不斷在詞中間 */
+.slide :is(.concept-card>.body,.fact>span,.misconception .text,.misconception .key,.paper-note>span,.decision,.flow-steps>.step>.body,.flip-card .face,.section-divider>.sub){word-break:keep-all;overflow-wrap:anywhere}
+/* 重點黃底：建頁時寫 ⟦重點⟧。題幹標「問什麼、條件是什麼」，解說標要抓的重點；標了就等於說出答案的字，留到解說頁再標 */
+.cue{font-style:normal;font-weight:700;background:linear-gradient(transparent 58%,#FFDD66 58%)}
+/* 解說一步一行：左邊說在做什麼，右邊只講一件事（g4_deck.steps） */
+.st{display:grid;grid-template-columns:230px minmax(0,1fr);gap:var(--s4);align-items:center;padding:8px 0}
+.st+.st{border-top:var(--line-thin) solid var(--line)}
+.st>b{padding:6px 10px;text-align:center;white-space:nowrap;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-md)}
+.st>span{line-height:1.6}
 /* 顏色分工（老師 2026-12-24）：紅＝部首；藍＝同組相同的部件；紫＝容易混淆的另一個部件；黑＝其他 */
 :root{--comp:#1F5FA8;--comp2:#7A3D9A}
 .zg .s{fill:var(--comp)}.zg .s2{fill:var(--comp2)}
@@ -2449,7 +2458,6 @@ svg text{font-size-adjust:ic-width 1}
 .wrow.two:not(:has(.st2.is-shown)) .wc .zg .cm2{fill:var(--comp2)}
 
 /* 數L1-1 專用 */
-.cue{font-style:normal;font-weight:700;background:linear-gradient(transparent 58%,#FFDD66 58%)}
 .nc{display:flex;flex-direction:column;gap:6px;padding:20px 28px;background:var(--surface);border:var(--line-mid) solid var(--line);border-radius:var(--r-md)}
 .nc>.k{font-size:var(--t4);line-height:1.4;color:var(--muted)}
 .nc>.v{font-size:calc(var(--t2)*100/120);line-height:1.35;font-weight:700;color:var(--ink);white-space:nowrap}
@@ -2473,6 +2481,10 @@ svg text{font-size-adjust:ic-width 1}
 .slide .drag-match.sort .chip{text-align:center;padding:8px 16px;line-height:1.4}
 .slide .flip-card .face.front{line-height:1.5;font-size:var(--t3)}
 .slide .flip-card .face.back b{color:var(--accent)}
+/* 任務卡：一行一件事 */
+.slide .task-card>.facts{flex-direction:column;gap:2px}
+.slide .task-card{padding:var(--s3) var(--s4);gap:var(--s2)}
+.slide[data-slide-id="q8"]>.quiz{padding:var(--s4);gap:var(--s3)}
 /* 圖文並排頁：圖的左半是留白，裁成接近正方形、只留右半的主角 */
 .slide .sb-fig>img{height:600px;max-height:none;object-fit:cover;object-position:100% 50%}
 .sb-text>.nc{padding:14px 24px}
@@ -2497,11 +2509,11 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="flow" aria-labelledby="flow-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 今天的 40 分鐘</span><h2 id="flow-t" class="title">今天這一節怎麼上</h2></div>
       <div class="flow-steps">
-        <div class="step" data-reveal><div class="badge">5'</div><div class="head">先備小考</div><div class="body">這一課要用到的舊經驗<br>五題</div></div>
+        <div class="step" data-reveal><div class="badge">5'</div><div class="head">先備小考</div><div class="body">複習舊經驗<br>共五題</div></div>
         <div class="arrow" data-reveal>→</div>
-        <div class="step" data-reveal><div class="badge">30'</div><div class="head">學新的</div><div class="body">說明 → 範例 → 練習<br>中間穿插全班作答</div></div>
+        <div class="step" data-reveal><div class="badge">30'</div><div class="head">學新的</div><div class="body">看說明和範例<br>全班一起作答</div></div>
         <div class="arrow" data-reveal>→</div>
-        <div class="step" data-reveal><div class="badge">5'</div><div class="head">重點總結</div><div class="body">今天帶走的重點<br>＝下一節小考範圍</div></div>
+        <div class="step" data-reveal><div class="badge">5'</div><div class="head">重點總結</div><div class="body">今天的重點<br>下一節會考</div></div>
       </div>
     </section>
 
@@ -2581,7 +2593,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">680 離 700 只差 20，離 600 差 80</span>
+        <span class="text">和 700 相差 20，和 600 相差 80。20 比較小，靠近 700</span>
       </div>
     </section>
     <section class="slide" data-slide-id="q4" data-phase="recall" data-cp="Q4" data-cp-kind="小考" data-cp-type="選擇" data-cp-src="數L1-1" data-cp-kp="概數的意義" data-cp-hash="0454af" aria-labelledby="q4-t" hidden>
@@ -2603,7 +2615,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">1 張是 1000 元，不夠；2 張是 2000 元，夠付了</span>
+        <span class="text">1 張是 1000 元，不夠付。2 張是 2000 元，夠付了</span>
       </div>
     </section>
     <section class="slide" data-slide-id="q5" data-phase="recall" data-cp="Q5" data-cp-kind="小考" data-cp-type="選擇" data-cp-src="數L1-1" data-cp-kp="概數的意義" data-cp-hash="5e617c" aria-labelledby="q5-t" hidden>
@@ -2628,7 +2640,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="page-head"><span class="label"><span class="phase phase-quiz">小考結果</span> 全班答對率（只有人數，沒有座號）</span><h2 id="quiz-result-t" class="title">哪一題要回頭講？</h2></div>
       <div class="result-wrap">
         <div class="bars" id="quiz-bars"></div>
-        <div class="decision" id="quiz-decision">未在電子白板開啟，本節不記錄。</div>
+        <div class="decision" id="quiz-decision">未在電子白板開啟，<br>本節不記錄。</div>
       </div>
     </section>
 
@@ -2637,7 +2649,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="nc" data-reveal><div class="k">故宮 2017 年的參觀人數</div><div class="v">4436118 人</div></div><div class="nc ap" data-reveal><div class="k">跟別人介紹時</div><div class="v"><em class="cue">大約</em> 400 萬人</div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">人數這麼多，<br>說大約的數比較好記</span>
+        <span class="text">人數這麼多，<br>說<em class="cue">大約的數</em>比較好記</span>
       </div>
     </section>
 
@@ -2646,7 +2658,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="nc" data-reveal><div class="k">2023 年的統計</div><div class="v">13706 家</div></div><div class="nc ap" data-reveal><div class="k">跟別人介紹時</div><div class="v"><em class="cue">接近</em> 1 萬 4000 家</div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">常常有店新開、有店關門，家數一直在變</span>
+        <span class="text">常常有店新開、有店關門，<br>家數<em class="cue">一直在變</em></span>
       </div>
     </section>
 
@@ -2655,7 +2667,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="mid"><div class="nrow two"><div class="nc" data-reveal><div class="k">把帳算清楚</div><div class="v">789 元</div></div><div class="nc ap" data-reveal><div class="k">回家跟家人說</div><div class="v"><em class="cue">差不多</em> 800 元</div></div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">只是聊聊花了多少，不需要說得那麼精準</span>
+        <span class="text">只是聊聊花了多少，<br><em class="cue">不需要</em>說得那麼精準</span>
       </div>
     </section>
 
@@ -2671,22 +2683,22 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-phase="learn" data-slide-id="compare" aria-labelledby="compare-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 生活中的概數</span><h2 id="compare-t" class="title">精確的數和概數，差在哪裡？</h2></div>
       <div class="compare-pair">
-        <div class="side" data-reveal><div class="head">精確的數</div><div class="item">四年一班有 26 人</div><div class="item">數得清楚，剛好就是 26</div></div>
+        <div class="side" data-reveal><div class="head">精確的數</div><div class="item">四年一班有 26 人</div><div class="item">數得清楚，<em class="cue">剛好</em>就是 26</div></div>
         <div class="vs">對照</div>
-        <div class="side is-focus" data-reveal><div class="head">概數</div><div class="item">運動會來了<em class="cue">大約</em> 500 人</div><div class="item">不一定剛好 500，可能多一點或少一點</div></div>
+        <div class="side is-focus" data-reveal><div class="head">概數</div><div class="item">運動會來了<em class="cue">大約</em> 500 人</div><div class="item"><em class="cue">不一定剛好</em> 500，可能多一點或少一點</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">分不出來時，問自己：<b>剛好是這個數嗎？</b></span>
+        <span class="text">分不出來時，問自己：<em class="cue">剛好是這個數嗎</em>？</span>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="reason" aria-labelledby="reason-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 生活中的概數</span><h2 id="reason-t" class="title">什麼時候會用概數？</h2></div>
       <div class="concept-grid">
-        <div class="concept-card" data-reveal><div class="head">一直在變</div><div class="body">店有新開的，<br>也有關門的，<br>家數常常不同。</div></div>
-        <div class="concept-card" data-reveal><div class="head">不需要太精準</div><div class="body">花了 789 元，<br>說差不多 800 元，<br>聽的人就懂了。</div></div>
-        <div class="concept-card" data-reveal><div class="head">很難算準</div><div class="body">獼猴跑來跑去，<br>沒辦法一隻一隻<br>數完。</div></div>
+        <div class="concept-card" data-reveal><div class="head">一直在變</div><div class="body">店有新開的，<br>也有關門的，<br>家數<em class="cue">常常不同</em>。</div></div>
+        <div class="concept-card" data-reveal><div class="head">不需要太精準</div><div class="body">花了 789 元，<br>說差不多 800 元，<br>聽的人<em class="cue">就懂了</em>。</div></div>
+        <div class="concept-card" data-reveal><div class="head">很難算準</div><div class="body">獼猴跑來跑去，<br><em class="cue">很難</em>一隻一隻數。</div></div>
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
@@ -2720,7 +2732,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="misconception">
         <div class="wrong-side" data-reveal><div class="mark">✗ 常見錯誤</div><div class="key">尾數有 0，就是概數</div><div class="text">書包 1200 元、<br>公車 300 路，<br>尾數都有 0。</div></div>
         <div class="becomes" data-reveal>其實</div>
-        <div class="right-side" data-reveal><div class="mark">✓ 正解</div><div class="key">看是不是「<b>剛好</b>」這個數</div><div class="text">書包剛好賣 1200 元；300 是公車的編號。兩個都是精確的數。</div></div>
+        <div class="right-side" data-reveal><div class="mark">✓ 正解</div><div class="key">看是不是「<b>剛好</b>」這個數</div><div class="text">書包<em class="cue">剛好</em>賣 1200 元，<br>300 是公車的<em class="cue">編號</em>，<br>兩個都是精確的數。</div></div>
       </div>
     </section>
 
@@ -2729,7 +2741,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="nc" data-reveal><div class="k">標價</div><div class="v">2899 元</div></div><div class="nc ap" data-reveal><div class="k">心裡想</div><div class="v"><em class="cue">大約</em> 3000 元</div></div><div class="bills" data-reveal><div class="bill">1000 元</div><div class="bill">1000 元</div><div class="bill">1000 元</div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">2 張只有 2000 元，不夠；帶 3 張就夠了</span>
+        <span class="text">2 張不夠，帶 <em class="cue">3 張</em>就夠了</span>
       </div>
     </section>
 
@@ -2738,22 +2750,22 @@ svg text{font-size-adjust:ic-width 1}
       <div class="mid"><div class="nrow two"><div class="nc" data-reveal><div class="k">機器上顯示</div><div class="v">380 元</div></div><div class="nc ap" data-reveal><div class="k">心裡想</div><div class="v"><em class="cue">不到</em> 400 元</div></div></div><div class="bills" data-reveal><div class="bill h">100 元</div><div class="bill h">100 元</div><div class="bill h">100 元</div><div class="bill h">100 元</div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">380 元不到 400 元，準備 4 張百元鈔就夠了</span>
+        <span class="text">380 元不到 400 元，<br>準備 <em class="cue">4 張</em>百元鈔就夠了</span>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="fridge" aria-labelledby="fridge-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 生活中的概數</span><h2 id="fridge-t" class="title">標價被遮住了，大約多少錢？</h2></div>
-      <div class="mid"><div class="nrow two"><div class="nc"><div class="k">冰箱原價</div><div class="v">21390 元</div></div><div class="nc"><div class="k">特價</div><div class="v">2<i class="box"></i><i class="box"></i><i class="box"></i><i class="box"></i> 元</div></div></div><div class="action-list"><div class="item" data-reveal><span>特價比原價便宜，所以比 21390 元少</span></div><div class="item" data-reveal><span>最前面的數字是 2，所以最少也有 20000 元</span></div></div></div>
+      <div class="mid"><div class="nrow two"><div class="nc"><div class="k">冰箱原價</div><div class="v">21390 元</div></div><div class="nc"><div class="k">特價</div><div class="v">2<i class="box"></i><i class="box"></i><i class="box"></i><i class="box"></i> 元</div></div></div><div class="action-list"><div class="item" data-reveal><span>特價比原價便宜，所以<em class="cue">比 21390 元少</em></span></div><div class="item" data-reveal><span>最前面的數字是 2，所以<em class="cue">最少也有 20000 元</em></span></div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">在 20000 元和 21390 元之間，可以說「<em class="cue">大約</em> 2 萬元」</span>
+        <span class="text">在 20000 元和 21390 元之間，<br>可以說「<em class="cue">大約</em> 2 萬元」</span>
       </div>
     </section>
 
     <section class="slide" data-phase="learn" data-slide-id="exactly" aria-labelledby="exactly-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 生活中的概數</span><h2 id="exactly-t" class="title">剛好是這個數嗎？</h2></div>
-      <div class="nc ap" data-reveal><div class="s">大象<em class="cue">大約</em>重 3 千公斤</div><div class="s r">吃一餐、喝點水，體重就不一樣</div></div><div class="nc ap" data-reveal><div class="s">臺灣獼猴<em class="cue">接近</em> 30 萬隻</div><div class="s r">住在山裡跑來跑去，很難數</div></div><div class="nc ap" data-reveal><div class="s">臺灣人口<em class="cue">大約</em> 2300 萬人</div><div class="s r">每天都有人出生、有人過世</div></div>
+      <div class="nc ap" data-reveal><div class="s">大象<em class="cue">大約</em>重 3 千公斤</div><div class="s r">吃一餐、喝點水，體重就<em class="cue">不一樣</em></div></div><div class="nc ap" data-reveal><div class="s">臺灣獼猴<em class="cue">接近</em> 30 萬隻</div><div class="s r">住在山裡跑來跑去，<em class="cue">很難數</em></div></div><div class="nc ap" data-reveal><div class="s">臺灣人口<em class="cue">大約</em> 2300 萬人</div><div class="s r"><em class="cue">每天都有人</em>出生、有人過世</div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
         <span class="text">三個都是概數</span>
@@ -2769,7 +2781,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">同樣是 1200 元，要看說的是<b>剛好</b>還是<b>大約</b></span>
+        <span class="text">同樣是 1200 元，要看說的是<em class="cue">剛好</em>還是<em class="cue">大約</em></span>
       </div>
     </section>
 
@@ -2797,10 +2809,10 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="near" aria-labelledby="near-t" hidden>
       <div class="page-head"><span class="label">數L1-1 · 生活中的概數</span><h2 id="near-t" class="title">概數可以隨便說嗎？</h2></div>
-      <div class="mid"><svg class="nl" viewBox="20 28 1360 178" role="img" aria-label="700 到 900 的數線，789 標在 800 的左邊一點點"><line x1="60" y1="130" x2="1340" y2="130" stroke="#16202B" stroke-width="5"/><path d="M1340 116l26 14-26 14z" fill="#16202B"/><line x1="100" y1="112" x2="100" y2="148" stroke="#16202B" stroke-width="4"/><text x="100" y="196" font-size="38" text-anchor="middle" fill="#16202B">700</text><line x1="700" y1="112" x2="700" y2="148" stroke="#16202B" stroke-width="4"/><text x="700" y="196" font-size="38" text-anchor="middle" fill="#16202B">800</text><line x1="1300" y1="112" x2="1300" y2="148" stroke="#16202B" stroke-width="4"/><text x="1300" y="196" font-size="38" text-anchor="middle" fill="#16202B">900</text><circle cx="634" cy="130" r="13" fill="#A3293D"/><path d="M634 112v-26" stroke="#A3293D" stroke-width="5"/><text x="634" y="70" font-size="40" font-weight="700" text-anchor="middle" fill="#A3293D">789 元</text></svg><div class="nrow two"><div class="nc" data-reveal><div class="k">✗ 不合理</div><div class="v"><em class="cue">差不多</em> 8000 元</div><div class="s">比 789 元多太多，會誤會</div></div><div class="nc ap" data-reveal><div class="k">✓ 合理</div><div class="v"><em class="cue">差不多</em> 800 元</div><div class="s">只差 11 元，很接近</div></div></div></div>
+      <div class="mid"><svg class="nl" viewBox="20 28 1360 178" role="img" aria-label="700 到 900 的數線，789 標在 800 的左邊一點點"><line x1="60" y1="130" x2="1340" y2="130" stroke="#16202B" stroke-width="5"/><path d="M1340 116l26 14-26 14z" fill="#16202B"/><line x1="100" y1="112" x2="100" y2="148" stroke="#16202B" stroke-width="4"/><text x="100" y="196" font-size="38" text-anchor="middle" fill="#16202B">700</text><line x1="700" y1="112" x2="700" y2="148" stroke="#16202B" stroke-width="4"/><text x="700" y="196" font-size="38" text-anchor="middle" fill="#16202B">800</text><line x1="1300" y1="112" x2="1300" y2="148" stroke="#16202B" stroke-width="4"/><text x="1300" y="196" font-size="38" text-anchor="middle" fill="#16202B">900</text><circle cx="634" cy="130" r="13" fill="#A3293D"/><path d="M634 112v-26" stroke="#A3293D" stroke-width="5"/><text x="634" y="70" font-size="40" font-weight="700" text-anchor="middle" fill="#A3293D">789 元</text></svg><div class="nrow two"><div class="nc" data-reveal><div class="k">✗ 不合理</div><div class="v"><em class="cue">差不多</em> 8000 元</div><div class="s">比 789 元<em class="cue">多太多</em>，會誤會</div></div><div class="nc ap" data-reveal><div class="k">✓ 合理</div><div class="v"><em class="cue">差不多</em> 800 元</div><div class="s">只差 11 元，<em class="cue">很接近</em></div></div></div></div>
       <div class="takeaway-band" data-reveal>
         <span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span>
-        <span class="text">概數也要<b>接近</b>真正的數</span>
+        <span class="text">概數也要<em class="cue">接近真正的數</em></span>
       </div>
     </section>
 
@@ -2823,7 +2835,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="takeaway-band" data-reveal data-after-answer>
         <span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span>
-        <span class="text">612 和 600 很接近；說「剛好 600 元」就不對了</span>
+        <span class="text">612 和 600 很接近，可以說大約 600 元。但不是剛好 600 元</span>
       </div>
     </section>
 
@@ -2839,7 +2851,7 @@ svg text{font-size-adjust:ic-width 1}
       </div>
       <div class="concept-card" data-reveal>
         <div class="head">起步範例</div>
-        <div class="body">「我走路上學<em class="cue">大約</em> 10 分鐘。」每天走的快慢不同，時間會變，所以用概數。</div>
+        <div class="body">「我走路上學<em class="cue">大約</em> 10 分鐘。」<br>每天走的快慢不同，<em class="cue">時間會變</em>。</div>
       </div>
     </section>
 
@@ -2847,8 +2859,8 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="summary" data-phase="summary" aria-labelledby="summary-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-sum">③ 重點總結 · 5 分鐘</span> 數L1-1</span><h2 id="summary-t" class="title">今天帶走這三件事</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal>概數是大約的數；線索詞有大約、接近、差不多<span class="next-tag">下節考 選擇・是非</span></div>
-        <div class="item" data-reveal>精確的數是剛好這麼多；尾數有 0，不一定是概數<span class="next-tag">下節考 是非</span></div>
+        <div class="item" data-reveal>概數是大約的數。線索詞：大約、接近、差不多<span class="next-tag">下節考 選擇・是非</span></div>
+        <div class="item" data-reveal>精確的數是剛好這麼多。尾數有 0，不一定是概數<span class="next-tag">下節考 是非</span></div>
         <div class="item" data-reveal>一直在變、不需太精準、很難算準時，就用概數<span class="next-tag">下節考 選擇・簡答</span></div>
       </div>
       <div class="takeaway-band" data-reveal>
