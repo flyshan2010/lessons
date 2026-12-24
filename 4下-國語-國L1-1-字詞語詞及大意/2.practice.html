@@ -2309,6 +2309,67 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="readable">/* 楷體放大 120% 後行距跟著放寬（老師 2026-12-24） */
+.slide .q-stem{line-height:1.7}
+.slide .q-opt{font-size:var(--t3);line-height:1.45;text-wrap:balance}
+/* 拖曳配對：字級與選擇題相同（題目、字卡都是 t3），字卡排上方、一題一橫列 */
+.slide .drag-match{grid-template-columns:minmax(0,1fr);gap:var(--s4);align-content:start}
+.slide .drag-match .pool{gap:var(--s3)}
+.slide .drag-match .chip{font-size:var(--t3);line-height:1.45;padding:10px var(--s4)}
+.slide .drag-match .zones{display:flex;flex-direction:column;gap:var(--s3)}
+.slide .drag-match .zone{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s4);border:var(--line-mid) solid var(--line);background:var(--surface)}
+.slide .drag-match .zone>.zone-head{font-size:var(--t3);font-weight:400;line-height:1.5;letter-spacing:.03em}
+.slide .drag-match .zone>.drop{flex:0 0 300px;min-height:84px;align-items:center;justify-content:center;border:var(--line-bold) dashed var(--line);border-radius:var(--r-md)}
+@media (max-width:768px){.slide .drag-match .zone{flex-direction:column;align-items:stretch}.slide .drag-match .zone>.drop{flex:none}}
+/* 字級四階：頁標題 47／學生要讀的內容 38（t3）／輔助說明與按鈕 30（t4）／頁籤小標 24（t5） */
+.slide .q-stem{font-weight:400}
+.slide .takeaway-band>.text{line-height:1.5}
+.slide .hint,.slide .zf-say,.slide .decision,.slide .key{line-height:1.6}
+.slide .flow-steps>.step>.body,.slide .compare-pair>.side>.item,.slide .action-list>.item,.slide .task-card>.facts>.fact,.slide .concept-card>.body,.slide .vocab-card>.mean{font-size:var(--t3);line-height:1.6}
+.slide .flow-steps>.step>.body{color:var(--ink)}
+.slide .flow-steps>.step>.head,.slide .concept-card>.head,.slide .compare-pair>.side>.head{color:var(--accent)}
+.slide .action-list>.item{padding:10px var(--s3)}
+.slide .action-list>.item,.slide .compare-pair>.side>.item,.slide .takeaway-band>.text,.slide .q-stem,.slide .q-opt{word-break:keep-all;overflow-wrap:anywhere}
+.slide .xj-grid.sm .xj{--gz:104px;padding:14px 12px}
+.slide .xj-grid.sm .xj-row{gap:8px}
+.slide[data-slide-id="c3"] .paper-note{padding-top:10px;padding-bottom:10px}
+.slide .task-card>.facts>.fact>.k,.slide .vocab-card>.example{font-size:var(--t4);line-height:1.6}
+.slide .vocab-card>.example{color:var(--ink)}
+.slide .pt-cell{font-size:var(--t3);line-height:1.4}
+.slide .pt-tip,.slide .xj-band{font-size:var(--t3);line-height:1.45}
+.slide .xj-band{padding:8px 12px;font-weight:400}
+.slide .zf-head{font-size:var(--t3)}
+.slide .zf-c i{font-size:24px}
+.slide .xj-grid .xj-row .t,.slide .xj-grid .xj-row .t .w{font-size:var(--t4);line-height:1.5}
+.slide .face.back{font-size:var(--t3);line-height:1.5}
+.slide .concept-grid:has(>.concept-card){gap:16px}
+.slide .concept-grid>.concept-card{padding:var(--s3) 14px var(--s3) 18px}
+.slide .misconception>:is(.wrong-side,.right-side)>.text{font-size:var(--t3);line-height:1.5}
+.slide[data-slide-id="cover"] .hint{font-size:var(--t4)}
+.slide[data-slide-id="p3"] .paper-note,.slide[data-slide-id="b3"] .paper-note{padding-top:10px;padding-bottom:10px}
+/* 生字卡：字在左、部首與語詞在右，下面的說明、例句、形近字放到 30 */
+@media (min-width:1025px){
+.slide .unit{white-space:nowrap}
+.slide .pt.dense[style*="180px 480px"]{grid-template-columns:210px 450px minmax(0,1fr)!important}
+.slide .pt-cell{white-space:nowrap}
+.slide .concept-grid:has(>.flip-card){grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide .misconception:has(>.wrong-side){grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr)}
+.slide .zc-grid{grid-template-rows:repeat(5,auto) minmax(0,1fr)}
+.slide .zc-grid .zc{--gw:176px;grid-template-columns:var(--gw) minmax(0,1fr);column-gap:14px;align-items:start}
+.slide .zc-grid.n4 .zc{--gw:136px;column-gap:10px}
+.slide .zc>.zc-top{grid-row:1/3;grid-column:1;width:var(--gw);height:var(--gw);container-type:normal}
+.slide .zc>.zc-top .gz{width:var(--gw);height:var(--gw);max-height:none;flex:none}
+.slide .zc>.zc-top .zc-zy{display:none}
+.slide .zc>.zc-meta{grid-row:1;grid-column:2;justify-content:flex-start;gap:4px 10px}
+.slide .zc>.zc-wd{grid-row:2;grid-column:2;justify-content:flex-start;align-content:flex-start}
+.slide .zc>.zc-bsy{grid-row:3;grid-column:1/-1;text-align:left;color:var(--ink)}
+.slide .zc>.zc-ex{grid-row:4;grid-column:1/-1;color:var(--ink)}
+.slide .zc>.zc-ext{grid-row:5;grid-column:1/-1}
+}
+.slide .zc-meta,.slide .zc-bsy,.slide .zc-ex,.slide .zc-ext,.slide .zc-grid .zc-wd span{font-size:var(--t4);line-height:1.5}
+.slide .zc-grid.n4 .zc-wd span{line-height:1.35}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t4)}
+</style>
 </head>
 <body>
 <main class="deck" aria-label="分組練習｜差異化指導 · 四下國語 國L1-1">
@@ -2473,7 +2534,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">〈稻間鴨〉的<b>第三段</b>在寫什麼？</p>
         <div class="q-options">
-          <button class="q-opt">一群小農夫在稻田裡來回巡視</button>
+          <button class="q-opt">一群小農夫在稻田裡<wbr>來回巡視</button>
           <button class="q-opt" data-correct>稻田冒出點點金黃，鴨子繼續巡田、又踩又啄</button>
           <button class="q-opt">小農夫吃掉害蟲，喚出好稻禾</button>
           <button class="q-opt">豐收了，滿田都是金燦燦的稻穗</button>
@@ -2515,7 +2576,7 @@ svg text{font-size-adjust:ic-width 1}
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">下面哪一句<b>最適合</b>當作〈稻間鴨〉的全課大意？</p>
         <div class="q-options">
-          <button class="q-opt">稻田裡住著許多害蟲和小鴨子</button>
+          <button class="q-opt">稻田裡住著<wbr>許多害蟲和小鴨子</button>
           <button class="q-opt">秋天到了，稻穗會變成金黃色</button>
           <button class="q-opt" data-correct>鴨子農夫在田裡巡視吃蟲，種出滿田鴨間稻</button>
           <button class="q-opt">鴨子叫起來的聲音是「呷呷呷」</button>

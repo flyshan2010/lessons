@@ -2019,6 +2019,21 @@ footer.page-foot { text-align: center; color: var(--muted); font-size: var(--t5)
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="readable">/* 楷體放大 120% 後行距跟著放寬：題號獨立一行、選項兩兩並排（老師 2026-12-24） */
+main.page{gap:var(--s6)}
+main.page .lede,main.page .concept-card .body,main.page .ans-feedback{line-height:1.8}
+main.page .quiz{padding:var(--s5);gap:var(--s5)}
+main.page .q-stem{line-height:1.85;letter-spacing:.03em;font-weight:400}
+main.page .q-no{display:block;width:fit-content;margin-bottom:var(--s2);font-size:var(--t4);line-height:1.6;font-weight:700;color:var(--accent)}
+main.page .q-options{grid-template-columns:1fr 1fr;gap:var(--s3)}
+main.page .q-opt{font-size:var(--t3);line-height:1.7;letter-spacing:.03em;min-height:84px;padding:var(--s2) var(--s4);gap:var(--s3)}
+main.page .q-options.one{grid-template-columns:1fr}
+main.page .q-stem,main.page .q-opt{word-break:keep-all;overflow-wrap:anywhere}
+main.page .q-block{gap:var(--s4)}
+main.page .question-frame .text,main.page .takeaway-band .text{font-weight:400;line-height:1.75}
+main.page .write-field{font-size:30px}
+@media (max-width:768px){main.page .quiz{padding:var(--s4);gap:var(--s4)}main.page .q-options{grid-template-columns:1fr;gap:var(--s2)}main.page .q-opt{min-height:64px}main.page .page-head{flex-direction:column;align-items:flex-start;gap:var(--s1)}}
+</style>
 </head>
 <body>
 <main class="page" aria-label="起始評估｜暖身小測驗 · 四下國語 國L1-1">
@@ -2030,7 +2045,7 @@ svg text{font-size-adjust:ic-width 1}
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 1 題　「種」「秧」「稻」「秋」的部首都是「禾部」，都跟稻穀、農作物有關。下列哪一個字最可能也是禾部？</p>
+      <p class="q-stem"><span class="q-no">第 1 題</span>「種」「秧」「稻」「秋」的部首都是「禾部」，都跟稻穀、農作物有關。下列哪一個字最可能也是禾部？</p>
       <div class="q-options">
         <button class="q-opt">草</button>
         <button class="q-opt">松</button>
@@ -2051,7 +2066,7 @@ svg text{font-size-adjust:ic-width 1}
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 2 題　「吹」「唱」「喊」「吃」的部首都是「口部」，都跟嘴巴有關。下列哪一個字最可能也是口部？</p>
+      <p class="q-stem"><span class="q-no">第 2 題</span>「吹」「唱」「喊」「吃」的部首都是「口部」，都跟嘴巴有關。下列哪一個字最可能也是口部？</p>
       <div class="q-options">
         <button class="q-opt">聽</button>
         <button class="q-opt">說</button>
@@ -2072,7 +2087,7 @@ svg text{font-size-adjust:ic-width 1}
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 3 題　「全校同學在操場上做體＿。」空格裡應該填哪一個字？</p>
+      <p class="q-stem"><span class="q-no">第 3 題</span>「全校同學在操場上做體＿。」空格裡應該填哪一個字？</p>
       <div class="q-options">
         <button class="q-opt" data-correct>操</button>
         <button class="q-opt">澡</button>
@@ -2093,7 +2108,7 @@ svg text{font-size-adjust:ic-width 1}
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 4 題　「紅通通」後面兩個字一樣，是疊字語詞。下面哪一個語詞也是這樣組成的？</p>
+      <p class="q-stem"><span class="q-no">第 4 題</span>「紅通通」後面兩個字一樣，是疊字語詞。下面哪一個語詞也是這樣組成的？</p>
       <div class="q-options">
         <button class="q-opt">高高興興</button>
         <button class="q-opt" data-correct>亮晶晶</button>
@@ -2114,8 +2129,8 @@ svg text{font-size-adjust:ic-width 1}
 
   <div class="q-block">
     <div class="quiz" data-quiz data-mode="single">
-      <p class="q-stem">第 5 題　讀完一首詩，要用一句話說出它的「大意」。下面哪一種說法最好？</p>
-      <div class="q-options">
+      <p class="q-stem"><span class="q-no">第 5 題</span>讀完一首詩，要用一句話說出它的「大意」。下面哪一種說法最好？</p>
+      <div class="q-options one">
         <button class="q-opt">把整首詩從頭到尾背一遍</button>
         <button class="q-opt">數一數這首詩總共有幾行</button>
         <button class="q-opt" data-correct>說出誰、在哪裡、做了什麼、結果怎樣</button>

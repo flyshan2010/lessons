@@ -2288,6 +2288,67 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 svg text{font-size-adjust:ic-width 1}
 .slide{text-wrap:pretty}.slide.sb-cover .section-divider>*,.slide figure *,.sb-cap,.lab{text-wrap:balance}
 </style>
+<style id="readable">/* 楷體放大 120% 後行距跟著放寬（老師 2026-12-24） */
+.slide .q-stem{line-height:1.7}
+.slide .q-opt{font-size:var(--t3);line-height:1.45;text-wrap:balance}
+/* 拖曳配對：字級與選擇題相同（題目、字卡都是 t3），字卡排上方、一題一橫列 */
+.slide .drag-match{grid-template-columns:minmax(0,1fr);gap:var(--s4);align-content:start}
+.slide .drag-match .pool{gap:var(--s3)}
+.slide .drag-match .chip{font-size:var(--t3);line-height:1.45;padding:10px var(--s4)}
+.slide .drag-match .zones{display:flex;flex-direction:column;gap:var(--s3)}
+.slide .drag-match .zone{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s4);border:var(--line-mid) solid var(--line);background:var(--surface)}
+.slide .drag-match .zone>.zone-head{font-size:var(--t3);font-weight:400;line-height:1.5;letter-spacing:.03em}
+.slide .drag-match .zone>.drop{flex:0 0 300px;min-height:84px;align-items:center;justify-content:center;border:var(--line-bold) dashed var(--line);border-radius:var(--r-md)}
+@media (max-width:768px){.slide .drag-match .zone{flex-direction:column;align-items:stretch}.slide .drag-match .zone>.drop{flex:none}}
+/* 字級四階：頁標題 47／學生要讀的內容 38（t3）／輔助說明與按鈕 30（t4）／頁籤小標 24（t5） */
+.slide .q-stem{font-weight:400}
+.slide .takeaway-band>.text{line-height:1.5}
+.slide .hint,.slide .zf-say,.slide .decision,.slide .key{line-height:1.6}
+.slide .flow-steps>.step>.body,.slide .compare-pair>.side>.item,.slide .action-list>.item,.slide .task-card>.facts>.fact,.slide .concept-card>.body,.slide .vocab-card>.mean{font-size:var(--t3);line-height:1.6}
+.slide .flow-steps>.step>.body{color:var(--ink)}
+.slide .flow-steps>.step>.head,.slide .concept-card>.head,.slide .compare-pair>.side>.head{color:var(--accent)}
+.slide .action-list>.item{padding:10px var(--s3)}
+.slide .action-list>.item,.slide .compare-pair>.side>.item,.slide .takeaway-band>.text,.slide .q-stem,.slide .q-opt{word-break:keep-all;overflow-wrap:anywhere}
+.slide .xj-grid.sm .xj{--gz:104px;padding:14px 12px}
+.slide .xj-grid.sm .xj-row{gap:8px}
+.slide[data-slide-id="c3"] .paper-note{padding-top:10px;padding-bottom:10px}
+.slide .task-card>.facts>.fact>.k,.slide .vocab-card>.example{font-size:var(--t4);line-height:1.6}
+.slide .vocab-card>.example{color:var(--ink)}
+.slide .pt-cell{font-size:var(--t3);line-height:1.4}
+.slide .pt-tip,.slide .xj-band{font-size:var(--t3);line-height:1.45}
+.slide .xj-band{padding:8px 12px;font-weight:400}
+.slide .zf-head{font-size:var(--t3)}
+.slide .zf-c i{font-size:24px}
+.slide .xj-grid .xj-row .t,.slide .xj-grid .xj-row .t .w{font-size:var(--t4);line-height:1.5}
+.slide .face.back{font-size:var(--t3);line-height:1.5}
+.slide .concept-grid:has(>.concept-card){gap:16px}
+.slide .concept-grid>.concept-card{padding:var(--s3) 14px var(--s3) 18px}
+.slide .misconception>:is(.wrong-side,.right-side)>.text{font-size:var(--t3);line-height:1.5}
+.slide[data-slide-id="cover"] .hint{font-size:var(--t4)}
+.slide[data-slide-id="p3"] .paper-note,.slide[data-slide-id="b3"] .paper-note{padding-top:10px;padding-bottom:10px}
+/* 生字卡：字在左、部首與語詞在右，下面的說明、例句、形近字放到 30 */
+@media (min-width:1025px){
+.slide .unit{white-space:nowrap}
+.slide .pt.dense[style*="180px 480px"]{grid-template-columns:210px 450px minmax(0,1fr)!important}
+.slide .pt-cell{white-space:nowrap}
+.slide .concept-grid:has(>.flip-card){grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide .misconception:has(>.wrong-side){grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr)}
+.slide .zc-grid{grid-template-rows:repeat(5,auto) minmax(0,1fr)}
+.slide .zc-grid .zc{--gw:176px;grid-template-columns:var(--gw) minmax(0,1fr);column-gap:14px;align-items:start}
+.slide .zc-grid.n4 .zc{--gw:136px;column-gap:10px}
+.slide .zc>.zc-top{grid-row:1/3;grid-column:1;width:var(--gw);height:var(--gw);container-type:normal}
+.slide .zc>.zc-top .gz{width:var(--gw);height:var(--gw);max-height:none;flex:none}
+.slide .zc>.zc-top .zc-zy{display:none}
+.slide .zc>.zc-meta{grid-row:1;grid-column:2;justify-content:flex-start;gap:4px 10px}
+.slide .zc>.zc-wd{grid-row:2;grid-column:2;justify-content:flex-start;align-content:flex-start}
+.slide .zc>.zc-bsy{grid-row:3;grid-column:1/-1;text-align:left;color:var(--ink)}
+.slide .zc>.zc-ex{grid-row:4;grid-column:1/-1;color:var(--ink)}
+.slide .zc>.zc-ext{grid-row:5;grid-column:1/-1}
+}
+.slide .zc-meta,.slide .zc-bsy,.slide .zc-ex,.slide .zc-ext,.slide .zc-grid .zc-wd span{font-size:var(--t4);line-height:1.5}
+.slide .zc-grid.n4 .zc-wd span{line-height:1.35}
+.slide:has(.zc-grid) .takeaway-band>*{font-size:var(--t4)}
+</style>
 </head>
 <body>
 <main class="deck" aria-label="複習速記｜整合複習 · 四下國語 國L1-1">
@@ -2343,19 +2404,19 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="family-map" aria-labelledby="family-map-t" hidden>
       <div class="page-head"><span class="label">國L1-1 · 複習 4（上）</span><h2 id="family-map-t" class="title">形近字：看部首就分得開</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><span><b>喚</b>（口・呼喚）／<b>換</b>（手・交換）／<b>煥</b>（火・煥然一新）／<b>渙</b>（水・渙散）</span></div>
-        <div class="item" data-reveal><span><b>苗</b>（艸・樹苗）／<b>描</b>（手・描寫）／<b>笛</b>（竹・笛子）</span></div>
-        <div class="item" data-reveal><span><b>季</b>（子・四季）／<b>秀</b>（禾・秀氣）／<b>委</b>（女・委託）</span></div>
-        <div class="item" data-reveal><span><b>燦</b>（火・燦爛）／<b>璨</b>（玉・璀璨）</span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>喚</b>（口・呼喚）／</span><span class="unit"><b>換</b>（手・交換）／</span><span class="unit"><b>煥</b>（火・煥然一新）／</span><span class="unit"><b>渙</b>（水・渙散）</span></span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>苗</b>（艸・樹苗）／</span><span class="unit"><b>描</b>（手・描寫）／</span><span class="unit"><b>笛</b>（竹・笛子）</span></span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>季</b>（子・四季）／</span><span class="unit"><b>秀</b>（禾・秀氣）／</span><span class="unit"><b>委</b>（女・委託）</span></span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>燦</b>（火・燦爛）／</span><span class="unit"><b>璨</b>（玉・璀璨）</span></span></div>
       </div>
     </section>
 
     <section class="slide" data-slide-id="family-map2" aria-labelledby="family-map2-t" hidden>
       <div class="page-head"><span class="label">國L1-1 · 複習 4（下）</span><h2 id="family-map2-t" class="title">形近字：看部首就分得開</h2></div>
       <div class="action-list">
-        <div class="item" data-reveal><span><b>昂</b>（日・昂貴）／<b>仰</b>（人・仰望）／<b>迎</b>（辵・迎接）／<b>抑</b>（手・抑制）</span></div>
-        <div class="item" data-reveal><span><b>赳</b>（走・雄赳赳）／<b>糾</b>（糸・糾正）／<b>叫</b>（口・叫喊）／<b>收</b>（攴・收成）</span></div>
-        <div class="item" data-reveal><span><b>雄</b>（隹・英雄）／<b>維</b>（糸・維持）／<b>稚</b>（禾・幼稚）</span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>昂</b>（日・昂貴）／</span><span class="unit"><b>仰</b>（人・仰望）／</span><span class="unit"><b>迎</b>（辵・迎接）／</span><span class="unit"><b>抑</b>（手・抑制）</span></span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>赳</b>（走・雄赳赳）／</span><span class="unit"><b>糾</b>（糸・糾正）／</span><span class="unit"><b>叫</b>（口・叫喊）／</span><span class="unit"><b>收</b>（攴・收成）</span></span></div>
+        <div class="item" data-reveal><span><span class="unit"><b>雄</b>（隹・英雄）／</span><span class="unit"><b>維</b>（糸・維持）／</span><span class="unit"><b>稚</b>（禾・幼稚）</span></span></div>
       </div>
     </section>
 
