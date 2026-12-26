@@ -2604,7 +2604,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="height" hidden>
       <div class="page-head"><span class="label">10-3 報讀折線圖</span><h2 class="title">妹妹從出生到 7 歲的身高</h2></div>
-      <figure class="chartbox" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "height": 420, "readout": true, "width": 1160}</script></figure>
+      <figure class="chartbox" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "height": 456, "readout": true, "width": 1160, "svgH": 456}</script></figure>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">身高都超過 45 公分 → 45 以下用<b>省略符號</b>折起來。</span></div>
     </section>
 
@@ -2787,7 +2787,7 @@ svg text{font-size-adjust:ic-width 1}
       const W = cfg.width || 1160, H = cfg.height || 540;
       const F = box.closest('.ck-duo') ? 40 : 37, emOf = (s) => [...String(s)].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
       const nC = cfg.categories.length;
-      const mL = horiz ? Math.ceil(Math.max(...cfg.categories.map(emOf)) * F) + 44 : Math.ceil(String(cfg.max).length * F * 0.6) + 26, mT = 74;
+      const mL = horiz ? Math.ceil(Math.max(...cfg.categories.map(emOf)) * F) + 44 : Math.ceil(String(cfg.max).length * F * 0.6) + 26, mT = 68;
       // 直式：右側軸名字多就加寬右邊界，免得貼到最後一個類別；橫式：軸名在刻度下一列，加高下邊界免得壓到標題
       // 2026-12-26：軸名放右邊會擠到類別名時，改放到右下角（與標題同一列）；類別名放不下就分行，不縮字
       const mRight = Math.max(60, emOf(cfg.xLabel || '') * F + 34);
@@ -2805,7 +2805,7 @@ svg text{font-size-adjust:ic-width 1}
         return Array.from({ length: n }, (_, j) => ch.slice(j * k, j * k + k).join(''));
       };
       const catLines = cfg.categories.map(splitCat), moreLines = Math.max(...catLines.map(l => l.length)) - 1;
-      const mB = (horiz && cfg.xLabel ? 158 : 118) + moreLines * F * 1.05 + (cfg.titleLines ? 42 : 0);
+      const mB = (horiz && cfg.xLabel ? 158 : 112) + moreLines * F * 1.05 + (cfg.titleLines ? 42 : 0);
       const pW = W - mL - mR, pH = H - mT - mB;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ck-svg', role: 'img' });
       svg.setAttribute('aria-label', cfg.title || '統計圖');
@@ -2818,7 +2818,7 @@ svg text{font-size-adjust:ic-width 1}
       const minor = major / minorPer;
       const pos = (v) => (v - base) / (max - base);           // 0..1
       /* 省略符號（課本樣式）：底部留一段放 0、一大格與雙波浪帶，省略起點以上照比例畫 */
-      const Z = (state.breakOn && !horiz) ? 82 : 0;
+      const Z = (state.breakOn && !horiz) ? 90 : 0;
       const pH2 = pH - Z;
       const yOf = (v) => mT + pH2 - pos(v) * pH2;
       const xOf = (v) => mL + pos(v) * pW;
@@ -2827,7 +2827,8 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 30) / ((horiz ? pW : pH2) * major / (max - base))));
+      const labNeed = (horiz ? 80 : 42) / ((horiz ? pW : pH2) * major / (max - base));
+      const labStep = [1, 2, 5, 10, 20].find(k => k >= labNeed - 1e-6) || Math.ceil(labNeed);
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
         const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
@@ -2852,7 +2853,7 @@ svg text{font-size-adjust:ic-width 1}
           for (let y2 = mT; y2 < mT + pH; y2 += 24) d += `M ${mL} ${y2} q 8 6 16 0 q 8 -6 16 0 `;
           svg.appendChild(el('path', { d, class: 'ck-break' }));
         } else {
-          const yM = y - 38;
+          const yM = y - 44;
           svg.appendChild(el('line', { x1: mL, y1: yM, x2: mL + pW, y2: yM, class: 'ck-grid major' }));
           svg.appendChild(el('text', { x: mL - 18, y: y + 13, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
           if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
