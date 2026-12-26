@@ -2175,7 +2175,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .chartbox.is-ok { border-color:var(--correct); }
 .chartbox.is-no { border-color:var(--wrong); }
 .ck-stage { overflow-x:auto; }
-.ck-svg { display:block; width:100%; min-width:900px; height:auto; }
+.ck-svg { display:block; width:100%; min-width:860px; height:auto; }
 .ck-grid { stroke:var(--line); stroke-width:1; opacity:.55; }
 .ck-grid.major { stroke-width:2; opacity:.9; }
 .ck-axis { stroke:var(--ink); stroke-width:3; }
@@ -2188,10 +2188,10 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .ck-line { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:round; }
 .ck-dot { stroke:var(--bg); stroke-width:3; }
 .ck-dot.is-hot { cursor:pointer; }
-.ck-tick, .ck-cat { font-size:34px; fill:var(--ink); font-weight:600; }
-.ck-axname { font-size:32px; fill:var(--muted); }
-.ck-val { font-size:34px; font-weight:800; fill:var(--accent); }
-.ck-title { font-size:34px; font-weight:700; fill:var(--ink); }
+.ck-tick, .ck-cat { font-size:37px; fill:var(--ink); font-weight:600; }
+.ck-axname { font-size:37px; fill:var(--muted); }
+.ck-val { font-size:38px; font-weight:800; fill:var(--accent); }
+.ck-title { font-size:38px; font-weight:700; fill:var(--ink); }
 .ck-tools { display:flex; gap:var(--s2); flex-wrap:wrap; margin-top:var(--s2); }
 .ck-say { margin:var(--s2) 0 0; font-size:var(--t5); color:var(--ink); min-height:1.6em; }
 @media (hover:none) { .ck-bar.is-hot:hover { opacity:1; } }
@@ -2524,12 +2524,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="intro" hidden>
       <div class="page-head"><span class="label">10-3 報讀折線圖</span><h2 class="title">阿里山這一天的氣溫</h2></div>
-      <figure class="chartbox" data-chart><script type="application/json">
-      {"type":"line","title":"阿里山 6 月 15 日 8 時到 17 時氣溫折線圖","xLabel":"時刻","yLabel":"氣溫（度）","yUnit":"度",
-       "categories":["8時","9時","10時","11時","12時","13時","14時","15時","16時","17時"],
-       "series":[{"values":[19,20,21,21,23,20,19,18,18,17]}],
-       "major":5,"minorPer":5,"max":25,"height":420,"readout":true}
-      </script></figure>
+      <figure class="chartbox" data-chart><script type="application/json">{"type": "line", "title": "阿里山 6 月 15 日 8 時到 17 時氣溫折線圖", "xLabel": "時刻", "yLabel": "氣溫（度）", "yUnit": "度", "categories": ["8時", "9時", "10時", "11時", "12時", "13時", "14時", "15時", "16時", "17時"], "series": [{"values": [19, 20, 21, 21, 23, 20, 19, 18, 18, 17]}], "major": 5, "minorPer": 5, "max": 25, "height": 420, "readout": true, "width": 1160}</script></figure>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">用直線把相鄰的點連起來，就叫做<b>折線圖</b>。點一下可以看度數。</span></div>
     </section>
 
@@ -2567,12 +2562,7 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide opt-fit" data-slide-id="cp1" data-phase="learn" data-cp="C1" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數L10-3" data-cp-kp="報讀折線圖" data-cp-hash="c79360" aria-labelledby="cp1-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 1</span> 數L10-3 · 報讀折線圖</span><h2 id="cp1-t" class="title">哪兩個時刻之間下降最多？</h2></div>
       <div class="qsplit">
-      <figure class="chartbox sm" data-chart><script type="application/json">
-      {"type":"line","title":"阿里山 6 月 15 日 8 時到 17 時氣溫折線圖","xLabel":"時刻","yLabel":"氣溫（度）","yUnit":"度",
-       "categories":["8時","9時","10時","11時","12時","13時","14時","15時","16時","17時"],
-       "series":[{"values":[19,20,21,21,23,20,19,18,18,17]}],
-       "major":5,"minorPer":5,"max":25,"width":900,"height":430,"readout":true}
-      </script></figure>
+      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "line", "title": "阿里山 6 月 15 日 8 時到 17 時氣溫折線圖", "xLabel": "時刻", "yLabel": "氣溫（度）", "yUnit": "度", "categories": ["8時", "9時", "10時", "11時", "12時", "13時", "14時", "15時", "16時", "17時"], "series": [{"values": [19, 20, 21, 21, 23, 20, 19, 18, 18, 17]}], "major": 5, "minorPer": 5, "max": 25, "width": 812, "height": 480, "readout": true}</script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">氣溫：12 時 23 度、13 時 20 度、14 時 19 度、15 時 18 度。</p>
         <div class="q-options abcd">
@@ -2614,12 +2604,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="height" hidden>
       <div class="page-head"><span class="label">10-3 報讀折線圖</span><h2 class="title">妹妹從出生到 7 歲的身高</h2></div>
-      <figure class="chartbox" data-chart><script type="application/json">
-      {"type":"line","title":"妹妹從出生到 7 歲的身高折線圖","xLabel":"年齡","yLabel":"身高（公分）","yUnit":"公分",
-       "categories":["0歲","1歲","2歲","3歲","4歲","5歲","6歲","7歲"],
-       "series":[{"values":[48,75,90,96,103,110,117,125]}],
-       "major":10,"minorPer":10,"max":130,"breakAt":45,"height":420,"readout":true}
-      </script></figure>
+      <figure class="chartbox" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "height": 420, "readout": true, "width": 1160}</script></figure>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-check"></use></svg></span><span class="text">身高都超過 45 公分 → 45 以下用<b>省略符號</b>折起來。</span></div>
     </section>
 
@@ -2636,12 +2621,7 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide opt-fit" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數L10-3" data-cp-kp="報讀折線圖" data-cp-hash="8fca16" aria-labelledby="cp2-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 2</span> 數L10-3 · 報讀折線圖</span><h2 id="cp2-t" class="title">3 歲半大約幾公分？</h2></div>
       <div class="qsplit">
-      <figure class="chartbox sm" data-chart><script type="application/json">
-      {"type":"line","title":"妹妹從出生到 7 歲的身高折線圖","xLabel":"年齡","yLabel":"身高（公分）","yUnit":"公分",
-       "categories":["0歲","1歲","2歲","3歲","4歲","5歲","6歲","7歲"],
-       "series":[{"values":[48,75,90,96,103,110,117,125]}],
-       "major":10,"minorPer":10,"max":130,"breakAt":45,"width":900,"height":430,"readout":true}
-      </script></figure>
+      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "width": 812, "height": 490, "readout": true}</script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">3 歲是 96 公分、4 歲是 103 公分。3 歲 6 個月大約是——</p>
         <div class="q-options abcd two">
@@ -2665,28 +2645,14 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="multi" hidden>
       <div class="page-head"><span class="label">10-3 報讀折線圖</span><h2 class="title">三條折線放同一張圖</h2><span class="step">黑面琵鷺普查</span></div>
-      <figure class="chartbox" data-chart><script type="application/json">
-      {"type":"line","title":"民國 105 年到 109 年三縣市黑面琵鷺普查數量折線圖","xLabel":"年分","yLabel":"數量（隻）","yUnit":"隻",
-       "categories":["105年","106年","107年","108年","109年"],
-       "series":[{"name":"臺南市","values":[1528,1810,1265,1572,1839]},
-                 {"name":"嘉義縣","values":[305,513,559,488,550]},
-                 {"name":"高雄市","values":[186,247,257,245,241]}],
-       "major":500,"minorPer":5,"max":2000,"height":420,"readout":true}
-      </script></figure>
+      <figure class="chartbox" data-chart><script type="application/json">{"type": "line", "title": "民國 105 年到 109 年三縣市黑面琵鷺普查數量折線圖", "xLabel": "年分", "yLabel": "數量（隻）", "yUnit": "隻", "categories": ["105年", "106年", "107年", "108年", "109年"], "series": [{"name": "臺南市", "values": [1528, 1810, 1265, 1572, 1839]}, {"name": "嘉義縣", "values": [305, 513, 559, 488, 550]}, {"name": "高雄市", "values": [186, 247, 257, 245, 241]}], "major": 500, "minorPer": 5, "max": 2000, "height": 420, "readout": true, "width": 1160}</script></figure>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-bulb"></use></svg></span><span class="text">兩條折線<b>靠得越近</b>，表示兩地的數量越接近。</span></div>
     </section>
 
     <section class="slide" data-slide-id="cp3" data-phase="learn" data-cp="C3" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數L10-3" data-cp-kp="報讀折線圖" data-cp-hash="374596" aria-labelledby="cp3-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 3</span> 數L10-3 · 報讀折線圖</span><h2 id="cp3-t" class="title">哪一個縣市變化最大？</h2></div>
       <div class="qsplit">
-      <figure class="chartbox sm" data-chart><script type="application/json">
-      {"type":"line","title":"民國 105 年到 109 年三縣市黑面琵鷺普查數量折線圖","xLabel":"年分","yLabel":"數量（隻）","yUnit":"隻",
-       "categories":["105年","106年","107年","108年","109年"],
-       "series":[{"name":"臺南市","values":[1528,1810,1265,1572,1839]},
-                 {"name":"嘉義縣","values":[305,513,559,488,550]},
-                 {"name":"高雄市","values":[186,247,257,245,241]}],
-       "major":500,"minorPer":5,"max":2000,"width":900,"height":470,"readout":true}
-      </script></figure>
+      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "line", "title": "民國 105 年到 109 年三縣市黑面琵鷺普查數量折線圖", "xLabel": "年分", "yLabel": "數量（隻）", "yUnit": "隻", "categories": ["105年", "106年", "107年", "108年", "109年"], "series": [{"name": "臺南市", "values": [1528, 1810, 1265, 1572, 1839]}, {"name": "嘉義縣", "values": [305, 513, 559, 488, 550]}, {"name": "高雄市", "values": [186, 247, 257, 245, 241]}], "major": 500, "minorPer": 5, "max": 2000, "width": 812, "height": 482, "readout": true, "titleLines": ["民國 105 年到 109 年", "三縣市黑面琵鷺普查數量折線圖"]}</script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">看三條折線的陡緩程度。</p>
         <div class="q-options abcd two">
@@ -2819,13 +2785,31 @@ svg text{font-size-adjust:ic-width 1}
       stage.textContent = '';
       const horiz = cfg.type === 'hbar';
       const W = cfg.width || 1160, H = cfg.height || 540;
-      const mL = horiz ? 250 : 150, mT = 74;
+      const F = box.closest('.ck-duo') ? 40 : 37, emOf = (s) => [...String(s)].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+      const nC = cfg.categories.length;
+      const mL = horiz ? Math.ceil(Math.max(...cfg.categories.map(emOf)) * F) + 44 : Math.ceil(String(cfg.max).length * F * 0.6) + 26, mT = 74;
       // 直式：右側軸名字多就加寬右邊界，免得貼到最後一個類別；橫式：軸名在刻度下一列，加高下邊界免得壓到標題
-      const mR = horiz ? 120 : Math.max(120, [...(cfg.xLabel || '')].length * 34 + 28);
-      const mB = horiz && cfg.xLabel ? 170 : 130;
+      // 2026-12-26：軸名放右邊會擠到類別名時，改放到右下角（與標題同一列）；類別名放不下就分行，不縮字
+      const mRight = Math.max(60, emOf(cfg.xLabel || '') * F + 34);
+      const xBelow = !horiz && !!cfg.xLabel && (W - mL - mRight) / nC * 0.97 < Math.max(...cfg.categories.map(emOf)) * F;
+      const mR = horiz ? 60 : xBelow ? 14 : mRight;
+      const slotW = (W - mL - mR) / nC * 0.97;
+      const splitCat = (c, i) => {
+        if (horiz) return [String(c)];
+        if ((cfg.catLabels || [])[i]) return String(cfg.catLabels[i]).split('\n');
+        const s = String(c);
+        if (emOf(s) * F <= slotW) return [s];
+        const m = s.match(/^(\d+)(\D+)$/);
+        if (m) return [m[1], m[2]];
+        const ch = [...s], per = Math.max(1, Math.floor(slotW / F)), n = Math.ceil(ch.length / per), k = Math.ceil(ch.length / n);
+        return Array.from({ length: n }, (_, j) => ch.slice(j * k, j * k + k).join(''));
+      };
+      const catLines = cfg.categories.map(splitCat), moreLines = Math.max(...catLines.map(l => l.length)) - 1;
+      const mB = (horiz && cfg.xLabel ? 158 : 118) + moreLines * F * 1.05 + (cfg.titleLines ? 42 : 0);
       const pW = W - mL - mR, pH = H - mT - mB;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ck-svg', role: 'img' });
       svg.setAttribute('aria-label', cfg.title || '統計圖');
+      if (cfg.svgH && box.closest('.deck')) svg.style.height = cfg.svgH + 'px';
 
       const base = state.breakOn ? cfg.breakAt : 0;
       const max = cfg.max;
@@ -2843,7 +2827,7 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH2) * major / (max - base))));
+      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 30) / ((horiz ? pW : pH2) * major / (max - base))));
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
         const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
@@ -2852,7 +2836,7 @@ svg text{font-size-adjust:ic-width 1}
           if (showLab) svg.appendChild(el('text', { x: xOf(v), y: mT + pH + 42, class: 'ck-tick', 'text-anchor': 'middle' }, String(v)));
         } else {
           svg.appendChild(el('line', { x1: mL, y1: yOf(v), x2: mL + pW, y2: yOf(v), class: isMajor ? 'ck-grid major' : 'ck-grid' }));
-          if (showLab) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
+          if (showLab) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
         }
       });
 
@@ -2870,11 +2854,11 @@ svg text{font-size-adjust:ic-width 1}
         } else {
           const yM = y - 38;
           svg.appendChild(el('line', { x1: mL, y1: yM, x2: mL + pW, y2: yM, class: 'ck-grid major' }));
-          svg.appendChild(el('text', { x: mL - 18, y: y + 10, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
-          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
+          svg.appendChild(el('text', { x: mL - 18, y: y + 13, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
         }
       } else if (!horiz) {
-        svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
+        svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
       }
 
       /* ── 資料 ── */
@@ -2991,8 +2975,13 @@ svg text{font-size-adjust:ic-width 1}
 
       /* ── 類別標籤與軸名 ── */
       cats.forEach((c, i) => {
-        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.7 }, c));
-        else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.9 }, c));
+        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 13, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.9 }, c));
+        else {
+          const lines = catLines[i], cx = mL + slot * (i + 0.5);
+          const t = el('text', { x: cx, y: mT + pH + 42, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.99 }, lines.length > 1 ? null : lines[0]);
+          if (lines.length > 1) lines.forEach((ln, k) => t.appendChild(el('tspan', { x: cx, dy: k ? '1.05em' : 0 }, ln)));
+          svg.appendChild(t);
+        }
       });
       /* 省略符號的雙波浪帶：畫在資料之後，白底蓋過長條、格線與縱軸 */
       if (Z) {
@@ -3003,14 +2992,14 @@ svg text{font-size-adjust:ic-width 1}
         svg.appendChild(el('path', { d: w1, class: 'ck-break' }));
         svg.appendChild(el('path', { d: w2, class: 'ck-break' }));
       }
-      if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: mT + pH + (horiz ? 92 : 50), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
+      if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: xBelow ? H - 18 : mT + pH + (horiz ? 86 : 42), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
       if (cfg.yLabel) svg.appendChild(el('text', { x: 16, y: 40, class: 'ck-axname', 'text-anchor': 'start' }, cfg.yLabel));
 
       /* ── 圖例 ── */
       if (series.length > 1) {
-        const lx = mL + pW - series.length * 210;
+        const lw = Math.max(...series.map(s => emOf(s.name || ''))) * F + 66, lx = W - 12 - series.length * lw;
         series.forEach((s, si) => {
-          const x = lx + si * 210, y = 40;
+          const x = lx + si * lw, y = 40;
           const color = s.color || PALETTE[si % PALETTE.length];
           if (cfg.type === 'line') {
             // 圖例畫成線段樣本，看得出是實線還是虛線
@@ -3024,13 +3013,16 @@ svg text{font-size-adjust:ic-width 1}
       }
 
       /* ── 標題（課本規範：畫在圖的下方） ── */
-      if (cfg.title) svg.appendChild(el('text', { x: W / 2, y: H - 22, class: 'ck-title', 'text-anchor': 'middle' }, cfg.title));
+      const tW = emOf(cfg.titleLines ? cfg.titleLines[1] : cfg.title || '') * (F + 1), tL = xBelow && W / 2 + tW / 2 > W - 30 - emOf(cfg.xLabel) * F;
+      if (cfg.title) svg.appendChild(el('text', { x: tL ? 8 : W / 2, y: H - 18, class: 'ck-title', 'text-anchor': tL ? 'start' : 'middle', style: tL ? 'font-size:36px' : null }, cfg.titleLines ? cfg.titleLines[1] : cfg.title));
+      if (cfg.titleLines) svg.appendChild(el('text', { x: W / 2, y: H - 60, class: 'ck-title', 'text-anchor': 'middle' }, cfg.titleLines[0]));
 
       stage.appendChild(svg);
       // 類別名比格子寬就縮字，避免相鄰標籤互疊（中文字以 1 字身估寬，英數 0.6；頁面隱藏時也量得到）
       svg.querySelectorAll('.ck-cat[data-fit]').forEach(t => {
         const fs = parseFloat(getComputedStyle(t).fontSize) || 34, max = +t.dataset.fit;
-        const em = [...t.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+        const ls = t.querySelector('tspan') ? [...t.querySelectorAll('tspan')].map(x => x.textContent) : [t.textContent];
+        const em = Math.max(...ls.map(emOf));
         let f = Math.min(fs, max / em);
         if (t.dataset.fith) f = Math.min(f, +t.dataset.fith);
         if (f < fs) t.style.fontSize = f.toFixed(1) + 'px';

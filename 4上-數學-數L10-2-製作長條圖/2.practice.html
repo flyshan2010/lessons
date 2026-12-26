@@ -2175,7 +2175,7 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .chartbox.is-ok { border-color:var(--correct); }
 .chartbox.is-no { border-color:var(--wrong); }
 .ck-stage { overflow-x:auto; }
-.ck-svg { display:block; width:100%; min-width:900px; height:auto; }
+.ck-svg { display:block; width:100%; min-width:860px; height:auto; }
 .ck-grid { stroke:var(--line); stroke-width:1; opacity:.55; }
 .ck-grid.major { stroke-width:2; opacity:.9; }
 .ck-axis { stroke:var(--ink); stroke-width:3; }
@@ -2188,10 +2188,10 @@ html, body { overflow: auto; height: auto; background: var(--bg); }
 .ck-line { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:round; }
 .ck-dot { stroke:var(--bg); stroke-width:3; }
 .ck-dot.is-hot { cursor:pointer; }
-.ck-tick, .ck-cat { font-size:34px; fill:var(--ink); font-weight:600; }
-.ck-axname { font-size:32px; fill:var(--muted); }
-.ck-val { font-size:34px; font-weight:800; fill:var(--accent); }
-.ck-title { font-size:34px; font-weight:700; fill:var(--ink); }
+.ck-tick, .ck-cat { font-size:37px; fill:var(--ink); font-weight:600; }
+.ck-axname { font-size:37px; fill:var(--muted); }
+.ck-val { font-size:38px; font-weight:800; fill:var(--accent); }
+.ck-title { font-size:38px; font-weight:700; fill:var(--ink); }
 .ck-tools { display:flex; gap:var(--s2); flex-wrap:wrap; margin-top:var(--s2); }
 .ck-say { margin:var(--s2) 0 0; font-size:var(--t5); color:var(--ink); min-height:1.6em; }
 @media (hover:none) { .ck-bar.is-hot:hover { opacity:1; } }
@@ -2355,11 +2355,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-slide-id="b2" hidden>
       <div class="page-head"><span class="label">10-2 製作長條圖</span><h2 class="title">把長條畫上去</h2><span class="step">基礎題 · 2</span></div>
-      <figure class="chartbox ctrl" data-chart><script type="application/json">
-      {"type":"bar","title":"四年甲班學生喜歡的水果種類調查長條圖","xLabel":"水果","yLabel":"票數（票）","yUnit":"票",
-       "categories":["橘子","蘋果","香蕉","西瓜"],"series":[{"values":[0,0,0,0]}],
-       "major":5,"minorPer":5,"max":16,"height":420,"draw":true,"answer":[6,9,11,15],"controls":["clear","check"]}
-      </script></figure>
+      <figure class="chartbox ctrl" data-chart><script type="application/json">{"type": "bar", "title": "四年甲班學生喜歡的水果種類調查長條圖", "xLabel": "水果", "yLabel": "票數（票）", "yUnit": "票", "categories": ["橘子", "蘋果", "香蕉", "西瓜"], "series": [{"values": [0, 0, 0, 0]}], "major": 5, "minorPer": 5, "max": 16, "height": 382, "draw": true, "answer": [6, 9, 11, 15], "controls": ["clear", "check"], "width": 1160, "svgH": 382}</script></figure>
       <div class="paper-note"><svg class="ico"><use href="#ico-bulb"></use></svg><div>橘子 6、蘋果 9、香蕉 11、西瓜 15 票。點格線畫，再按「對答案」。</div></div>
     </section>
 
@@ -2410,11 +2406,7 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="a3" hidden>
       <div class="page-head"><span class="label">10-2 製作長條圖</span><h2 class="title">看看這張有省略符號的圖</h2><span class="step">進階題 · 3</span></div>
       <div class="qsplit">
-      <figure class="chartbox sm" data-chart><script type="application/json">
-      {"type":"bar","title":"白雀國小各年級人數長條圖","xLabel":"年級","yLabel":"人數（人）","yUnit":"人",
-       "categories":["一","二","三","四","五","六"],"series":[{"values":[410,430,470,520,540,495]}],
-       "major":50,"minorPer":5,"max":550,"breakAt":400,"width":770,"height":420,"readout":true}
-      </script></figure>
+      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "bar", "title": "白雀國小各年級人數長條圖", "xLabel": "年級", "yLabel": "人數（人）", "yUnit": "人", "categories": ["一", "二", "三", "四", "五", "六"], "series": [{"values": [410, 430, 470, 520, 540, 495]}], "major": 50, "minorPer": 5, "max": 550, "breakAt": 400, "width": 812, "height": 443, "readout": true}</script></figure>
       <div class="quiz row-opts" data-quiz data-mode="single">
         <p class="q-stem">一大格 50 人、平分 5 小格。<br>一小格代表幾人？</p>
         <div class="q-options"><button class="q-opt">5 人</button><button class="q-opt" data-correct>10 人</button><button class="q-opt">50 人</button></div>
@@ -2438,14 +2430,8 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide" data-slide-id="c1" hidden>
       <div class="page-head"><span class="label">10-2 製作長條圖</span><h2 class="title">這兩張圖，資料一樣嗎？</h2><span class="step">挑戰題 · 1</span></div>
       <div class="ck-duo">
-        <figure class="chartbox" data-chart><script type="application/json">
-        {"type":"bar","title":"從 0 開始畫","xLabel":"","yLabel":"銷量（台）","yUnit":"台",
-         "categories":["甲牌","乙牌"],"series":[{"values":[520,500]}],"major":100,"minorPer":2,"max":600,"width":640,"height":400}
-        </script></figure>
-        <figure class="chartbox" data-chart><script type="application/json">
-        {"type":"bar","title":"省略 490 以下","xLabel":"","yLabel":"銷量（台）","yUnit":"台",
-         "categories":["甲牌","乙牌"],"series":[{"values":[520,500]}],"major":10,"minorPer":2,"max":530,"breakAt":490,"width":640,"height":400}
-        </script></figure>
+        <figure class="chartbox" data-chart><script type="application/json">{"type": "bar", "title": "從 0 開始畫", "xLabel": "", "yLabel": "銷量（台）", "yUnit": "台", "categories": ["甲牌", "乙牌"], "series": [{"values": [520, 500]}], "major": 100, "minorPer": 2, "max": 600, "width": 652, "height": 410}</script></figure>
+        <figure class="chartbox" data-chart><script type="application/json">{"type": "bar", "title": "省略 490 以下", "xLabel": "", "yLabel": "銷量（台）", "yUnit": "台", "categories": ["甲牌", "乙牌"], "series": [{"values": [520, 500]}], "major": 10, "minorPer": 2, "max": 530, "breakAt": 490, "width": 652, "height": 410}</script></figure>
       </div>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-warn"></use></svg></span><span class="text">資料完全一樣：甲 520、乙 500，只差 <b>20 台</b>。</span></div>
     </section>
@@ -2532,13 +2518,31 @@ svg text{font-size-adjust:ic-width 1}
       stage.textContent = '';
       const horiz = cfg.type === 'hbar';
       const W = cfg.width || 1160, H = cfg.height || 540;
-      const mL = horiz ? 250 : 150, mT = 74;
+      const F = box.closest('.ck-duo') ? 40 : 37, emOf = (s) => [...String(s)].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+      const nC = cfg.categories.length;
+      const mL = horiz ? Math.ceil(Math.max(...cfg.categories.map(emOf)) * F) + 44 : Math.ceil(String(cfg.max).length * F * 0.6) + 26, mT = 74;
       // 直式：右側軸名字多就加寬右邊界，免得貼到最後一個類別；橫式：軸名在刻度下一列，加高下邊界免得壓到標題
-      const mR = horiz ? 120 : Math.max(120, [...(cfg.xLabel || '')].length * 34 + 28);
-      const mB = horiz && cfg.xLabel ? 170 : 130;
+      // 2026-12-26：軸名放右邊會擠到類別名時，改放到右下角（與標題同一列）；類別名放不下就分行，不縮字
+      const mRight = Math.max(60, emOf(cfg.xLabel || '') * F + 34);
+      const xBelow = !horiz && !!cfg.xLabel && (W - mL - mRight) / nC * 0.97 < Math.max(...cfg.categories.map(emOf)) * F;
+      const mR = horiz ? 60 : xBelow ? 14 : mRight;
+      const slotW = (W - mL - mR) / nC * 0.97;
+      const splitCat = (c, i) => {
+        if (horiz) return [String(c)];
+        if ((cfg.catLabels || [])[i]) return String(cfg.catLabels[i]).split('\n');
+        const s = String(c);
+        if (emOf(s) * F <= slotW) return [s];
+        const m = s.match(/^(\d+)(\D+)$/);
+        if (m) return [m[1], m[2]];
+        const ch = [...s], per = Math.max(1, Math.floor(slotW / F)), n = Math.ceil(ch.length / per), k = Math.ceil(ch.length / n);
+        return Array.from({ length: n }, (_, j) => ch.slice(j * k, j * k + k).join(''));
+      };
+      const catLines = cfg.categories.map(splitCat), moreLines = Math.max(...catLines.map(l => l.length)) - 1;
+      const mB = (horiz && cfg.xLabel ? 158 : 118) + moreLines * F * 1.05 + (cfg.titleLines ? 42 : 0);
       const pW = W - mL - mR, pH = H - mT - mB;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ck-svg', role: 'img' });
       svg.setAttribute('aria-label', cfg.title || '統計圖');
+      if (cfg.svgH && box.closest('.deck')) svg.style.height = cfg.svgH + 'px';
 
       const base = state.breakOn ? cfg.breakAt : 0;
       const max = cfg.max;
@@ -2556,7 +2560,7 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 36) / ((horiz ? pW : pH2) * major / (max - base))));
+      const labStep = Math.max(1, Math.ceil((horiz ? 80 : 30) / ((horiz ? pW : pH2) * major / (max - base))));
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
         const showLab = isMajor && Math.round((v - base) / major) % labStep === 0;
@@ -2565,7 +2569,7 @@ svg text{font-size-adjust:ic-width 1}
           if (showLab) svg.appendChild(el('text', { x: xOf(v), y: mT + pH + 42, class: 'ck-tick', 'text-anchor': 'middle' }, String(v)));
         } else {
           svg.appendChild(el('line', { x1: mL, y1: yOf(v), x2: mL + pW, y2: yOf(v), class: isMajor ? 'ck-grid major' : 'ck-grid' }));
-          if (showLab) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
+          if (showLab) svg.appendChild(el('text', { x: mL - 18, y: yOf(v) + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(v)));
         }
       });
 
@@ -2583,11 +2587,11 @@ svg text{font-size-adjust:ic-width 1}
         } else {
           const yM = y - 38;
           svg.appendChild(el('line', { x1: mL, y1: yM, x2: mL + pW, y2: yM, class: 'ck-grid major' }));
-          svg.appendChild(el('text', { x: mL - 18, y: y + 10, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
-          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
+          svg.appendChild(el('text', { x: mL - 18, y: y + 13, class: 'ck-tick', 'text-anchor': 'end' }, '0'));
+          if (major < base) svg.appendChild(el('text', { x: mL - 18, y: yM + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(major)));
         }
       } else if (!horiz) {
-        svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 10, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
+        svg.appendChild(el('text', { x: mL - 18, y: mT + pH + 13, class: 'ck-tick', 'text-anchor': 'end' }, String(base)));
       }
 
       /* ── 資料 ── */
@@ -2704,8 +2708,13 @@ svg text{font-size-adjust:ic-width 1}
 
       /* ── 類別標籤與軸名 ── */
       cats.forEach((c, i) => {
-        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 10, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.7 }, c));
-        else svg.appendChild(el('text', { x: mL + slot * (i + 0.5), y: mT + pH + 46, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.9 }, c));
+        if (horiz) svg.appendChild(el('text', { x: mL - 24, y: mT + slot * (i + 0.5) + 13, class: 'ck-cat', 'text-anchor': 'end', 'data-fit': mL - 40, 'data-fith': slot * 0.9 }, c));
+        else {
+          const lines = catLines[i], cx = mL + slot * (i + 0.5);
+          const t = el('text', { x: cx, y: mT + pH + 42, class: 'ck-cat', 'text-anchor': 'middle', 'data-fit': slot * 0.99 }, lines.length > 1 ? null : lines[0]);
+          if (lines.length > 1) lines.forEach((ln, k) => t.appendChild(el('tspan', { x: cx, dy: k ? '1.05em' : 0 }, ln)));
+          svg.appendChild(t);
+        }
       });
       /* 省略符號的雙波浪帶：畫在資料之後，白底蓋過長條、格線與縱軸 */
       if (Z) {
@@ -2716,14 +2725,14 @@ svg text{font-size-adjust:ic-width 1}
         svg.appendChild(el('path', { d: w1, class: 'ck-break' }));
         svg.appendChild(el('path', { d: w2, class: 'ck-break' }));
       }
-      if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: mT + pH + (horiz ? 92 : 50), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
+      if (cfg.xLabel) svg.appendChild(el('text', { x: W - 16, y: xBelow ? H - 18 : mT + pH + (horiz ? 86 : 42), class: 'ck-axname', 'text-anchor': 'end' }, cfg.xLabel));
       if (cfg.yLabel) svg.appendChild(el('text', { x: 16, y: 40, class: 'ck-axname', 'text-anchor': 'start' }, cfg.yLabel));
 
       /* ── 圖例 ── */
       if (series.length > 1) {
-        const lx = mL + pW - series.length * 210;
+        const lw = Math.max(...series.map(s => emOf(s.name || ''))) * F + 66, lx = W - 12 - series.length * lw;
         series.forEach((s, si) => {
-          const x = lx + si * 210, y = 40;
+          const x = lx + si * lw, y = 40;
           const color = s.color || PALETTE[si % PALETTE.length];
           if (cfg.type === 'line') {
             // 圖例畫成線段樣本，看得出是實線還是虛線
@@ -2737,13 +2746,16 @@ svg text{font-size-adjust:ic-width 1}
       }
 
       /* ── 標題（課本規範：畫在圖的下方） ── */
-      if (cfg.title) svg.appendChild(el('text', { x: W / 2, y: H - 22, class: 'ck-title', 'text-anchor': 'middle' }, cfg.title));
+      const tW = emOf(cfg.titleLines ? cfg.titleLines[1] : cfg.title || '') * (F + 1), tL = xBelow && W / 2 + tW / 2 > W - 30 - emOf(cfg.xLabel) * F;
+      if (cfg.title) svg.appendChild(el('text', { x: tL ? 8 : W / 2, y: H - 18, class: 'ck-title', 'text-anchor': tL ? 'start' : 'middle', style: tL ? 'font-size:36px' : null }, cfg.titleLines ? cfg.titleLines[1] : cfg.title));
+      if (cfg.titleLines) svg.appendChild(el('text', { x: W / 2, y: H - 60, class: 'ck-title', 'text-anchor': 'middle' }, cfg.titleLines[0]));
 
       stage.appendChild(svg);
       // 類別名比格子寬就縮字，避免相鄰標籤互疊（中文字以 1 字身估寬，英數 0.6；頁面隱藏時也量得到）
       svg.querySelectorAll('.ck-cat[data-fit]').forEach(t => {
         const fs = parseFloat(getComputedStyle(t).fontSize) || 34, max = +t.dataset.fit;
-        const em = [...t.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+        const ls = t.querySelector('tspan') ? [...t.querySelectorAll('tspan')].map(x => x.textContent) : [t.textContent];
+        const em = Math.max(...ls.map(emOf));
         let f = Math.min(fs, max / em);
         if (t.dataset.fith) f = Math.min(f, +t.dataset.fith);
         if (f < fs) t.style.fontSize = f.toFixed(1) + 'px';
