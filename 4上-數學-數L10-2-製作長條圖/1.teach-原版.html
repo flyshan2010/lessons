@@ -2597,7 +2597,7 @@ svg text{font-size-adjust:ic-width 1}
 
     <section class="slide" data-phase="learn" data-slide-id="big" hidden>
       <div class="page-head"><span class="label">10-2 製作長條圖</span><h2 class="title">全部都超過 200 票</h2></div>
-      <figure class="chartbox" data-chart><script type="application/json">{"type": "bar", "title": "美福國小學生最愛校園角落得票數長條圖", "xLabel": "角落", "yLabel": "得票數（票）", "yUnit": "票", "categories": ["數學園", "操場", "球場", "視聽中心", "菜園"], "series": [{"values": [300, 240, 260, 280, 220]}], "major": 50, "minorPer": 5, "max": 300, "height": 442, "readout": true, "width": 1160, "svgH": 442}</script></figure>
+      <figure class="chartbox" data-chart><script type="application/json">{"type": "bar", "title": "美福國小學生最愛校園角落得票數長條圖", "xLabel": "角落", "yLabel": "得票數（票）", "yUnit": "票", "categories": ["數學園", "操場", "球場", "視聽中心", "菜園"], "series": [{"values": [300, 240, 260, 280, 220]}], "major": 50, "minorPer": 5, "max": 300, "height": 420, "readout": true, "width": 1160, "svgH": 420}</script></figure>
       <div class="takeaway-band" data-reveal><span class="icon"><svg class="ico"><use href="#ico-question"></use></svg></span><span class="text">從 0 畫到 300，<b>下面一大段每一條都一樣</b>，很浪費也看不出差別。</span></div>
     </section>
 
@@ -2800,7 +2800,7 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labNeed = (horiz ? 80 : 42) / ((horiz ? pW : pH2) * major / (max - base));
+      const labNeed = (horiz ? 80 : 39.5) / ((horiz ? pW : pH2) * major / (max - base));
       const labStep = [1, 2, 5, 10, 20].find(k => k >= labNeed - 1e-6) || Math.ceil(labNeed);
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;

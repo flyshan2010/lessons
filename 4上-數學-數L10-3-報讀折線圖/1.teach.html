@@ -2657,7 +2657,7 @@ svg text{font-size-adjust:ic-width 1}
     <section class="slide opt-fit" data-slide-id="cp2" data-phase="learn" data-cp="C2" data-cp-kind="課中" data-cp-type="選擇" data-cp-src="數L10-3" data-cp-kp="報讀折線圖" data-cp-hash="8fca16" aria-labelledby="cp2-t" hidden>
       <div class="page-head"><span class="label"><span class="phase phase-learn">② 練習 · 全班作答 2</span> 數L10-3 · 報讀折線圖</span><h2 id="cp2-t" class="title">3 歲半大約幾公分？</h2></div>
       <div class="qsplit">
-      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "width": 812, "height": 490, "readout": true}</script></figure>
+      <figure class="chartbox sm" data-chart><script type="application/json">{"type": "line", "title": "妹妹從出生到 7 歲的身高折線圖", "xLabel": "年齡", "yLabel": "身高（公分）", "yUnit": "公分", "categories": ["0歲", "1歲", "2歲", "3歲", "4歲", "5歲", "6歲", "7歲"], "series": [{"values": [48, 75, 90, 96, 103, 110, 117, 125]}], "major": 10, "minorPer": 10, "max": 130, "breakAt": 45, "width": 812, "height": 478, "readout": true}</script></figure>
       <div class="quiz" data-quiz data-mode="single">
         <p class="q-stem">3 歲是 96 公分、4 歲是 103 公分。3 歲 6 個月大約是——</p>
         <div class="q-options abcd two">
@@ -2863,7 +2863,7 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labNeed = (horiz ? 80 : 42) / ((horiz ? pW : pH2) * major / (max - base));
+      const labNeed = (horiz ? 80 : 39.5) / ((horiz ? pW : pH2) * major / (max - base));
       const labStep = [1, 2, 5, 10, 20].find(k => k >= labNeed - 1e-6) || Math.ceil(labNeed);
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;

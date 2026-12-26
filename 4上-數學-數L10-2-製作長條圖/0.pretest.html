@@ -2415,7 +2415,7 @@ svg text{font-size-adjust:ic-width 1}
       const ticks = [];
       for (let v = base; v <= max + 1e-9; v += minor) ticks.push(Math.round(v * 1000) / 1000);
       // 一大格太窄時刻度數字會互疊：改成隔 labStep 大格標一次（格線照畫）
-      const labNeed = (horiz ? 80 : 42) / ((horiz ? pW : pH2) * major / (max - base));
+      const labNeed = (horiz ? 80 : 39.5) / ((horiz ? pW : pH2) * major / (max - base));
       const labStep = [1, 2, 5, 10, 20].find(k => k >= labNeed - 1e-6) || Math.ceil(labNeed);
       ticks.forEach((v) => {
         const isMajor = Math.abs((v - base) % major) < 1e-9;
